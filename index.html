@@ -1,13 +1,135 @@
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    function role() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
-    }
-    match /users/{uid} {
-      allow read: if request.auth != null;
-      allow create: if request.auth.uid == uid && request.resource.data.role == 'member';
-      allow update: if (request.auth.uid == uid && request.resource.data.role == resource.data.role) || role() == 'owner';
-    }
-  }
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MANGA BARQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#f97316;--bg:color-mix(in srgb,var(--ac) 7%,#0b0b0b);--card:color-mix(in srgb,var(--ac) 11%,#151515);--line:color-mix(in srgb,var(--ac) 24%,#242424);--tx:#f4f4f4;--mut:#a3a3a3;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 45% at 50% 0,color-mix(in srgb,var(--ac) 26%,transparent),transparent 70%) no-repeat fixed,var(--bg);color:var(--tx);font-family:Tajawal,system-ui,sans-serif;max-width:640px;margin-inline:auto;padding-bottom:80px;min-height:100vh}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:24px;direction:ltr;margin-inline-end:auto}.logo b{color:var(--ac)}
+h2{font-size:21px;margin:22px 16px 12px;border-inline-start:4px solid var(--ac);padding-inline-start:10px}
+.box{margin:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0000004d}
+input:focus{outline:2px solid var(--ac)}
+.b{background:var(--ac);color:#fff;padding:13px;border-radius:12px;font-weight:700;width:100%}.b.g{background:#ffffff1f}
+.tabs{display:flex;gap:6px;background:#0000004d;border-radius:999px;padding:4px}.tabs button{flex:1;padding:9px;border-radius:999px;color:var(--mut);font-size:13px}.tabs .on{background:var(--ac);color:#fff;font-weight:700}
+.err{color:#ff6b6b;font-size:14px;min-height:18px}.ok{color:#4ade80;font-size:14px}
+.link{color:var(--ac);text-align:center;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+.cv{aspect-ratio:2/3;border-radius:12px;display:flex;align-items:flex-end;padding:8px;font-weight:800;direction:ltr}
+.cap{color:var(--mut);font-size:12px;margin-top:4px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--ac);color:#fff}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 16px 10px}.row div{flex:1}.row select{width:auto}
+nav{position:fixed;bottom:0;inset-inline:0;max-width:640px;margin:auto;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;font-size:12px;color:var(--mut)}nav .on{color:var(--ac)}
+.sw{display:flex;gap:10px}.sw i{width:34px;height:34px;border-radius:9px;border:3px solid transparent;cursor:pointer}.sw i.on{border-color:#fff}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin:30px 16px}
+</style>
+</head>
+<body>
+<header><div class="logo">MANGA<b>BARQ</b></div><span id="who"></span></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,getDocs,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAz-38rc7gIj8XTAmIxaflhYEb5LzdnG0g",
+  authDomain: "manga-barq.firebaseapp.com",
+  projectId: "manga-barq",
+  storageBucket: "manga-barq.firebasestorage.app",
+  messagingSenderId: "994941585024",
+  appId: "1:994941585024:web:04ffb2f222ac5f74e6c865"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+
+const R={owner:'المالك',head:'هيد أدمن',super:'سوبر أدمن',monthly:'أدمن الشهر',admin:'أدمن',translator:'مترجم',editor:'محرر',member:'عضو',guest:'ضيف'};
+const ORDER=Object.keys(R);
+const AC=['#f97316','#ec4899','#8b5cf6','#10b981','#0ea5e9','#e50914'];
+const SAMPLE=['Dragon Knight','Shadow Monarch','Last Mage','Iron Blade'];
+let me=null,tab='login',view='home',guest=false,msg='';
+const $=s=>document.querySelector(s);
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+const setAc=c=>{document.documentElement.style.setProperty('--ac',c);ls('ac',c)};
+if(ls('ac'))setAc(ls('ac'));
+const errTxt=e=>({'auth/invalid-credential':'الإيميل أو كلمة المرور غير صحيحة','auth/email-already-in-use':'هذا الإيميل مسجل من قبل','auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل)','auth/invalid-email':'الإيميل غير صحيح','auth/user-not-found':'لا يوجد حساب بهذا الإيميل','auth/too-many-requests':'محاولات كثيرة، انتظر قليلاً','permission-denied':'ليس لديك صلاحية'}[e.code]||('خطأ: '+(e.code||e.message)));
+
+onAuthStateChanged(auth,async u=>{
+  if(u){
+    const ref=doc(db,'users',u.uid);let s=await getDoc(ref);
+    if(!s.exists()){await setDoc(ref,{name:u.displayName||u.email.split('@')[0],email:u.email,role:'member',created:serverTimestamp()});s=await getDoc(ref)}
+    me={uid:u.uid,...s.data()};guest=false;
+  }else me=null;
+  render();
+});
+
+function navUI(){
+  const items=[['home','🏠','الرئيسية']];
+  if(me){items.push(['profile','👤','حسابي']);if(me.role==='owner')items.push(['owner','👑','المالك'])}
+  $('#nav').innerHTML=items.map(i=>`<button data-v="${i[0]}" class="${view===i[0]?'on':''}">${i[1]}<br>${i[2]}</button>`).join('');
+  $('#who').innerHTML=me?`<span class="badge">${R[me.role]}</span>`:'';
 }
+function authUI(){
+  return `<div class="box"><div class="tabs">${[['login','دخول'],['signup','حساب جديد'],['forgot','نسيت كلمة المرور']].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
+  ${tab==='signup'?'<input id="un" placeholder="اسم المستخدم" autocomplete="username">':''}
+  <input id="em" type="email" placeholder="الإيميل" autocomplete="email">
+  ${tab!=='forgot'?'<input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password">':''}
+  <div class="err" id="er"></div>${msg?`<div class="ok">${msg}</div>`:''}
+  <button class="b" id="go">${{login:'تسجيل الدخول',signup:'إنشاء الحساب',forgot:'إرسال رابط الاستعادة'}[tab]}</button>
+  <button class="link" id="gs">تصفح كضيف</button></div>`;
+}
+function homeUI(){
+  return `<h2>الرئيسية</h2><div class="grid">${SAMPLE.map((t,i)=>`<div><div class="cv" style="background:linear-gradient(160deg,hsl(${[20,260,340,150][i]},70%,40%),hsl(${[60,300,20,190][i]},60%,14%))">${t}</div><div class="cap">فصول تجريبية</div></div>`).join('')}</div>
+  ${me?'<p class="foot">القراءة والتعليقات تأتي في المرحلة القادمة.</p>':'<div class="box"><div>الضيف يشاهد فقط. سجّل الدخول للقراءة والتعليق.</div><button class="b" id="tl">تسجيل الدخول</button></div>'}`;
+}
+function profileUI(){
+  return `<h2>حسابي</h2><div class="box"><div><b>${me.name}</b> <span class="badge">${R[me.role]}</span></div><div class="cap">${me.email}</div>
+  <input id="nn" value="${me.name}"><button class="b g" id="sn">حفظ الاسم</button>
+  <div>لون التطبيق</div><div class="sw">${AC.map(c=>`<i data-c="${c}" style="background:${c}" class="${ls('ac')===c?'on':''}"></i>`).join('')}</div>
+  <button class="b g" id="lo">تسجيل الخروج</button></div>`;
+}
+async function ownerUI(){
+  const s=await getDocs(collection(db,'users'));const us=s.docs.map(d=>({uid:d.id,...d.data()}));
+  return `<h2>لوحة المالك</h2><div class="box"><b>${us.length}</b> مستخدم مسجل (رقم حقيقي)</div>
+  ${us.map(u=>`<div class="row"><div><b>${u.name}</b><div class="cap">${u.email}</div></div><select data-u="${u.uid}" ${u.uid===me.uid?'disabled':''}>${ORDER.filter(r=>r!=='guest').map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${R[r]}</option>`).join('')}</select></div>`).join('')}`;
+}
+async function render(){
+  navUI();let o='';
+  if(!me&&!guest)o=authUI();
+  else if(view==='profile'&&me)o=profileUI();
+  else if(view==='owner'&&me&&me.role==='owner')o=await ownerUI();
+  else o=homeUI();
+  $('#app').innerHTML=o+`<p class="foot">© ٢٠٢٦ مانجا برق. جميع الحقوق محفوظة.</p>`;
+}
+document.addEventListener('click',async e=>{
+  const t=e.target,x=t.closest('[data-t]'),v=t.closest('[data-v]'),c=t.closest('[data-c]');
+  try{
+    if(x){tab=x.dataset.t;msg='';return render()}
+    if(v){view=v.dataset.v;return render()}
+    if(c){setAc(c.dataset.c);return render()}
+    if(t.id==='gs'){guest=true;view='home';return render()}
+    if(t.id==='tl'){guest=false;tab='login';return render()}
+    if(t.id==='lo'){await signOut(auth);view='home';return}
+    if(t.id==='sn'){const n=$('#nn').value.trim();if(n){await updateDoc(doc(db,'users',me.uid),{name:n});me.name=n;render()}return}
+    if(t.id==='go'){
+      const em=$('#em').value.trim(),pw=$('#pw')?.value||'';$('#er').textContent='';
+      if(tab==='login')await signInWithEmailAndPassword(auth,em,pw);
+      else if(tab==='signup'){const un=$('#un').value.trim();if(!un)throw {message:'اكتب اسم المستخدم'};const cr=await createUserWithEmailAndPassword(auth,em,pw);await updateProfile(cr.user,{displayName:un})}
+      else{await sendPasswordResetEmail(auth,em);msg='أرسلنا رابط الاستعادة لإيميلك';render()}
+    }
+  }catch(er){const el=$('#er');if(el)el.textContent=errTxt(er)}
+});
+document.addEventListener('change',async e=>{
+  const s=e.target.closest('[data-u]');if(!s)return;
+  try{await updateDoc(doc(db,'users',s.dataset.u),{role:s.value})}catch(er){alert(errTxt(er));render()}
+});
+</script>
+</body>
+</html>

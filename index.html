@@ -202,6 +202,10 @@ nav button{flex:1;min-width:64px;font-size:11px;color:var(--mut)}nav .on{color:v
 </style>
 </head>
 <body>
+  <script>
+window.onerror=function(m){document.body.insertAdjacentHTML('afterbegin','<pre style="color:#f66;padding:12px;direction:ltr;white-space:pre-wrap">'+m+'</pre>')};
+window.onunhandledrejection=function(e){document.body.insertAdjacentHTML('afterbegin','<pre style="color:#f66;padding:12px;direction:ltr;white-space:pre-wrap">'+((e.reason&&(e.reason.code||e.reason.message))||e.reason)+'</pre>')};
+</script>
 <header><div class="logo">MANGA<b>BARQ</b></div><span id="who"></span></header>
 <main id="app"></main>
 <nav id="nav"></nav>

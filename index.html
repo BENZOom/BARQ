@@ -8,27 +8,31 @@
 <style>
 :root{--ac:#f97316;--bg:color-mix(in srgb,var(--ac) 7%,#0b0b0b);--card:color-mix(in srgb,var(--ac) 11%,#151515);--line:color-mix(in srgb,var(--ac) 24%,#242424);--tx:#f4f4f4;--mut:#a3a3a3;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(120% 45% at 50% 0,color-mix(in srgb,var(--ac) 26%,transparent),transparent 70%) no-repeat fixed,var(--bg);color:var(--tx);font-family:Tajawal,system-ui,sans-serif;max-width:640px;margin-inline:auto;padding-bottom:80px;min-height:100vh}
-button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+body{margin:0;background:radial-gradient(120% 45% at 50% 0,color-mix(in srgb,var(--ac) 26%,transparent),transparent 70%) no-repeat fixed,var(--bg);color:var(--tx);font-family:Tajawal,system-ui,sans-serif;max-width:640px;margin-inline:auto;padding-bottom:84px;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
 header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .logo{font-weight:800;font-size:24px;direction:ltr;margin-inline-end:auto}.logo b{color:var(--ac)}
 h2{font-size:21px;margin:22px 16px 12px;border-inline-start:4px solid var(--ac);padding-inline-start:10px}
-.box{margin:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
-input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0000004d}
-input:focus{outline:2px solid var(--ac)}
-.b{background:var(--ac);color:#fff;padding:13px;border-radius:12px;font-weight:700;width:100%}.b.g{background:#ffffff1f}
+.box{margin:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0000004d}
+input:focus,textarea:focus{outline:2px solid var(--ac)}
+.b{background:var(--ac);color:#fff;padding:12px;border-radius:12px;font-weight:700;width:100%}.b.g{background:#ffffff1f}
+.sm{font-size:12px;padding:6px 10px;border-radius:8px;background:#ffffff1f}
 .tabs{display:flex;gap:6px;background:#0000004d;border-radius:999px;padding:4px}.tabs button{flex:1;padding:9px;border-radius:999px;color:var(--mut);font-size:13px}.tabs .on{background:var(--ac);color:#fff;font-weight:700}
-.err{color:#ff6b6b;font-size:14px;min-height:18px}.ok{color:#4ade80;font-size:14px}
+.err{color:#ff6b6b;font-size:14px}.ok{color:#4ade80;font-size:14px}
 .link{color:var(--ac);text-align:center;font-size:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
-.cv{aspect-ratio:2/3;border-radius:12px;display:flex;align-items:flex-end;padding:8px;font-weight:800;direction:ltr}
+.cv{aspect-ratio:2/3;border-radius:12px;display:flex;align-items:flex-end;padding:8px;font-weight:800;direction:ltr;text-shadow:0 1px 4px #000;cursor:pointer}
 .cap{color:var(--mut);font-size:12px;margin-top:4px}
-.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--ac);color:#fff}
-.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 16px 10px}.row div{flex:1}.row select{width:auto}
+.rb{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;color:#111;background:var(--c);animation:gl 2s infinite}
+@keyframes gl{50%{box-shadow:0 0 12px var(--c)}}
+.row{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 16px 10px}.row>div{flex:1}.row select{width:auto}
 nav{position:fixed;bottom:0;inset-inline:0;max-width:640px;margin:auto;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1;font-size:12px;color:var(--mut)}nav .on{color:var(--ac)}
+nav button{flex:1;font-size:11px;color:var(--mut)}nav .on{color:var(--ac)}
 .sw{display:flex;gap:10px}.sw i{width:34px;height:34px;border-radius:9px;border:3px solid transparent;cursor:pointer}.sw i.on{border-color:#fff}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin:30px 16px}
+.rd img{width:100%;display:block;margin-bottom:6px;border-radius:8px}
+.cm{margin:0 16px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.cm p{margin:6px 0 0;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -38,7 +42,7 @@ nav button{flex:1;font-size:12px;color:var(--mut)}nav .on{color:var(--ac)}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,getDocs,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,addDoc,deleteDoc,collection,getDocs,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAz-38rc7gIj8XTAmIxaflhYEb5LzdnG0g",
@@ -49,17 +53,27 @@ const firebaseConfig = {
   appId: "1:994941585024:web:04ffb2f222ac5f74e6c865"
 };
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const col=n=>collection(db,n);
 
-const R={owner:'المالك',head:'هيد أدمن',super:'سوبر أدمن',monthly:'أدمن الشهر',admin:'أدمن',translator:'مترجم',editor:'محرر',member:'عضو',guest:'ضيف'};
-const ORDER=Object.keys(R);
+const R={owner:'المالك',head:'هيد أدمن',super:'سوبر أدمن',monthly:'أدمن الشهر',admin:'أدمن',translator:'مترجم',editor:'محرر',member:'عضو'};
+const COL={owner:'#facc15',head:'#f43f5e',super:'#a855f7',monthly:'#22d3ee',admin:'#4ade80',translator:'#60a5fa',editor:'#fb923c',member:'#9ca3af'};
+const ORDER=Object.keys(R),ST=ORDER.slice(0,5),PUB=ORDER.slice(0,7);
+const isS=r=>ST.includes(r),isP=r=>PUB.includes(r);
 const AC=['#f97316','#ec4899','#8b5cf6','#10b981','#0ea5e9','#e50914'];
-const SAMPLE=['Dragon Knight','Shadow Monarch','Last Mage','Iron Blade'];
-let me=null,tab='login',view='home',guest=false,msg='';
+const FOOT='<p class="foot">© ٢٠٢٦ مانجا برق. جميع الحقوق محفوظة.</p>';
+let me=null,tab='login',view='home',guest=false,msg='',cur=null,curCh=null;
 const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bd=r=>`<span class="rb" style="--c:${COL[r]||'#999'}">${R[r]||''}</span>`;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 const setAc=c=>{document.documentElement.style.setProperty('--ac',c);ls('ac',c)};
 if(ls('ac'))setAc(ls('ac'));
 const errTxt=e=>({'auth/invalid-credential':'الإيميل أو كلمة المرور غير صحيحة','auth/email-already-in-use':'هذا الإيميل مسجل من قبل','auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل)','auth/invalid-email':'الإيميل غير صحيح','auth/user-not-found':'لا يوجد حساب بهذا الإيميل','auth/too-many-requests':'محاولات كثيرة، انتظر قليلاً','permission-denied':'ليس لديك صلاحية'}[e.code]||('خطأ: '+(e.code||e.message)));
+const lg=(a,t)=>addDoc(col('logs'),{by:me.name,action:a,target:t||'',time:serverTimestamp()}).catch(()=>{});
+const url=u=>/^https:\/\//.test(u||'')?u.replace(/['"()\s]/g,''):'';
+const cvs=(m,i)=>url(m.cover)?`background:url('${url(m.cover)}') center/cover`:`background:linear-gradient(160deg,hsl(${(i*67+20)%360},70%,40%),hsl(${(i*67+60)%360},60%,14%))`;
+const when=t=>t?.toDate?t.toDate().toLocaleString('ar'):'';
+const muted=()=>me&&me.timeoutUntil>Date.now();
 
 onAuthStateChanged(auth,async u=>{
   if(u){
@@ -71,10 +85,10 @@ onAuthStateChanged(auth,async u=>{
 });
 
 function navUI(){
-  const items=[['home','🏠','الرئيسية']];
-  if(me){items.push(['profile','👤','حسابي']);if(me.role==='owner')items.push(['owner','👑','المالك'])}
-  $('#nav').innerHTML=items.map(i=>`<button data-v="${i[0]}" class="${view===i[0]?'on':''}">${i[1]}<br>${i[2]}</button>`).join('');
-  $('#who').innerHTML=me?`<span class="badge">${R[me.role]}</span>`:'';
+  const it=[['home','🏠','الرئيسية']];
+  if(me){if(isP(me.role))it.push(['add','➕','إضافة']);if(isS(me.role))it.push(['mod','🛡️','الإدارة'],['chat','💬','الشات']);it.push(['profile','👤','حسابي']);if(me.role==='owner')it.push(['owner','👑','المالك'])}
+  $('#nav').innerHTML=it.map(i=>`<button data-v="${i[0]}" class="${view===i[0]?'on':''}">${i[1]}<br>${i[2]}</button>`).join('');
+  $('#who').innerHTML=me?bd(me.role):'';
 }
 function authUI(){
   return `<div class="box"><div class="tabs">${[['login','دخول'],['signup','حساب جديد'],['forgot','نسيت كلمة المرور']].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
@@ -85,50 +99,102 @@ function authUI(){
   <button class="b" id="go">${{login:'تسجيل الدخول',signup:'إنشاء الحساب',forgot:'إرسال رابط الاستعادة'}[tab]}</button>
   <button class="link" id="gs">تصفح كضيف</button></div>`;
 }
-function homeUI(){
-  return `<h2>الرئيسية</h2><div class="grid">${SAMPLE.map((t,i)=>`<div><div class="cv" style="background:linear-gradient(160deg,hsl(${[20,260,340,150][i]},70%,40%),hsl(${[60,300,20,190][i]},60%,14%))">${t}</div><div class="cap">فصول تجريبية</div></div>`).join('')}</div>
-  ${me?'<p class="foot">القراءة والتعليقات تأتي في المرحلة القادمة.</p>':'<div class="box"><div>الضيف يشاهد فقط. سجّل الدخول للقراءة والتعليق.</div><button class="b" id="tl">تسجيل الدخول</button></div>'}`;
+async function homeUI(){
+  const ms=(await getDocs(col('manga'))).docs.map(d=>({id:d.id,...d.data()}));
+  return `<h2>الرئيسية</h2>${ms.length?`<div class="grid">${ms.map((m,i)=>`<div data-m="${m.id}"><div class="cv" style="${cvs(m,i)}">${esc(m.title)}</div><div class="cap">${esc(m.genre)}</div></div>`).join('')}</div>`:'<div class="box">لا توجد مانجا بعد. الإدارة والمحررون يضيفونها من تبويب ➕.</div>'}
+  ${me?'':'<div class="box"><div>الضيف يشاهد فقط. سجّل الدخول للقراءة والتعليق.</div><button class="b" id="tl">تسجيل الدخول</button></div>'}`;
+}
+async function mangaUI(){
+  const md=await getDoc(doc(db,'manga',cur));if(!md.exists())return '<div class="box">المانجا غير موجودة</div>';const m=md.data();
+  const none={docs:[]};
+  const cs=(await getDocs(query(col('chapters'),where('mangaId','==',cur))).catch(()=>none)).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.num-b.num);
+  const cm=(await getDocs(query(col('comments'),where('mangaId','==',cur))).catch(()=>none)).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.time?.seconds||0)-(a.time?.seconds||0));
+  return `<h2>${esc(m.title)}</h2><div class="box"><div class="cap">${esc(m.genre)}</div><div>${esc(m.desc)}</div>${me&&isS(me.role)?`<button class="sm" data-dm="${cur}">حذف المانجا</button>`:''}</div>
+  <h2>الفصول</h2>${cs.length?cs.map(c=>`<div class="row"><div>الفصل ${esc(c.num)}</div><button class="sm" data-ch="${c.id}">${me?'قراءة':'سجّل للقراءة'}</button></div>`).join(''):'<div class="box">لا توجد فصول بعد.</div>'}
+  <h2>التعليقات</h2>${me&&!muted()?`<div class="box"><textarea id="ct" rows="2" placeholder="اكتب تعليقك"></textarea><button class="b" id="pc">نشر</button></div>`:'<div class="box">سجّل الدخول للتعليق.</div>'}
+  ${cm.map(c=>`<div class="cm"><b>${esc(c.name)}</b> ${bd(c.role)}<p>${esc(c.text)}</p>${me&&(isS(me.role)||me.uid===c.uid)?`<button class="sm" data-dc="${c.id}">حذف</button>`:''}</div>`).join('')}
+  <div class="box"><button class="b g" data-v="home">رجوع</button></div>`;
+}
+async function readUI(){
+  if(!me)return '<div class="box">سجّل الدخول للقراءة.</div><div class="box"><button class="b" id="tl">تسجيل الدخول</button></div>';
+  const c=await getDoc(doc(db,'chapters',curCh));if(!c.exists())return '<div class="box">الفصل غير موجود</div>';const d=c.data();
+  return `<h2>الفصل ${esc(d.num)}</h2><div class="rd" style="padding:0 16px">${d.pages.map(p=>url(p)?`<img loading="lazy" src="${url(p)}" alt="">`:'').join('')}</div><div class="box"><button class="b g" data-m="${d.mangaId}">رجوع للمانجا</button></div>`;
+}
+async function addUI(){
+  const ms=(await getDocs(col('manga'))).docs.map(d=>({id:d.id,...d.data()}));
+  return `<h2>إضافة مانجا</h2><div class="box"><input id="mt" placeholder="الاسم"><input id="mg" placeholder="التصنيف (مثال: أكشن)"><input id="mc" placeholder="رابط صورة الغلاف (https://...)"><textarea id="md" rows="3" placeholder="الوصف"></textarea><div class="err" id="er"></div><button class="b" id="am">إضافة المانجا</button></div>
+  <h2>إضافة فصل</h2><div class="box"><select id="cs">${ms.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select><input id="cn" type="number" placeholder="رقم الفصل"><textarea id="cp" rows="5" placeholder="روابط صور الصفحات، رابط في كل سطر (https://...)"></textarea><div class="err" id="er2"></div><button class="b" id="ac">إضافة الفصل</button></div>`;
+}
+async function modUI(){
+  const us=(await getDocs(col('users'))).docs.map(d=>({uid:d.id,...d.data()}));
+  const lgs=(await getDocs(col('logs'))).docs.map(d=>d.data()).sort((a,b)=>(b.time?.seconds||0)-(a.time?.seconds||0)).slice(0,20);
+  return `<h2>لوحة الإدارة</h2>${us.filter(u=>u.uid!==me.uid&&u.role!=='owner').map(u=>`<div class="row"><div><b>${esc(u.name)}</b> ${bd(u.role)}<div class="cap">${u.banned?'محظور':''} ${u.timeoutUntil>Date.now()?'تايم أوت':''}</div></div><button class="sm" data-to="${u.uid}">تايم أوت ساعة</button><button class="sm" data-ban="${u.uid}" data-b="${u.banned?'':'1'}">${u.banned?'فك الباند':'باند'}</button></div>`).join('')||'<div class="box">لا يوجد مستخدمون آخرون.</div>'}
+  <h2>السجل (اللوق)</h2>${lgs.map(l=>`<div class="cm"><b>${esc(l.by)}</b>: ${esc(l.action)} ${esc(l.target)}<div class="cap">${when(l.time)}</div></div>`).join('')||'<div class="box">لا يوجد سجل بعد.</div>'}`;
+}
+async function chatUI(){
+  const ms=(await getDocs(col('chat'))).docs.map(d=>d.data()).sort((a,b)=>(a.time?.seconds||0)-(b.time?.seconds||0)).slice(-50);
+  return `<h2>شات الإدارة</h2>${ms.map(m=>`<div class="cm"><b>${esc(m.name)}</b> ${bd(m.role)}<p>${esc(m.text)}</p></div>`).join('')}<div class="box"><textarea id="xt" rows="2" placeholder="رسالة للإدارة"></textarea><button class="b" id="sm">إرسال</button><button class="b g" data-v="chat">تحديث</button></div>`;
 }
 function profileUI(){
-  return `<h2>حسابي</h2><div class="box"><div><b>${me.name}</b> <span class="badge">${R[me.role]}</span></div><div class="cap">${me.email}</div>
-  <input id="nn" value="${me.name}"><button class="b g" id="sn">حفظ الاسم</button>
+  return `<h2>حسابي</h2><div class="box"><div><b>${esc(me.name)}</b> ${bd(me.role)}</div><div class="cap">${esc(me.email)}</div>
+  <input id="nn" value="${esc(me.name)}"><button class="b g" id="sn">حفظ الاسم</button>
   <div>لون التطبيق</div><div class="sw">${AC.map(c=>`<i data-c="${c}" style="background:${c}" class="${ls('ac')===c?'on':''}"></i>`).join('')}</div>
   <button class="b g" id="lo">تسجيل الخروج</button></div>`;
 }
 async function ownerUI(){
-  const s=await getDocs(collection(db,'users'));const us=s.docs.map(d=>({uid:d.id,...d.data()}));
+  const us=(await getDocs(col('users'))).docs.map(d=>({uid:d.id,...d.data()}));
   return `<h2>لوحة المالك</h2><div class="box"><b>${us.length}</b> مستخدم مسجل (رقم حقيقي)</div>
-  ${us.map(u=>`<div class="row"><div><b>${u.name}</b><div class="cap">${u.email}</div></div><select data-u="${u.uid}" ${u.uid===me.uid?'disabled':''}>${ORDER.filter(r=>r!=='guest').map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${R[r]}</option>`).join('')}</select></div>`).join('')}`;
+  ${us.map(u=>`<div class="row"><div><b>${esc(u.name)}</b><div class="cap">${esc(u.email)}</div></div><select data-u="${u.uid}" ${u.uid===me.uid?'disabled':''}>${ORDER.map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${R[r]}</option>`).join('')}</select></div>`).join('')}`;
 }
 async function render(){
   navUI();let o='';
-  if(!me&&!guest)o=authUI();
-  else if(view==='profile'&&me)o=profileUI();
-  else if(view==='owner'&&me&&me.role==='owner')o=await ownerUI();
-  else o=homeUI();
-  $('#app').innerHTML=o+`<p class="foot">© ٢٠٢٦ مانجا برق. جميع الحقوق محفوظة.</p>`;
-}
-document.addEventListener('click',async e=>{
-  const t=e.target,x=t.closest('[data-t]'),v=t.closest('[data-v]'),c=t.closest('[data-c]');
   try{
-    if(x){tab=x.dataset.t;msg='';return render()}
-    if(v){view=v.dataset.v;return render()}
-    if(c){setAc(c.dataset.c);return render()}
-    if(t.id==='gs'){guest=true;view='home';return render()}
-    if(t.id==='tl'){guest=false;tab='login';return render()}
-    if(t.id==='lo'){await signOut(auth);view='home';return}
-    if(t.id==='sn'){const n=$('#nn').value.trim();if(n){await updateDoc(doc(db,'users',me.uid),{name:n});me.name=n;render()}return}
-    if(t.id==='go'){
+    if(!me&&!guest)o=authUI();
+    else if(me?.banned)o='<div class="box err">حسابك محظور.</div><div class="box"><button class="b g" id="lo">تسجيل الخروج</button></div>';
+    else if(view==='profile'&&me)o=profileUI();
+    else if(view==='owner'&&me?.role==='owner')o=await ownerUI();
+    else if(view==='add'&&me&&isP(me.role))o=await addUI();
+    else if(view==='mod'&&me&&isS(me.role))o=await modUI();
+    else if(view==='chat'&&me&&isS(me.role))o=await chatUI();
+    else if(view==='m')o=await mangaUI();
+    else if(view==='read')o=await readUI();
+    else o=await homeUI();
+  }catch(e){o='<div class="box err">'+esc(errTxt(e))+'</div>'}
+  $('#app').innerHTML=o+FOOT;
+}
+const go=(v)=>{view=v;render();scrollTo(0,0)};
+document.addEventListener('click',async e=>{
+  const t=e.target,g=s=>t.closest(s);let x;
+  try{
+    if(x=g('[data-t]')){tab=x.dataset.t;msg='';return render()}
+    if(x=g('[data-v]'))return go(x.dataset.v);
+    if(x=g('[data-c]')){setAc(x.dataset.c);return render()}
+    if(x=g('[data-m]')){cur=x.dataset.m;return go('m')}
+    if(x=g('[data-ch]')){if(!me){guest=false;tab='login';return go('home')}curCh=x.dataset.ch;return go('read')}
+    if(x=g('[data-dm]')){if(confirm('حذف المانجا؟')){await deleteDoc(doc(db,'manga',x.dataset.dm));lg('حذف مانجا',x.dataset.dm);return go('home')}return}
+    if(x=g('[data-dc]')){await deleteDoc(doc(db,'comments',x.dataset.dc));return render()}
+    if(x=g('[data-to]')){await updateDoc(doc(db,'users',x.dataset.to),{timeoutUntil:Date.now()+36e5});lg('تايم أوت ساعة',x.dataset.to);return render()}
+    if(x=g('[data-ban]')){const b=!!x.dataset.b;await updateDoc(doc(db,'users',x.dataset.ban),{banned:b});lg(b?'باند':'فك باند',x.dataset.ban);return render()}
+    const id=t.id;
+    if(id==='gs'){guest=true;view='home';return render()}
+    if(id==='tl'){guest=false;tab='login';return render()}
+    if(id==='lo'){await signOut(auth);view='home';return}
+    if(id==='sn'){const n=$('#nn').value.trim();if(n){await updateDoc(doc(db,'users',me.uid),{name:n});me.name=n;render()}return}
+    if(id==='pc'){const v=$('#ct').value.trim();if(!v)return;await addDoc(col('comments'),{mangaId:cur,uid:me.uid,name:me.name,role:me.role,text:v.slice(0,500),time:serverTimestamp()});return render()}
+    if(id==='sm'){const v=$('#xt').value.trim();if(!v)return;await addDoc(col('chat'),{uid:me.uid,name:me.name,role:me.role,text:v.slice(0,500),time:serverTimestamp()});return render()}
+    if(id==='am'){const ti=$('#mt').value.trim();if(!ti){$('#er').textContent='اكتب الاسم';return}await addDoc(col('manga'),{title:ti,genre:$('#mg').value.trim(),cover:$('#mc').value.trim(),desc:$('#md').value.trim(),by:me.name,created:serverTimestamp()});lg('إضافة مانجا',ti);view='home';return render()}
+    if(id==='ac'){const n=+$('#cn').value,p=$('#cp').value.split('\n').map(s=>s.trim()).filter(Boolean),m=$('#cs').value;if(!m||!n||!p.length){$('#er2').textContent='اختر المانجا واكتب الرقم والروابط';return}await addDoc(col('chapters'),{mangaId:m,num:n,pages:p,by:me.name,created:serverTimestamp()});lg('إضافة فصل',m+' / '+n);cur=m;return go('m')}
+    if(id==='go'){
       const em=$('#em').value.trim(),pw=$('#pw')?.value||'';$('#er').textContent='';
       if(tab==='login')await signInWithEmailAndPassword(auth,em,pw);
       else if(tab==='signup'){const un=$('#un').value.trim();if(!un)throw {message:'اكتب اسم المستخدم'};const cr=await createUserWithEmailAndPassword(auth,em,pw);await updateProfile(cr.user,{displayName:un})}
       else{await sendPasswordResetEmail(auth,em);msg='أرسلنا رابط الاستعادة لإيميلك';render()}
     }
-  }catch(er){const el=$('#er');if(el)el.textContent=errTxt(er)}
+  }catch(er){const el=$('#er');if(el)el.textContent=errTxt(er);else alert(errTxt(er))}
 });
 document.addEventListener('change',async e=>{
   const s=e.target.closest('[data-u]');if(!s)return;
-  try{await updateDoc(doc(db,'users',s.dataset.u),{role:s.value})}catch(er){alert(errTxt(er));render()}
+  try{await updateDoc(doc(db,'users',s.dataset.u),{role:s.value});lg('تغيير رتبة',s.dataset.u+' → '+s.value)}catch(er){alert(errTxt(er));render()}
 });
 </script>
 </body>

@@ -105,6 +105,7 @@ const firebaseConfig = {
   appId: "1:994941585024:web:04ffb2f222ac5f74e6c865"
 };
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+  const _f=window.fetch.bind(window);window.fetch=async(u,o={})=>{if(CF&&CF.aiUrl&&String(u).startsWith(CF.aiUrl)&&auth.currentUser){o.headers={...(o.headers||{}),Authorization:'Bearer '+await auth.currentUser.getIdToken()}}return _f(u,o)};
 const col=n=>collection(db,n);
 
 const R={owner:'المالك',head:'هيد أدمن',super:'سوبر أدمن',monthly:'أدمن الشهر',admin:'أدمن',translator:'مترجم',editor:'محرر',member:'عضو'};

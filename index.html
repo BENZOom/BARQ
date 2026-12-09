@@ -17,7 +17,7 @@ body{margin:0;background:radial-gradient(120% 45% at 50% 0,color-mix(in srgb,var
 #bgl{position:fixed;inset:0;z-index:-1}
 button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
 a{text-decoration:none;color:var(--ac)}
-header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
 #mb{font-size:26px;line-height:1;padding:4px 6px}
 .logo{font-weight:800;font-size:24px;direction:ltr;margin-inline-end:auto}.logo b{color:var(--ac)}
 #who{display:flex;align-items:center;gap:8px}
@@ -27,11 +27,11 @@ header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:
 h2{font-size:21px;margin:22px 16px 12px;border-inline-start:4px solid var(--ac);padding-inline-start:10px}
 .box{margin:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
 input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0000004d}
-input[type=color]{padding:2px;height:44px}
+input[type=color]{padding:2px;height:44px}input[type=range]{padding:0}
 input:focus,textarea:focus{outline:2px solid var(--ac)}
 .b{background:var(--ac);color:#fff;padding:12px;border-radius:12px;font-weight:700;width:100%;text-align:center;display:block}.b.g{background:#ffffff1f;color:var(--tx)}.b:disabled{opacity:.5}
 .sm{font-size:12px;padding:6px 10px;border-radius:8px;background:#ffffff1f}
-.tabs{display:flex;gap:6px;background:#0000004d;border-radius:999px;padding:4px}.tabs button{flex:1;padding:9px;border-radius:999px;color:var(--mut);font-size:13px;white-space:nowrap}.tabs .on{background:var(--ac);color:#fff;font-weight:700}
+.tabs{display:flex;gap:6px;background:#0000004d;border-radius:999px;padding:4px;overflow-x:auto}.tabs button{flex:1;padding:9px;border-radius:999px;color:var(--mut);font-size:13px;white-space:nowrap}.tabs .on{background:var(--ac);color:#fff;font-weight:700}
 .err{color:#ff6b6b;font-size:14px}.ok{color:#4ade80;font-size:14px}
 .link{color:var(--ac);text-align:center;font-size:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
@@ -48,14 +48,18 @@ input:focus,textarea:focus{outline:2px solid var(--ac)}
 .dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.dh .logo{font-size:20px;margin:0}#cx{font-size:22px;padding:4px 8px}
 .di{display:flex;align-items:center;gap:12px;width:100%;padding:14px 12px;border-radius:12px;font-size:16px;color:var(--tx);text-align:start}.di span{font-size:20px;display:grid;place-items:center;width:26px}.di .ic{width:24px;height:24px}.di.on{background:var(--card);color:var(--ac);font-weight:700}
 .di.s{font-size:13px;padding:8px 12px;color:var(--mut)}
-.sw{display:flex;gap:10px}.sw i{width:34px;height:34px;border-radius:9px;border:3px solid transparent;cursor:pointer}.sw i.on{border-color:#fff}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw i{width:34px;height:34px;border-radius:9px;border:3px solid transparent;cursor:pointer}.sw i.on{border-color:#fff}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin:30px 16px 70px;line-height:2}.foot button{color:var(--ac);font-size:12px}
 .rd img{width:100%;display:block;margin-bottom:6px;border-radius:8px}
 .cm{margin:0 16px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.cm p{margin:6px 0 0;white-space:pre-wrap}
-.cm.un2{border-color:var(--ac)}
+.cm.un2{border-color:var(--ac)}.cm.rp{margin-inline-start:40px}
+.cm .stk{width:96px;height:96px;object-fit:contain;display:block;margin-top:6px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.vb{font-size:12px;padding:4px 10px;border-radius:8px;background:#ffffff14}.vb.on{background:var(--ac);color:#fff}
 .ban{position:relative;overflow:hidden;height:140px;margin:16px;border-radius:16px;background:#222}
 .av{position:relative;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:#333;border:3px solid var(--bg);font-size:28px;flex:none}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.dot{position:absolute;bottom:0;right:0;width:20px;height:20px;border-radius:50%;border:3px solid var(--bg);z-index:3}
 .fr::after{content:"";position:absolute;inset:-8px;border-radius:50%;padding:4px;background:conic-gradient(var(--c1),var(--c2),var(--c1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;filter:drop-shadow(0 0 5px var(--c1))}
 .sh-hex::after{border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .a-r::after{animation:sp 4s linear infinite}.a-p::after{animation:pl 1.6s ease-in-out infinite}.a-h::after{animation:hue 3s linear infinite}
@@ -66,6 +70,7 @@ input:focus,textarea:focus{outline:2px solid var(--ac)}
 @keyframes fl{50%{transform:translateY(-4px)}}
 .ef{position:relative;overflow:hidden}
 .ef::before{content:"";position:absolute;inset:0;pointer-events:none}
+.bd>*{position:relative}
 .ef-lines::before{background:repeating-linear-gradient(115deg,transparent 0 18px,var(--c1) 18px 20px);opacity:.45;background-size:200% 100%;animation:mv 5s linear infinite}
 .ef-aurora::before{background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:300% 300%;opacity:.5;mix-blend-mode:screen;animation:ao 7s ease infinite}
 .ef-stars::before{background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 60%,var(--c1),transparent),radial-gradient(2px 2px at 40% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 20%,var(--c2),transparent),radial-gradient(1.5px 1.5px at 10% 70%,var(--c1),transparent);animation:tw 2.2s ease-in-out infinite}
@@ -81,6 +86,7 @@ input:focus,textarea:focus{outline:2px solid var(--ac)}
 .mn,.nm{color:var(--ac);font-weight:700;cursor:pointer}
 .un{color:var(--mut);font-size:12px}
 .pt{background:#facc1526;color:#facc15;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.pt.g2{background:#ffffff14;color:var(--tx)}
 .bar{height:8px;border-radius:999px;background:#ffffff1a;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:999px;box-shadow:0 0 8px var(--ac)}
 .tk{display:grid;gap:8px}.tk .t{font-weight:800}.tk .r{color:#facc15;font-weight:800}
 .pv{display:grid;place-items:center;padding:12px 0}
@@ -90,12 +96,18 @@ input:focus,textarea:focus{outline:2px solid var(--ac)}
 .hl{border-inline-start:4px solid #facc15}
 .aio{white-space:pre-wrap;background:#0000004d;border-radius:12px;padding:10px;min-height:20px;font-size:14px}
 .stg{display:inline-block;padding:1px 10px;border-radius:999px;font-size:11px;font-weight:800;background:var(--ac);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 16px}.pgrid button{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 2px;font-size:12px;display:grid;gap:4px;justify-items:center}.pgrid button span{font-size:18px}.pgrid .on{background:var(--ac);color:#fff}
+.mdl{position:fixed;inset:0;z-index:70;background:#000c;display:grid;place-items:center;padding:16px}.mdl>div{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:16px;display:grid;gap:10px}
+.pill{background:#4ade8026;color:#4ade80;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.dots{display:flex;gap:5px;justify-content:center}.dots i{width:22px;height:5px;border-radius:9px;background:#ffffff2a}.dots i.on{background:var(--ac)}
+.sk{width:64px;height:64px;object-fit:contain;border-radius:10px;background:#0000004d;cursor:pointer;border:2px solid transparent}.sk.on{border-color:var(--ac)}
 </style>
 </head>
 <body>
 <div id="bgl"></div>
 <header><button id="mb" aria-label="القائمة">☰</button><div class="logo"><img src="icon-192.png" alt="" style="width:34px;height:34px;border-radius:8px;vertical-align:middle"> MANGA<b>BARQ</b></div><span id="who"></span></header>
 <main id="app"></main>
+<div id="mdl"></div>
 <div id="ov"></div>
 <aside id="dr"></aside>
 <input type="file" id="fa" accept="image/*" hidden>
@@ -103,18 +115,19 @@ input:focus,textarea:focus{outline:2px solid var(--ac)}
 <input type="file" id="fg" accept="image/*" hidden>
 <input type="file" id="fi" accept="image/*" hidden>
 <input type="file" id="fr" accept="image/*" hidden>
+<input type="file" id="fs" accept="image/*" hidden>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc,updateDoc,addDoc,deleteDoc,collection,getDocs,query,where,serverTimestamp,increment,arrayUnion,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAz-38rc7gIj8XTAmIxaflhYEb5LzdnG0g",
-  authDomain: "manga-barq.firebaseapp.com",
-  projectId: "manga-barq",
-  storageBucket: "manga-barq.firebasestorage.app",
-  messagingSenderId: "994941585024",
-  appId: "1:994941585024:web:04ffb2f222ac5f74e6c865"
+apiKey: "AIzaSyAz-38rc7gIj8XTAmIxaflhYEb5LzdnG0g",
+authDomain: "manga-barq.firebaseapp.com",
+projectId: "manga-barq",
+storageBucket: "manga-barq.firebasestorage.app",
+messagingSenderId: "994941585024",
+appId: "1:994941585024:web:04ffb2f222ac5f74e6c865"
 };
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const _f=window.fetch.bind(window);window.fetch=async(u,o={})=>{if(CF&&CF.aiUrl&&String(u).startsWith(CF.aiUrl)&&auth.currentUser){o.headers={...(o.headers||{}),Authorization:'Bearer '+await auth.currentUser.getIdToken()}}return _f(u,o)};
@@ -140,11 +153,11 @@ about:['من نحن',`MANGA BARQ منصة عربية لقراءة المانجا
 نشكر كل من يدعم الموقع ويساهم في استمراره.`],
 privacy:['سياسة الخصوصية',`آخر تحديث: 2026.
 
-1) البيانات التي نجمعها: البريد الإلكتروني، الاسم المعروض واسم المستخدم، الصورة والبانر والنبذة التي تضيفها، تعليقاتك وتقييماتك، وسجل نشاطك في الموقع (الفصول التي قرأتها وأيام الدخول) لحساب المهام والنقاط.
+1) البيانات التي نجمعها: البريد الإلكتروني، الاسم المعروض واسم المستخدم، الصورة والبانر والنبذة والملصقات التي تضيفها، تعليقاتك وتقييماتك ومكتبتك، وسجل نشاطك في الموقع (الفصول التي قرأتها وأيام الدخول وحالة الاتصال) لحساب المهام والنقاط والمستوى.
 
-2) كيف نستخدمها: لتشغيل حسابك وتخصيص تجربتك، ولمنع إساءة الاستخدام، ولعرض المعلومات العامة في بروفايلك (الاسم واسم المستخدم والصورة والتعليقات).
+2) كيف نستخدمها: لتشغيل حسابك وتخصيص تجربتك، ولمنع إساءة الاستخدام، ولعرض المعلومات العامة في بروفايلك (الاسم واسم المستخدم والصورة والتعليقات وحالة الاتصال).
 
-3) التخزين: تُحفظ البيانات على خدمات Google Firebase. ونستخدم التخزين المحلي في متصفحك لحفظ إعداداتك مثل اللون.
+3) التخزين: تُحفظ البيانات على خدمات Google Firebase. ونستخدم التخزين المحلي في متصفحك لحفظ إعداداتك مثل اللون وحجم عرض الصفحات.
 
 4) المشاركة: لا نبيع بياناتك ولا نشاركها مع جهات إعلانية. وقد نكشف بيانات عند وجود التزام قانوني.
 
@@ -155,8 +168,8 @@ privacy:['سياسة الخصوصية',`آخر تحديث: 2026.
 7) قد نحدّث هذه السياسة، وسيظهر تاريخ آخر تحديث أعلاها.`],
 terms:['شروط الاستخدام',`باستخدامك الموقع فإنك توافق على الشروط التالية:
 
-1) احترم الآخرين: يمنع السب والتحرش والمحتوى المسيء والإزعاج (السبام) في التعليقات.
-2) المحتوى والحقوق: الأعمال المعروضة محفوظة لأصحابها. لا تعيد نشرها خارج الموقع ولا تستخدمها تجارياً.
+1) احترم الآخرين: يمنع السب والتحرش والمحتوى المسيء والإزعاج (السبام) في التعليقات والملصقات.
+2) المحتوى والحقوق: الأعمال المعروضة محفوظة لأصحابها. لا تعيد نشرها خارج الموقع ولا تستخدمها تجارياً. ولا ترفع ملصقات أو صوراً لا تملك حقوقها.
 3) الحسابات: أنت مسؤول عن حسابك وكلمة مرورك. يحق للإدارة تحذير الحساب أو إيقافه أو حظره عند المخالفة.
 4) النقاط والمتجر: النقاط وعناصر المتجر هي مزايا داخل الموقع فقط، ولا تُستبدل بمال ولا تُسترد بعد الشراء.
 5) الدعم المالي: الدعم تبرع لاستمرار الموقع، ويمنح نقاطاً حسب المعلن في صفحة الدعم.
@@ -174,12 +187,12 @@ dmca:['حقوق النشر وDMCA',`نحترم حقوق الملكية الفك�
 سنراجع الإشعار ونزيل المحتوى المخالف بعد التحقق. ونتخذ إجراءات بحق الحسابات التي تخالف الحقوق بشكل متكرر.
 
 ملاحظة: لا يُنشر في الموقع إلا ما يرفعه المحررون والمترجمون المعتمدون.`],
-contact:['اتصل بنا',`للاستفسارات، أو طلبات تعديل أو حذف الحساب، أو الإبلاغ عن مشكلة، تواصل معنا عبر الوسائل أدناه. نرد في أقرب وقت ممكن.`]
+contact:['اتصل بنا',`للاستفسارات، أو طلبات تعديل أو حذف الحساب، أو الإبلاغ عن مشكلة أو إعلان، تواصل معنا عبر الوسائل أدناه. نرد في أقرب وقت ممكن.`]
 };
 const MS_SEED=[['d1','d','login',1,5,'تسجيل الدخول اليومي','سجّل دخولك اليوم'],['d2','d','read',3,6,'قراءة يومية 3 فصول','اقرأ 3 فصول اليوم'],['d3','d','comment',1,3,'تعليق يومي','اكتب تعليقاً اليوم'],
 ['w1','w','login',5,20,'مواظبة الدخول','سجّل الدخول 5 أيام هذا الأسبوع'],['w2','w','read',30,40,'قارئ نشيط','اقرأ 30 فصلاً هذا الأسبوع'],['w3','w','comment',10,25,'تعليقات الأسبوع','اكتب 10 تعليقات هذا الأسبوع'],['w4','w','read',70,60,'مواظبة القراءة','اقرأ 70 فصلاً هذا الأسبوع'],
-['m1','m','login',20,120,'سلسلة الدخول','سجّل الدخول 20 يوماً هذا الشهر'],['m2','m','read',150,120,'قارئ الشهر','اقرأ 150 فصلاً هذا الشهر'],['m3','m','comment',50,100,'حكيم النقاش','اكتب 50 تعليقاً هذا الشهر'],['m4','m','read',300,200,'رتبة الذهب','اقرأ 300 فصل هذا الشهر'],
-['y1','y','login',200,500,'وفاء السنة','سجّل الدخول 200 يوم هذه السنة'],['y2','y','read',1500,800,'قارئ لا يشبع','اقرأ 1500 فصل هذه السنة'],['y3','y','comment',250,350,'سيد التعليقات','اكتب 250 تعليقاً هذه السنة'],['y4','y','read',500,350,'رتبة الميثريل','اقرأ 500 فصل هذه السنة']];
+['m1','m','login',20,120,'سلسلة الدخول','سجّل الدخول 20 يوماً هذا الشهر'],['m2','m','read',150,120,'قارئ الشهر','اقرأ 150 فصلاً هذا الشهر'],['m3','m','comment',50,100,'حكيم النقاش','اكتب 50 تعليقاً هذا الشهر'],['m4','m','read',300,200,'رتبة الذهب','اقرأ 300 فصل هذا الشهر'],['m5','m','comment',150,250,'لسان القارئ','اكتب 150 تعليقاً هذا الشهر'],
+['y1','y','login',200,500,'وفاء السنة','سجّل الدخول 200 يوم هذه السنة'],['y2','y','read',1500,800,'قارئ لا يشبع','اقرأ 1500 فصل هذه السنة'],['y3','y','comment',250,350,'سيد التعليقات','اكتب 250 تعليقاً هذه السنة'],['y4','y','read',500,350,'رتبة الميثريل','اقرأ 500 فصل هذه السنة'],['y5','y','comment',1000,700,'خطيب الموقع','اكتب 1000 تعليق هذه السنة'],['y6','y','comment',5000,2000,'أسطورة التعليقات','اكتب 5000 تعليق هذه السنة']];
 const FR=`f01|هلوسة|3200|#ff2d55|#7f1d1d|ring|🦋|h
 f02|ثعلب وردي|3000|#f472b6|#c084fc|ring|🦊,🌸|p
 f03|صقيع|3000|#e0f2fe|#7dd3fc|ring|❄️,❄️|p
@@ -237,15 +250,28 @@ e07|فوشيا|2500|#ec4899|#be123c|aurora
 e08|عودة الظلام|2700|#c084fc|#4c1d95|rain
 e09|ضوء القمر|2400|#c4b5fd|#6366f1|aurora
 e10|شهب|1900|#67e8f9|#818cf8|rain`.split('\n').map(l=>l.split('|'));
+const BD=`b01|شفق قطبي|3000|#34d399|#6366f1|aurora
+b02|ليل نجمي|3200|#ffffff|#4c1d95|stars
+b03|لهيب|3500|#f97316|#ef4444|embers
+b04|موجة|2800|#22d3ee|#3b82f6|aurora
+b05|برق|3600|#e879f9|#7c3aed|lines
+b06|غيم رمادي|2400|#94a3b8|#475569|pulse
+b07|ماسة|4200|#67e8f9|#e0f2fe|glitch
+b08|زهر الربيع|2600|#f9a8d4|#fde68a|aurora
+b09|مطر|2200|#93c5fd|#1e3a8a|rain
+b10|ظلال|3800|#a78bfa|#0f172a|pulse`.split('\n').map(l=>l.split('|'));
 const PLANS=[['noads','بدون إعلانات',1500,30,'أزل إعلانات الموقع لمدة 30 يوماً'],['x2','مضاعفة النقاط',4000,30,'تتضاعف مكافآت المهام لمدة 30 يوماً'],['gold','الاسم الذهبي',2000,30,'يظهر اسمك في بروفايلك بلون ذهبي متوهج لمدة 30 يوماً']];
+const lvlOf=p=>p>=3600?25:p>=3000?15:p>=2400?8:p>=2000?3:0;
 function seedList(){
-  const o=[];
-  FR.forEach(a=>o.push([a[0],{name:a[1],type:'frame',price:+a[2],c1:a[3],c2:a[4],shape:a[5],emojis:a[6]||'',anim:a[7]}]));
-  FX.forEach(a=>o.push([a[0],{name:a[1],type:'effect',price:+a[2],c1:a[3],c2:a[4],etype:a[5]}]));
-  PLANS.forEach(a=>o.push([a[0],{name:a[1],type:'plan',price:a[2],days:a[3],desc:a[4]}]));
-  return o;
+const o=[];
+FR.forEach(a=>o.push([a[0],{name:a[1],type:'frame',price:+a[2],c1:a[3],c2:a[4],shape:a[5],emojis:a[6]||'',anim:a[7],lvl:lvlOf(+a[2])}]));
+FX.forEach(a=>o.push([a[0],{name:a[1],type:'effect',price:+a[2],c1:a[3],c2:a[4],etype:a[5],lvl:lvlOf(+a[2])}]));
+BD.forEach(a=>o.push([a[0],{name:a[1],type:'board',price:+a[2],c1:a[3],c2:a[4],etype:a[5],lvl:lvlOf(+a[2])}]));
+PLANS.forEach(a=>o.push([a[0],{name:a[1],type:'plan',price:a[2],days:a[3],desc:a[4],lvl:0}]));
+return o;
 }
-let me=null,tab='login',view='home',guest=false,msg='',cur=null,curCh=null,curU=null,pending='',C=null,RK=null,CF=null,MD=null,ai=[],rkImg='',icImg='',erk='',stab='frames',tkind='d',UN=0,tk=null,tf='all',MGL=[];
+const WN=[['🎨','لوحات التعليق','خلفيات متحركة تظهر خلف تعليقاتك وردودك، يراها كل من يقرأ الفصل. اختر من المتجر.'],['🖼️','بانر لملفك','تأثير متحرك يغطي أعلى ملفك. اضغط «معاينة على ملفي» في المتجر لترى شكله قبل الشراء.'],['💬','الردود والتفاعل','ردّ على أي تعليق، وأعجب أو لا تعجب، وأبلغ عن التعليق المسيء ليراجعه المشرفون.'],['😀','ملصقات','ارفع ملصقاتك من حسابك ثم ملصقاتي، واستخدمها في تعليقاتك، واحفظ ملصقات الآخرين.'],['✨','المظهر في مكان واحد','في حسابك ثم المظهر: معاينة، وأقسام للإطارات والبانرات واللوحات، مع بحث بالاسم ولون مخصص.'],['⚙️','تحسينات أخرى','عرض صفحات الفصل من 30% إلى 150%، والتعليق حتى 300 حرف، والإشعارات مقسّمة، ومكتبة وسجل قراءة، ومستويات وحالة اتصال.']];
+let me=null,tab='login',view='home',guest=false,msg='',cur=null,curCh=null,curU=null,pending='',C=null,RK=null,CF=null,MD=null,ai=[],rkImg='',icImg='',erk='',stab='frames',tkind='d',UN=0,tk=null,tf='all',MGL=[],LV=null,STK=[],rep=null,ast='',ptab='info',ntab='all',q='',gen='',pv=null,wnI=-1,CMS={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>{n=Math.round(+n||0);const a=Math.abs(n),f=(x,s)=>(Math.round(n/x*10)/10).toString().replace(/\.0$/,'')+s;return a>=1e9?f(1e9,'B'):a>=1e6?f(1e6,'M'):a>=1e3?f(1e3,'K'):String(n)};
@@ -276,514 +302,664 @@ const canMod=()=>me&&(isS(me.role)||hasP('ban')),canPub=()=>me&&(isP(me.role)||h
 const canStage=s=>me&&(s==='translate'?[...STAFFR,'translator'].includes(me.role):s==='edit'?[...STAFFR,'editor'].includes(me.role):s==='review'?isS(me.role):false);
 const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(x=>url(x));
 const pageText=k=>(CF&&CF.pages&&CF.pages[k])||PG[k][1];
+const lvlFrom=xp=>Math.floor(Math.sqrt(xp/20))+1,rankOf=l=>l<10?'E':l<20?'D':l<30?'C':l<40?'B':l<50?'A':'S';
+const myLvl=()=>(LV&&LV.lvl)||(me&&me.lvl)||1;
 const shrink=(file,w,h,q)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.max(w/im.width,h/im.height),sw=w/k,sh=h/k,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,w,h);res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)});
 const shrinkP=(file,s)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(s/im.width,s/im.height),w=im.width*k,h=im.height*k,c=document.createElement('canvas');c.width=c.height=s;c.getContext('2d').drawImage(im,(s-w)/2,(s-h)/2,w,h);res(c.toDataURL('image/png'))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)});
 const openDr=()=>document.body.classList.add('dopen');
 const closeDr=()=>document.body.classList.remove('dopen');
 const refreshMe=async()=>{const s=await getDoc(doc(db,'users',me.uid));me={uid:me.uid,...s.data()}};
 const planOn=(u,k)=>(u?.plans?.[k]||0)>Date.now();
+const mgs=async()=>{if(!MGL.length)MGL=(await getDocs(col('manga'))).docs.map(d=>({id:d.id,...d.data()}));return MGL};
 const fcount=async uid=>{const [a,b]=await Promise.all([getDocs(query(col('follows'),where('to','==',uid))),getDocs(query(col('follows'),where('from','==',uid)))]);return {fr:a.docs,fg:b.docs}};
-const fchips=f=>`<div class="chips"><span class="pt" style="background:#ffffff14;color:var(--tx)">👥 ${f.fr.length} متابع</span><span class="pt" style="background:#ffffff14;color:var(--tx)">➡️ يتابع ${f.fg.length}</span></div>`;
+const fchips=f=>`<div class="chips"><span class="pt g2">👥 ${f.fr.length} متابع</span><span class="pt g2">➡️ يتابع ${f.fg.length}</span></div>`;
+const stCol=u=>{const s=u.status||'on',on=(u.seen||0)>Date.now()-36e4;return s==='off'||!on?'#6b7280':s==='dnd'?'#ef4444':'#22c55e'};
 
+async function calcLevel(){
+if(!me)return;
+try{
+const g=n=>getDocs(query(col(n),where('uid','==',me.uid)));
+const [r,l,c]=await Promise.all([g('reads'),g('logins'),g('comments')]);
+const xp=r.size*10+l.size*5+c.size*5;LV={xp,lvl:lvlFrom(xp)};
+if((me.lvl||1)!==LV.lvl){await updateDoc(doc(db,'users',me.uid),{lvl:LV.lvl});me.lvl=LV.lvl}
+}catch(e){}
+}
+async function getNotifs(){
+const seen=me.seenAt||0;
+const [a,h,n,rp,fv,ch]=await Promise.all([getDocs(col('announce')),getDocs(col('hall')),getDocs(query(col('notifs'),where('to','==',me.uid))),getDocs(query(col('comments'),where('parentUid','==',me.uid))),getDocs(query(col('favs'),where('uid','==',me.uid))),getDocs(col('chapters'))]);
+const fm={};fv.docs.forEach(d=>{const x=d.data();fm[x.mid]=x.title});
+const it=[
+...a.docs.map(d=>{const x=d.data();return {t:tm(x.time),c:'gen',i:'📢',tx:'إعلان من '+esc(x.name)+': '+esc(String(x.text).slice(0,90)),v:'ann'}}),
+...h.docs.map(d=>{const x=d.data();return {t:tm(x.time),c:'gen',i:'🏆',tx:'إنجاز جديد: '+esc(x.title),v:'hall'}}),
+...n.docs.map(d=>{const x=d.data();return {t:tm(x.time),c:'gen',i:'👤',tx:esc(x.fromName)+' بدأ بمتابعتك',u:x.from}}),
+...rp.docs.filter(d=>d.data().uid!==me.uid).map(d=>{const x=d.data();return {t:tm(x.time),c:'reply',i:'↩️',tx:esc(x.name)+' رد على تعليقك: '+esc(String(x.text||'ملصق').slice(0,70)),m:x.mangaId}}),
+...ch.docs.filter(d=>fm[d.data().mangaId]).map(d=>{const x=d.data();return {t:tm(x.created),c:'chap',i:'📖',tx:'فصل جديد '+esc(x.num)+' في '+esc(fm[x.mangaId]),m:x.mangaId}})
+].sort((p,r)=>r.t-p.t);
+return {it,seen};
+}
 async function calcUnread(){
-  if(!me){UN=0;return}
-  try{
-    const seen=me.seenAt||0;
-    const [a,h,n]=await Promise.all([getDocs(col('announce')),getDocs(col('hall')),getDocs(query(col('notifs'),where('to','==',me.uid)))]);
-    UN=[...a.docs,...h.docs,...n.docs].filter(d=>tm(d.data().time)>seen).length;
-    navUI();
-  }catch(e){}
+if(!me){UN=0;return}
+try{const {it,seen}=await getNotifs();UN=it.filter(x=>x.t>seen).length;navUI()}catch(e){}
+}
+async function loadStk(){
+if(!me){STK=[];return}
+try{STK=(await getDocs(query(col('stickers'),where('uid','==',me.uid)))).docs.map(d=>({id:d.id,...d.data()}))}catch(e){STK=[]}
 }
 onAuthStateChanged(auth,async u=>{
-  if(u){
-    const ref=doc(db,'users',u.uid);let s=await getDoc(ref);
-    if(!s.exists()){await setDoc(ref,{name:(u.displayName||u.email.split('@')[0]).slice(0,30),email:u.email,role:'member',username:pending,created:serverTimestamp()});s=await getDoc(ref)}
-    me={uid:u.uid,...s.data()};guest=false;
-    setDoc(doc(db,'logins',u.uid+'_'+today()),{uid:u.uid,d:today()}).catch(()=>{});
-    calcUnread();
-  }else{me=null;UN=0}
-  render();
+if(u){
+const ref=doc(db,'users',u.uid);let s=await getDoc(ref);
+if(!s.exists()){await setDoc(ref,{name:(u.displayName||u.email.split('@')[0]).slice(0,30),email:u.email,role:'member',username:pending,created:serverTimestamp()});s=await getDoc(ref)}
+me={uid:u.uid,...s.data()};guest=false;
+setDoc(doc(db,'logins',u.uid+'_'+today()),{uid:u.uid,d:today()}).catch(()=>{});
+updateDoc(ref,{seen:Date.now()}).then(()=>{me.seen=Date.now()}).catch(()=>{});
+calcUnread();calcLevel().then(()=>render());loadStk();
+}else{me=null;UN=0;LV=null;STK=[]}
+render();
 });
+setInterval(()=>{if(me&&(me.status||'on')!=='off')updateDoc(doc(db,'users',me.uid),{seen:Date.now()}).then(()=>{me.seen=Date.now()}).catch(()=>{})},24e4);
 
 async function load(){
-  if(!C)C=Object.fromEntries((await getDocs(col('store'))).docs.map(d=>[d.id,{id:d.id,...d.data()}]));
-  if(!RK)RK=Object.fromEntries((await getDocs(col('ranks'))).docs.map(d=>[d.id,{id:d.id,...d.data()}]));
-  if(!CF)CF=(await getDoc(doc(db,'config','site'))).data()||{};
+if(!C)C=Object.fromEntries((await getDocs(col('store'))).docs.map(d=>[d.id,{id:d.id,...d.data()}]));
+if(!RK)RK=Object.fromEntries((await getDocs(col('ranks'))).docs.map(d=>[d.id,{id:d.id,...d.data()}]));
+if(!CF)CF=(await getDoc(doc(db,'config','site'))).data()||{};
 }
 function bg(){const b=(me&&me.bg)||CF.bg;$('#bgl').style.background=img(b)?`linear-gradient(#000a,#000d),url('${img(b)}') center/cover`:'none'}
 function navUI(){
-  const k=['home'];
-  if(me)k.push('ann','tasks');
-  k.push('hall','store','support');
-  if(canPub())k.push('trans','add');if(canMod())k.push('mod');if(canChat())k.push('chat');
-  if(me)k.push('profile');if(me?.role==='owner')k.push('owner','ai');
-  $('#dr').innerHTML=`<div class="dh"><div class="logo">MANGA<b>BARQ</b></div><button id="cx" aria-label="إغلاق">✕</button></div>
-  ${me?`<div class="box" style="margin:0 0 12px"><b>${esc(me.name)}</b><div>${bd(me.role)} <span class="pt">🪙 ${fmt(me.points||0)}</span></div></div>`:''}
-  ${k.map(x=>`<button class="di ${view===x?'on':''}" data-v="${x}"><span>${ic(x)}</span>${IC[x][1]}</button>`).join('')}
-  <div class="cap" style="margin:14px 12px 4px">معلومات</div>
-  ${Object.keys(PG).map(x=>`<button class="di s ${view==='p:'+x?'on':''}" data-v="p:${x}">${PG[x][0]}</button>`).join('')}
-  ${me?'<button class="di" id="lo"><span>🚪</span>تسجيل الخروج</button>':'<button class="di" id="tl"><span>🔑</span>تسجيل الدخول</button>'}`;
-  $('#who').innerHTML=me?`<button class="bellb" id="bell" aria-label="الإشعارات">🔔${UN?`<i class="bn">${UN>9?'9+':UN}</i>`:''}</button><span class="pt">🪙 ${fmt(me.points||0)}</span>`:'';
+const k=['home'];
+if(me)k.push('ann','tasks');
+k.push('hall','store','support');
+if(canPub())k.push('trans','add');if(canMod())k.push('mod');if(canChat())k.push('chat');
+if(me)k.push('profile');if(me?.role==='owner')k.push('owner','ai');
+$('#dr').innerHTML=`<div class="dh"><div class="logo">MANGA<b>BARQ</b></div><button id="cx" aria-label="إغلاق">✕</button></div>
+${me?`<div class="box" style="margin:0 0 12px"><b>${esc(me.name)}</b><div>${bd(me.role)} <span class="pt">🪙 ${fmt(me.points||0)}</span></div></div>`:''}
+${k.map(x=>`<button class="di ${view===x?'on':''}" data-v="${x}"><span>${ic(x)}</span>${IC[x][1]}</button>`).join('')}
+<div class="cap" style="margin:14px 12px 4px">معلومات</div>
+${Object.keys(PG).map(x=>`<button class="di s ${view==='p:'+x?'on':''}" data-v="p:${x}">${PG[x][0]}</button>`).join('')}
+${me?'<button class="di" id="lo"><span>🚪</span>تسجيل الخروج</button>':'<button class="di" id="tl"><span>🔑</span>تسجيل الدخول</button>'}`;
+$('#who').innerHTML=me?`${planOn(me,'noads')?'<span class="pill">بلا إعلانات</span>':''}<button class="bellb" id="bell" aria-label="الإشعارات">🔔${UN?`<i class="bn">${UN>9?'9+':UN}</i>`:''}</button><span class="pt">🪙 ${fmt(me.points||0)}</span>`:'';
 }
 function authUI(){
-  return `<div class="box"><div class="tabs">${[['login','دخول'],['signup','حساب جديد'],['forgot','نسيت كلمة المرور']].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
-  ${tab==='signup'?'<input id="un" placeholder="الاسم المعروض"><input id="us" dir="ltr" placeholder="@username (إنجليزي وأرقام و _)" autocapitalize="none">':''}
-  <input id="em" type="email" placeholder="الإيميل" autocomplete="email">
-  ${tab!=='forgot'?'<input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password">':''}
-  <div class="err" id="er"></div>${msg?`<div class="ok">${msg}</div>`:''}
-  <button class="b" id="go">${{login:'تسجيل الدخول',signup:'إنشاء الحساب',forgot:'إرسال رابط الاستعادة'}[tab]}</button>
-  <button class="link" id="gs">تصفح كضيف</button></div>`;
+return `<div class="box"><div class="tabs">${[['login','دخول'],['signup','حساب جديد'],['forgot','نسيت كلمة المرور']].map(t=>`<button data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
+${tab==='signup'?'<input id="un" placeholder="الاسم المعروض"><input id="us" dir="ltr" placeholder="@username (إنجليزي وأرقام و _)" autocapitalize="none">':''}
+<input id="em" type="email" placeholder="الإيميل" autocomplete="email">
+${tab!=='forgot'?'<input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password">':''}
+<div class="err" id="er"></div>${msg?`<div class="ok">${msg}</div>`:''}
+<button class="b" id="go">${{login:'تسجيل الدخول',signup:'إنشاء الحساب',forgot:'إرسال رابط الاستعادة'}[tab]}</button>
+<button class="link" id="gs">تصفح كضيف</button></div>`;
 }
 async function homeUI(){
-  const ms=(await getDocs(col('manga'))).docs.map(d=>({id:d.id,...d.data()}));
-  return `<img class="hero" src="banner.jpg?v=3" alt="MANGA BARQ"><h2>الرئيسية</h2>${ms.length?`<div class="grid">${ms.map((m,i)=>`<div data-m="${m.id}"><div class="cv" style="${cvs(m,i)}">${esc(m.title)}</div><div class="cap">${esc(m.genre)}</div></div>`).join('')}</div>`:'<div class="box">لا توجد مانجا بعد. الإدارة والمحررون يضيفونها من قسم إضافة.</div>'}
-  ${me?'':'<div class="box"><div>الضيف يشاهد فقط. سجّل الدخول للقراءة والتعليق.</div><button class="b" id="tl">تسجيل الدخول</button></div>'}`;
+const all=(await mgs()).slice().sort((a,b)=>tm(b.created)-tm(a.created));
+const gs=[...new Set(all.flatMap(m=>String(m.genre||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean)))];
+const ms=all.filter(m=>(!gen||String(m.genre||'').includes(gen))&&(!q||String(m.title).toLowerCase().includes(q.toLowerCase())));
+return `<img class="hero" src="banner.jpg?v=3" alt="MANGA BARQ"><h2>الرئيسية</h2>
+<div style="margin:0 16px 12px"><input id="hs" placeholder="🔍 ابحث عن مانجا..." value="${esc(q)}"></div>
+${gs.length?`<div class="chips2" style="margin:0 16px 12px"><button class="chip ${gen?'':'on'}" data-gen="">الكل</button>${gs.map(g=>`<button class="chip ${gen===g?'on':''}" data-gen="${esc(g)}">${esc(g)}</button>`).join('')}</div>`:''}
+<div id="hg">${hgrid(ms)}</div>
+${me?'':'<div class="box"><div>الضيف يشاهد فقط. سجّل الدخول للقراءة والتعليق.</div><button class="b" id="tl">تسجيل الدخول</button></div>'}`;
 }
+const hgrid=ms=>ms.length?`<div class="grid">${ms.map((m,i)=>`<div data-m="${m.id}"><div class="cv" style="${cvs(m,i)}">${esc(m.title)}</div><div class="cap">${esc(m.genre)}</div></div>`).join('')}</div>`:'<div class="box">لا توجد نتائج. الإدارة والمحررون يضيفون المانجا من قسم إضافة.</div>';
 async function annUI(){
-  const L=(await getDocs(col('announce'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>tm(b.time)-tm(a.time)).slice(0,30);
-  return `<h2>الإعلانات</h2>${hasP('announce')?`<div class="box"><textarea id="at" rows="3" placeholder="اكتب إعلاناً يراه الجميع"></textarea><button class="b" id="pann">نشر للجميع</button></div>`:''}
-  ${L.map(a=>`<div class="cm"><b>${esc(a.name)}</b> <span class="un">${when(a.time)}</span><p>${rich(a.text)}</p>${me&&(me.role==='owner'||me.uid===a.uid)?`<button class="sm" data-da="${a.id}">حذف</button>`:''}</div>`).join('')||'<div class="box">لا توجد إعلانات.</div>'}`;
+const L=(await getDocs(col('announce'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>tm(b.time)-tm(a.time)).slice(0,30);
+return `<h2>الإعلانات</h2>${hasP('announce')?`<div class="box"><textarea id="at" rows="3" placeholder="اكتب إعلاناً يراه الجميع"></textarea><button class="b" id="pann">نشر للجميع</button></div>`:''}
+${L.map(a=>`<div class="cm"><b>${esc(a.name)}</b> <span class="un">${when(a.time)}</span><p>${rich(a.text)}</p>${me&&(me.role==='owner'||me.uid===a.uid)?`<button class="sm" data-da="${a.id}">حذف</button>`:''}</div>`).join('')||'<div class="box">لا توجد إعلانات.</div>'}`;
 }
 async function hallUI(){
-  const L=(await getDocs(col('hall'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>tm(b.time)-tm(a.time));
-  return `<h2>قسم الفخر</h2>${L.map(h=>`<div class="cm hl"><b>🏆 ${esc(h.title)}</b> <span class="un">${when(h.time)}</span><p>${esc(h.text)}</p>${me?.role==='owner'?`<button class="sm" data-dh="${h.id}">حذف</button>`:''}</div>`).join('')||'<div class="box">سنضيف هنا إنجازاتنا مع الأيام.</div>'}`;
+const L=(await getDocs(col('hall'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>tm(b.time)-tm(a.time));
+return `<h2>قسم الفخر</h2>${L.map(h=>`<div class="cm hl"><b>🏆 ${esc(h.title)}</b> <span class="un">${when(h.time)}</span><p>${esc(h.text)}</p>${me?.role==='owner'?`<button class="sm" data-dh="${h.id}">حذف</button>`:''}</div>`).join('')||'<div class="box">سنضيف هنا إنجازاتنا مع الأيام.</div>'}`;
 }
 async function notifUI(){
-  const seen=me.seenAt||0;
-  const [a,h,n]=await Promise.all([getDocs(col('announce')),getDocs(col('hall')),getDocs(query(col('notifs'),where('to','==',me.uid)))]);
-  const it=[
-    ...a.docs.map(d=>{const x=d.data();return {t:tm(x.time),i:'📢',tx:'إعلان من '+esc(x.name)+': '+esc(String(x.text).slice(0,90)),v:'ann'}}),
-    ...h.docs.map(d=>{const x=d.data();return {t:tm(x.time),i:'🏆',tx:'إنجاز جديد: '+esc(x.title),v:'hall'}}),
-    ...n.docs.map(d=>{const x=d.data();return {t:tm(x.time),i:'👤',tx:esc(x.fromName)+' بدأ بمتابعتك',u:x.from}})
-  ].sort((p,q)=>q.t-p.t).slice(0,40);
-  const out=`<h2>الإشعارات</h2>${it.map(x=>`<div class="cm ${x.t>seen?'un2':''}" ${x.u?`data-uid="${x.u}"`:`data-v="${x.v}"`} style="cursor:pointer">${x.i} ${x.tx}<div class="cap">${wms(x.t)}</div></div>`).join('')||'<div class="box">لا توجد إشعارات.</div>'}`;
-  updateDoc(doc(db,'users',me.uid),{seenAt:Date.now()}).then(()=>{me.seenAt=Date.now();UN=0;navUI()}).catch(()=>{});
-  return out;
+const {it,seen}=await getNotifs();
+const F=it.filter(x=>ntab==='all'||x.c===ntab).slice(0,50);
+const out=`<h2>الإشعارات</h2><div class="tabs" style="margin:0 16px 12px">${[['all','الكل'],['chap','فصول'],['reply','ردود'],['gen','عام']].map(([k,v])=>`<button data-nt="${k}" class="${ntab===k?'on':''}">${v}</button>`).join('')}</div>
+<div style="margin:0 16px 10px"><button class="b g" id="nread">تحديد الكل كمقروء</button></div>
+${F.map(x=>`<div class="cm ${x.t>seen?'un2':''}" ${x.u?`data-uid="${x.u}"`:x.m?`data-m="${x.m}"`:`data-v="${x.v}"`} style="cursor:pointer">${x.i} ${x.tx}<div class="cap">${wms(x.t)}</div></div>`).join('')||'<div class="box">لا توجد إشعارات.</div>'}`;
+return out;
 }
 function pageUI(k){
-  if(!PG[k])return '<div class="box">الصفحة غير موجودة</div>';
-  let ex='';
-  if(k==='contact'||k==='dmca'){
-    ex=(CF.contact?`<div class="box"><b>البريد:</b> <a dir="ltr" href="mailto:${esc(CF.contact)}">${esc(CF.contact)}</a></div>`:'<div class="box cap">لم يضف المالك بريد التواصل بعد.</div>')+(url(CF.discord)?`<div class="box"><a class="b" href="${url(CF.discord)}" target="_blank" rel="noopener">ديسكورد</a></div>`:'');
-  }
-  return `<h2>${PG[k][0]}</h2><div class="box" style="white-space:pre-wrap;line-height:1.9">${esc(pageText(k))}</div>${ex}`;
+if(!PG[k])return '<div class="box">الصفحة غير موجودة</div>';
+let ex='';
+if(k==='contact'||k==='dmca'){
+ex=(CF.contact?`<div class="box"><b>البريد:</b> <a dir="ltr" href="mailto:${esc(CF.contact)}">${esc(CF.contact)}</a></div>`:'<div class="box cap">لم يضف المالك بريد التواصل بعد.</div>')+(url(CF.discord)?`<div class="box"><a class="b" href="${url(CF.discord)}" target="_blank" rel="noopener">ديسكورد</a></div>`:'');
 }
+return `<h2>${PG[k][0]}</h2><div class="box" style="white-space:pre-wrap;line-height:1.9">${esc(pageText(k))}</div>${ex}`;
+}
+function bdPrev(i,s=''){return `<div class="cm ef bd ef-${et(i.etype)}" style="margin:0;--c1:${cc(i.c1)};--c2:${cc(i.c2)};${s}"><b>${esc(me?.name||'اسمك')}</b><p>هذا شكل تعليقك</p></div>`}
 function storeUI(){
-  const o=me?.owned||[];
-  const L=Object.values(C).filter(i=>stab==='frames'?i.type==='frame':stab==='fx'?i.type==='effect':i.type==='plan').sort((a,b)=>a.price-b.price);
-  const card=i=>{
-    if(i.type==='plan'){
-      const on=planOn(me,i.id);
-      return `<div class="box" style="margin:0"><b>${esc(i.name)}</b><div class="cap">${esc(i.desc)}</div><div class="cap">🪙 ${fmt(i.price)} · ${esc(i.days)} يوم</div>${on?`<div class="ok">فعّالة حتى ${new Date(me.plans[i.id]).toLocaleDateString('ar')}</div>`:''}<button class="b" data-bp="${i.id}">${on?'تجديد':'شراء'}</button></div>`;
-    }
-    const pv=i.type==='frame'?`<div class="pv">${av({avatar:me?.avatar,frame:i.id},70)}</div>`:`<div class="ban ef ef-${et(i.etype)}" style="--c1:${cc(i.c1)};--c2:${cc(i.c2)};height:70px;margin:0"></div>`;
-    const eq=[me?.frame,me?.effect].includes(i.id);
-    return `<div class="box" style="margin:0">${pv}<b>${esc(i.name)}</b><div class="cap">${i.type==='frame'?'إطار':'تأثير بانر'} · 🪙 ${fmt(i.price)}</div>${o.includes(i.id)?`<button class="sm" data-eq="${i.id}">${eq?'إلغاء التفعيل':'تفعيل'}</button>`:`<button class="b" data-buy="${i.id}">شراء</button>`}</div>`;
-  };
-  return `<h2>المتجر</h2><div class="box">رصيدك: <b>🪙 ${me?fmt(me.points||0):'سجّل الدخول'}</b></div>
-  <div class="tabs" style="margin:0 16px 12px">${[['frames','الإطارات'],['fx','التأثيرات'],['plans','الباقات']].map(t=>`<button data-st="${t[0]}" class="${stab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
-  ${L.length?`<div class="grid">${L.map(card).join('')}</div>`:'<div class="box">لا توجد عناصر بعد. المالك يضيفها من لوحته.</div>'}`;
+const o=me?.owned||[],lv=myLvl();
+const L=Object.values(C).filter(i=>stab==='frames'?i.type==='frame':stab==='fx'?i.type==='effect':stab==='boards'?i.type==='board':i.type==='plan').sort((a,b)=>a.price-b.price);
+const card=i=>{
+if(i.type==='plan'){
+const on=planOn(me,i.id);
+return `<div class="box" style="margin:0"><b>${esc(i.name)}</b><div class="cap">${esc(i.desc)}</div><div class="cap">🪙 ${fmt(i.price)} · ${esc(i.days)} يوم</div>${on?`<div class="ok">فعّالة حتى ${new Date(me.plans[i.id]).toLocaleDateString('ar')}</div>`:''}<button class="b" data-bp="${i.id}">${on?'تجديد':'شراء'}</button></div>`;
+}
+const pvw=i.type==='frame'?`<div class="pv">${av({avatar:me?.avatar,frame:i.id},70)}</div>`:i.type==='effect'?`<div class="ban ef ef-${et(i.etype)}" style="--c1:${cc(i.c1)};--c2:${cc(i.c2)};height:70px;margin:0"></div>`:bdPrev(i);
+const eq=[me?.frame,me?.effect,me?.board].includes(i.id),lock=(i.lvl||0)>lv;
+const tn=i.type==='frame'?'إطار':i.type==='effect'?'بانر':'لوحة تعليق';
+return `<div class="box" style="margin:0">${pvw}<b>${esc(i.name)}</b><div class="cap">${tn} · 🪙 ${fmt(i.price)}${i.lvl?` · 🔒 مستوى ${i.lvl}`:''}</div><button class="sm" data-pv="${i.id}">معاينة على ملفي</button>${o.includes(i.id)?`<button class="sm" data-eq="${i.id}">${eq?'إلغاء التفعيل':'تفعيل'}</button>`:lock?`<button class="b g" disabled>يتطلب المستوى ${i.lvl}</button>`:`<button class="b" data-buy="${i.id}">شراء</button>`}</div>`;
+};
+return `<h2>المتجر</h2><div class="box">رصيدك: <b>🪙 ${me?fmt(me.points||0):'سجّل الدخول'}</b> · مستواك ${me?lv:'—'}</div>
+<div class="tabs" style="margin:0 16px 12px">${[['frames','الإطارات'],['fx','البانرات'],['boards','لوحات التعليق'],['plans','الباقات']].map(t=>`<button data-st="${t[0]}" class="${stab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
+${L.length?`<div class="grid">${L.map(card).join('')}</div>`:'<div class="box">لا توجد عناصر بعد. المالك يضيفها من لوحته.</div>'}`;
+}
+function pvUI(){
+const i=C[pv];if(!i)return '';
+const u={...me,frame:i.type==='frame'?i.id:me.frame,effect:i.type==='effect'?i.id:me.effect};
+return `<div class="mdl"><div><b>معاينة على ملفك: ${esc(i.name)}</b>${head(u)}${i.type==='board'?bdPrev(i):''}<button class="b g" id="pvx">إغلاق</button></div></div>`;
+}
+function wnUI(){
+const s=WN[wnI];
+return `<div class="mdl"><div><b>🔴 الجديد في مانجا برق</b><div style="font-size:42px;text-align:center">${s[0]}</div><h2 style="margin:0">${s[1]}</h2><div style="line-height:1.9;color:var(--mut)">${s[2]}</div><div class="dots">${WN.map((_,k)=>`<i class="${k===wnI?'on':''}"></i>`).join('')}</div>
+<div style="display:flex;gap:8px">${wnI>0?'<button class="b g" id="wnp">السابق</button>':''}${wnI<WN.length-1?'<button class="b" id="wnn">التالي</button>':'<button class="b" id="wnx">ابدأ</button>'}<button class="b g" id="wnx" style="max-width:90px">تخطي</button></div></div></div>`;
 }
 async function tasksUI(){
-  if(!MD)MD=Object.fromEntries((await getDocs(col('missions'))).docs.map(d=>[d.id,{id:d.id,...d.data()}]));
-  const q=n=>getDocs(query(col(n),where('uid','==',me.uid))).then(s=>s.docs.map(d=>d.data()));
-  const [rd,lo,cm,cl]=await Promise.all([q('reads'),q('logins'),q('comments'),q('claims')]);
-  const now=Date.now(),ms=PMS[tkind],p=Math.floor(now/ms),inP=t=>Math.floor(t/ms)===p;
-  const cnt={read:rd.filter(x=>inP(x.d*DAY)).length,login:lo.filter(x=>inP(x.d*DAY)).length,comment:cm.filter(x=>x.time?.seconds&&inP(x.time.seconds*1000)).length};
-  const done=new Set(cl.map(x=>x.mid+'_'+x.idx));
-  const mult=planOn(me,'x2')?2:1;
-  const left=Math.ceil((ms-(now%ms))/36e5),lt=left>47?Math.ceil(left/24)+' يوم':left+' ساعة';
-  const L=Object.values(MD).filter(m=>m.kind===tkind).sort((a,b)=>a.target-b.target);
-  return `<h2>المهام</h2><div class="tabs" style="margin:0 16px 12px">${Object.keys(KN).map(k=>`<button data-tk="${k}" class="${tkind===k?'on':''}">${KN[k]}</button>`).join('')}</div>
-  <div class="cap" style="margin:0 16px 10px">تتجدد بعد ${lt}${mult>1?' · مضاعفة النقاط فعّالة ×2':''}</div>
-  ${L.length?L.map(m=>{const c=Math.min(cnt[m.type]||0,m.target),ok=c>=m.target,dn=done.has(m.id+'_'+p);return `<div class="box tk"><div class="t">${esc(m.title)}</div><div class="cap">${esc(m.desc)}</div><div class="cap">التقدم: ${c} / ${m.target}</div><div class="bar"><i style="width:${Math.round(c/m.target*100)}%"></i></div><div class="r">🪙 ${fmt(m.reward*mult)}</div>${dn?'<button class="b g" disabled>✓ تم الاستلام</button>':ok?`<button class="b" data-cl="${m.id}">استلام المكافأة</button>`:'<button class="b g" disabled>لم تكتمل بعد</button>'}</div>`}).join(''):'<div class="box">لا توجد مهام بعد. المالك يضيفها من لوحته.</div>'}`;
+if(!MD)MD=Object.fromEntries((await getDocs(col('missions'))).docs.map(d=>[d.id,{id:d.id,...d.data()}]));
+const qq=n=>getDocs(query(col(n),where('uid','==',me.uid))).then(s=>s.docs.map(d=>d.data()));
+const [rd,lo,cm,cl]=await Promise.all([qq('reads'),qq('logins'),qq('comments'),qq('claims')]);
+const now=Date.now(),ms=PMS[tkind],p=Math.floor(now/ms),inP=t=>Math.floor(t/ms)===p;
+const cnt={read:rd.filter(x=>inP(x.d*DAY)).length,login:lo.filter(x=>inP(x.d*DAY)).length,comment:cm.filter(x=>x.time?.seconds&&inP(x.time.seconds*1000)).length};
+const done=new Set(cl.map(x=>x.mid+'_'+x.idx));
+const mult=planOn(me,'x2')?2:1;
+const left=Math.ceil((ms-(now%ms))/36e5),lt=left>47?Math.ceil(left/24)+' يوم':left+' ساعة';
+const L=Object.values(MD).filter(m=>m.kind===tkind).sort((a,b)=>a.target-b.target);
+return `<h2>المهام</h2><div class="tabs" style="margin:0 16px 12px">${Object.keys(KN).map(k=>`<button data-tk="${k}" class="${tkind===k?'on':''}">${KN[k]}</button>`).join('')}</div>
+<div class="cap" style="margin:0 16px 10px">تتجدد بعد ${lt}${mult>1?' · مضاعفة النقاط فعّالة ×2':''}</div>
+${L.length?L.map(m=>{const c=Math.min(cnt[m.type]||0,m.target),ok=c>=m.target,dn=done.has(m.id+'_'+p);return `<div class="box tk"><div class="t">${esc(m.title)}</div><div class="cap">${esc(m.desc)}</div><div class="cap">التقدم: ${c} / ${m.target}</div><div class="bar"><i style="width:${Math.round(c/m.target*100)}%"></i></div><div class="r">🪙 ${fmt(m.reward*mult)}</div>${dn?'<button class="b g" disabled>✓ تم الاستلام</button>':ok?`<button class="b" data-cl="${m.id}">استلام المكافأة</button>`:'<button class="b g" disabled>لم تكتمل بعد</button>'}</div>`}).join(''):'<div class="box">لا توجد مهام بعد. المالك يضيفها من لوحته.</div>'}`;
 }
 async function transUI(){
-  MGL=(await getDocs(col('manga'))).docs.map(d=>({id:d.id,...d.data()}));
-  const L=(await getDocs(col('tasks'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>tm(b.created)-tm(a.created));
-  const F=L.filter(t=>tf==='all'||t.stage===tf);
-  return `<h2>مسار الترجمة</h2>
-  <div class="tabs" style="margin:0 16px 12px;overflow-x:auto">${[['all','الكل'],['translate','ترجمة'],['edit','تحرير'],['review','مراجعة'],['done','منتهي']].map(([k,v])=>`<button data-tf="${k}" class="${tf===k?'on':''}">${v}${k==='all'?'':' ('+L.filter(t=>t.stage===k).length+')'}</button>`).join('')}</div>
-  ${F.map(t=>`<div class="row" data-tk2="${t.id}" style="cursor:pointer"><div><b>${esc(t.title)}</b> · الفصل ${esc(t.num)} ${t.ai?'<span class="pt">AI</span>':''}<div class="cap">المرحلة: <span class="stg">${STG[t.stage]||''}</span> · من ${esc(t.by)}</div></div><span class="sm">فتح</span></div>`).join('')||'<div class="box">لا توجد فصول في هذه المرحلة.</div>'}
-  <h2>فصل خام جديد</h2><div class="box"><select id="tm">${MGL.map((m,i)=>`<option value="${i}">${esc(m.title)}</option>`).join('')}</select><input id="tn" type="number" placeholder="رقم الفصل"><textarea id="tr" rows="5" placeholder="روابط صور الفصل الخام، رابط في كل سطر (https://...)"></textarea><textarea id="tnote" rows="2" placeholder="ملاحظات للمترجم (اختياري)"></textarea><div class="err" id="er"></div><div class="cap">ارفع فقط أعمالاً لك حقوقها أو بإذن أصحابها.</div><button class="b" id="mk">إنشاء</button></div>`;
+MGL=[];await mgs();
+const L=(await getDocs(col('tasks'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>tm(b.created)-tm(a.created));
+const F=L.filter(t=>tf==='all'||t.stage===tf);
+return `<h2>مسار الترجمة</h2>
+<div class="tabs" style="margin:0 16px 12px">${[['all','الكل'],['translate','ترجمة'],['edit','تحرير'],['review','مراجعة'],['done','منتهي']].map(([k,v])=>`<button data-tf="${k}" class="${tf===k?'on':''}">${v}${k==='all'?'':' ('+L.filter(t=>t.stage===k).length+')'}</button>`).join('')}</div>
+${F.map(t=>`<div class="row" data-tk2="${t.id}" style="cursor:pointer"><div><b>${esc(t.title)}</b> · الفصل ${esc(t.num)} ${t.ai?'<span class="pt">AI</span>':''}<div class="cap">المرحلة: <span class="stg">${STG[t.stage]||''}</span> · من ${esc(t.by)}</div></div><span class="sm">فتح</span></div>`).join('')||'<div class="box">لا توجد فصول في هذه المرحلة.</div>'}
+<h2>فصل خام جديد</h2><div class="box"><select id="tm">${MGL.map((m,i)=>`<option value="${i}">${esc(m.title)}</option>`).join('')}</select><input id="tn" type="number" placeholder="رقم الفصل"><textarea id="tr" rows="5" placeholder="روابط صور الفصل الخام، رابط في كل سطر (https://...)"></textarea><textarea id="tnote" rows="2" placeholder="ملاحظات للمترجم (اختياري)"></textarea><div class="err" id="er"></div><div class="cap">ارفع فقط أعمالاً لك حقوقها أو بإذن أصحابها.</div><button class="b" id="mk">إنشاء</button></div>`;
 }
 async function taskUI(){
-  const s=await getDoc(doc(db,'tasks',tk));if(!s.exists())return '<div class="box">الفصل غير موجود</div>';
-  const t=s.data(),can=canStage(t.stage),raw=lines((t.rawPages||[]).join('\n'));
-  const tp=(t.tPages||[]).filter(u=>url(u));
-  let body='';
-  if(t.stage==='translate'&&can){
-    body=`<div class="box"><b>الترجمة</b><textarea id="tp" rows="5" placeholder="روابط صور الصفحات المترجمة، رابط في كل سطر (https://...)">${esc(tp.join('\n'))}</textarea><textarea id="tx" rows="4" placeholder="ملاحظات الترجمة">${esc(t.tNotes||'')}</textarea><div class="err" id="er"></div><button class="b g" id="tsave">حفظ</button><button class="b" id="tgo">إرسال للتحرير</button></div>
-    <div class="box"><b>مسودة بالذكاء الاصطناعي (اختياري)</b><div class="cap">الصق نصاً قصيراً من الفصل. استخدمه للأعمال المرخصة فقط، وراجع النتيجة.</div><textarea id="src" rows="4" placeholder="النص الأصلي"></textarea><button class="b g" id="aid">اطلب مسودة</button><div class="aio" id="aio"></div></div>`;
-  }else if(t.stage==='edit'&&can){
-    body=`<div class="box"><b>التحرير</b>${t.tNotes?`<div class="cap">ملاحظات المترجم:</div><div class="aio">${esc(t.tNotes)}</div>`:''}<textarea id="tp" rows="5" placeholder="روابط الصفحات النهائية، رابط في كل سطر">${esc(tp.join('\n'))}</textarea><textarea id="ex" rows="3" placeholder="ملاحظات المحرر">${esc(t.eNotes||'')}</textarea><div class="err" id="er"></div><button class="b g" id="tsave">حفظ</button><button class="b" id="tgo">إرسال للمراجعة</button></div>`;
-  }else if(t.stage==='review'&&can){
-    body=`<div class="box"><b>المراجعة</b>${t.tNotes?`<div class="cap">ملاحظات المترجم:</div><div class="aio">${esc(t.tNotes)}</div>`:''}${t.eNotes?`<div class="cap">ملاحظات المحرر:</div><div class="aio">${esc(t.eNotes)}</div>`:''}<textarea id="rn" rows="2" placeholder="سبب الإرجاع (إذا سترجع الفصل)"></textarea><button class="b" id="tpub">موافقة ونشر</button><button class="b g" id="trej">إرجاع للترجمة</button></div>`;
-  }else if(t.stage==='done'){
-    body=`<div class="box">تم نشر الفصل.<button class="b g" data-m="${esc(t.mangaId)}">فتح صفحة المانجا</button></div>`;
-  }else{
-    body=`<div class="box">هذه المرحلة (${STG[t.stage]||''}) من شغل رتبة أخرى.</div>`;
-  }
-  return `<h2>${esc(t.title)} · الفصل ${esc(t.num)}</h2>
-  <div class="box"><div>المرحلة: <span class="stg">${STG[t.stage]||''}</span> ${t.ai?'<span class="pt">AI</span>':''}</div>${t.notes?`<div class="aio">${esc(t.notes)}</div>`:''}${t.rej?`<div class="err">سبب الإرجاع: ${esc(t.rej)}</div>`:''}
-  <div class="cap">الصفحات الخام (${raw.length}):</div><div style="word-break:break-all;font-size:12px">${raw.slice(0,8).map(u=>`<a href="${u}" target="_blank" rel="noopener">${esc(u.slice(8,70))}</a>`).join('<br>')}${raw.length>8?'<br>...':''}</div>
-  ${(t.log||[]).length?`<div class="cap">السجل:</div>${(t.log||[]).slice(-6).map(l=>`<div class="cap">${esc(l.s)} — ${esc(l.by)} — ${wms(l.t)}</div>`).join('')}`:''}</div>
-  ${body}
-  ${t.stage==='review'&&tp.length?`<h2>معاينة الصفحات</h2><div class="rd" style="padding:0 16px">${tp.slice(0,12).map(u=>`<img loading="lazy" src="${url(u)}" alt="">`).join('')}</div>`:''}
-  <div class="box"><button class="b g" data-v="trans">رجوع</button>${me&&isS(me.role)?`<button class="b g" data-dtk="${tk}">حذف الفصل من المسار</button>`:''}</div>`;
+const s=await getDoc(doc(db,'tasks',tk));if(!s.exists())return '<div class="box">الفصل غير موجود</div>';
+const t=s.data(),can=canStage(t.stage),raw=lines((t.rawPages||[]).join('\n'));
+const tp=(t.tPages||[]).filter(u=>url(u));
+let body='';
+if(t.stage==='translate'&&can){
+body=`<div class="box"><b>الترجمة</b><textarea id="tp" rows="5" placeholder="روابط صور الصفحات المترجمة، رابط في كل سطر (https://...)">${esc(tp.join('\n'))}</textarea><textarea id="tx" rows="4" placeholder="ملاحظات الترجمة">${esc(t.tNotes||'')}</textarea><div class="err" id="er"></div><button class="b g" id="tsave">حفظ</button><button class="b" id="tgo">إرسال للتحرير</button></div>
+<div class="box"><b>مسودة بالذكاء الاصطناعي (اختياري)</b><div class="cap">الصق نصاً قصيراً من الفصل. استخدمه للأعمال المرخصة فقط، وراجع النتيجة.</div><textarea id="src" rows="4" placeholder="النص الأصلي"></textarea><button class="b g" id="aid">اطلب مسودة</button><div class="aio" id="aio"></div></div>`;
+}else if(t.stage==='edit'&&can){
+body=`<div class="box"><b>التحرير</b>${t.tNotes?`<div class="cap">ملاحظات المترجم:</div><div class="aio">${esc(t.tNotes)}</div>`:''}<textarea id="tp" rows="5" placeholder="روابط الصفحات النهائية، رابط في كل سطر">${esc(tp.join('\n'))}</textarea><textarea id="ex" rows="3" placeholder="ملاحظات المحرر">${esc(t.eNotes||'')}</textarea><div class="err" id="er"></div><button class="b g" id="tsave">حفظ</button><button class="b" id="tgo">إرسال للمراجعة</button></div>`;
+}else if(t.stage==='review'&&can){
+body=`<div class="box"><b>المراجعة</b>${t.tNotes?`<div class="cap">ملاحظات المترجم:</div><div class="aio">${esc(t.tNotes)}</div>`:''}${t.eNotes?`<div class="cap">ملاحظات المحرر:</div><div class="aio">${esc(t.eNotes)}</div>`:''}<textarea id="rn" rows="2" placeholder="سبب الإرجاع (إذا سترجع الفصل)"></textarea><button class="b" id="tpub">موافقة ونشر</button><button class="b g" id="trej">إرجاع للترجمة</button></div>`;
+}else if(t.stage==='done'){
+body=`<div class="box">تم نشر الفصل.<button class="b g" data-m="${esc(t.mangaId)}">فتح صفحة المانجا</button></div>`;
+}else{
+body=`<div class="box">هذه المرحلة (${STG[t.stage]||''}) من شغل رتبة أخرى.</div>`;
+}
+return `<h2>${esc(t.title)} · الفصل ${esc(t.num)}</h2>
+<div class="box"><div>المرحلة: <span class="stg">${STG[t.stage]||''}</span> ${t.ai?'<span class="pt">AI</span>':''}</div>${t.notes?`<div class="aio">${esc(t.notes)}</div>`:''}${t.rej?`<div class="err">سبب الإرجاع: ${esc(t.rej)}</div>`:''}
+<div class="cap">الصفحات الخام (${raw.length}):</div><div style="word-break:break-all;font-size:12px">${raw.slice(0,8).map(u=>`<a href="${u}" target="_blank" rel="noopener">${esc(u.slice(8,70))}</a>`).join('<br>')}${raw.length>8?'<br>...':''}</div>
+${(t.log||[]).length?`<div class="cap">السجل:</div>${(t.log||[]).slice(-6).map(l=>`<div class="cap">${esc(l.s)} — ${esc(l.by)} — ${wms(l.t)}</div>`).join('')}`:''}</div>
+${body}
+${t.stage==='review'&&tp.length?`<h2>معاينة الصفحات</h2><div class="rd" style="padding:0 16px">${tp.slice(0,12).map(u=>`<img loading="lazy" src="${url(u)}" alt="">`).join('')}</div>`:''}
+<div class="box"><button class="b g" data-v="trans">رجوع</button>${me&&isS(me.role)?`<button class="b g" data-dtk="${tk}">حذف الفصل من المسار</button>`:''}</div>`;
 }
 async function supportUI(){
-  const us=me?(await getDocs(col('users'))).docs.map(d=>d.data()).filter(u=>u.donated>0).sort((a,b)=>b.donated-a.donated).slice(0,10):[];
-  const id=me?'user:'+(me.username||me.uid.slice(0,8)):'سجّل الدخول أولاً';
-  return `<h2>ادعمنا</h2><div class="box"><b>كل 1$ = 1000 نقطة</b><input id="ca" type="number" min="1" value="5"><div id="cr" class="ok">ستحصل على 5000 نقطة</div></div>
-  <div class="box"><b>خطوات الدعم</b><div>1) انسخ معرّفك: <b dir="ltr">${esc(id)}</b></div><div>2) الصقه في خانة الرسالة (message) في Ko-fi، وليس خانة الاسم.</div><div>3) أكمل الدعم، وتضاف نقاطك من الإدارة بعد التحقق.</div>${url(CF.kofi)?`<a class="b" href="${url(CF.kofi)}" target="_blank" rel="noopener">ادعم عبر Ko-fi</a>`:'<div class="cap">لم يضف المالك رابط Ko-fi بعد.</div>'}</div>
-  <h2>أكبر الداعمين</h2>${us.map((u,i)=>`<div class="row"><div>${i+1}. <b>${esc(u.name)}</b> ${tier(u.donated)}</div></div>`).join('')||'<div class="box">لا يوجد داعمون بعد.</div>'}`;
+const us=me?(await getDocs(col('users'))).docs.map(d=>d.data()).filter(u=>u.donated>0).sort((a,b)=>b.donated-a.donated).slice(0,10):[];
+const id=me?'user:'+(me.username||me.uid.slice(0,8)):'سجّل الدخول أولاً';
+return `<h2>ادعمنا</h2><div class="box"><b>كل 1$ = 1000 نقطة</b><input id="ca" type="number" min="1" value="5"><div id="cr" class="ok">ستحصل على 5000 نقطة</div></div>
+<div class="box"><b>خطوات الدعم</b><div>1) انسخ معرّفك: <b dir="ltr">${esc(id)}</b></div><div>2) الصقه في خانة الرسالة (message) في Ko-fi، وليس خانة الاسم.</div><div>3) أكمل الدعم، وتضاف نقاطك من الإدارة بعد التحقق.</div>${url(CF.kofi)?`<a class="b" href="${url(CF.kofi)}" target="_blank" rel="noopener">ادعم عبر Ko-fi</a>`:'<div class="cap">لم يضف المالك رابط Ko-fi بعد.</div>'}</div>
+<h2>أكبر الداعمين</h2>${us.map((u,i)=>`<div class="row"><div>${i+1}. <b>${esc(u.name)}</b> ${tier(u.donated)}</div></div>`).join('')||'<div class="box">لا يوجد داعمون بعد.</div>'}`;
+}
+function cmHtml(c,vt,isRp){
+CMS[c.id]=c;
+const b=C[c.board],v=vt[c.id]||{up:0,dn:0,my:0};
+return `<div class="cm ${isRp?'rp':''} ${b?'ef bd ef-'+et(b.etype):''}" style="${b?`--c1:${cc(b.c1)};--c2:${cc(b.c2)}`:''}"><div><span class="nm" data-uid="${c.uid}">${esc(c.name)}</span> ${c.username?`<span class="un">@${esc(c.username)}</span>`:''} ${bd(c.role)} ${(c.badges||[]).map(rkb).join(' ')}</div>
+${c.text?`<p>${rich(c.text)}</p>`:''}${img(c.st)?`<img class="stk" src="${img(c.st)}" alt="">`:''}
+<div class="acts"><button class="vb ${v.my===1?'on':''}" data-vt="${c.id}|1">👍 ${v.up}</button><button class="vb ${v.my===-1?'on':''}" data-vt="${c.id}|-1">👎 ${v.dn}</button>
+${me&&!muted()?`<button class="vb" data-rpl="${c.id}">↩️ رد</button>`:''}${me&&img(c.st)?`<button class="vb" data-sv="${c.id}">💾 حفظ الملصق</button>`:''}${me&&me.uid!==c.uid?`<button class="vb" data-rp="${c.id}">🚩</button>`:''}${me&&(isS(me.role)||me.uid===c.uid)?`<button class="vb" data-dc="${c.id}">حذف</button>`:''}</div></div>`;
 }
 async function mangaUI(){
-  const md=await getDoc(doc(db,'manga',cur));if(!md.exists())return '<div class="box">المانجا غير موجودة</div>';const m=md.data();
-  const none={docs:[]};
-  const cs=(await getDocs(query(col('chapters'),where('mangaId','==',cur))).catch(()=>none)).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.num-b.num);
-  const cm=(await getDocs(query(col('comments'),where('mangaId','==',cur))).catch(()=>none)).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>tm(b.time)-tm(a.time));
-  const rs=(await getDocs(query(col('ratings'),where('mid','==',cur))).catch(()=>none)).docs.map(d=>d.data());
-  const avg=rs.length?(rs.reduce((a,r)=>a+r.v,0)/rs.length).toFixed(1):'—',mine=me&&rs.find(r=>r.uid===me.uid);
-  return `<h2>${esc(m.title)}</h2><div class="box"><div class="cap">${esc(m.genre)}</div><div class="star">★ ${avg} / 10 <span class="cap">(${rs.length} تقييم)</span></div><div>${esc(m.desc)}</div>
-  <div class="cap">${me?(mine?'تقييمك: '+mine.v+' — يمكنك تغييره':'قيّم العمل:'):'سجّل الدخول لتقييم العمل'}</div>${me?`<div class="rt">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-rt="${n}" class="${mine&&mine.v===n?'on':''}">${n}</button>`).join('')}</div>`:''}
-  ${me&&isS(me.role)?`<button class="sm" data-dm="${cur}">حذف المانجا</button>`:''}</div>
-  <h2>الفصول</h2>${cs.length?cs.map(c=>`<div class="row"><div>الفصل ${esc(c.num)} ${c.ai?'<span class="pt">AI</span>':''}</div><button class="sm" data-ch="${c.id}">${me?'قراءة':'سجّل للقراءة'}</button></div>`).join(''):'<div class="box">لا توجد فصول بعد.</div>'}
-  <h2>التعليقات</h2>${me&&!muted()?`<div class="box"><textarea id="ct" rows="2" placeholder="اكتب تعليقك، ويمكنك منشن شخص بـ @يوزر"></textarea><button class="b" id="pc">نشر</button></div>`:'<div class="box">سجّل الدخول للتعليق.</div>'}
-  ${cm.map(c=>`<div class="cm"><span class="nm" data-uid="${c.uid}">${esc(c.name)}</span> ${c.username?`<span class="un">@${esc(c.username)}</span>`:''} ${bd(c.role)} ${(c.badges||[]).map(rkb).join(' ')}<p>${rich(c.text)}</p>${me&&(isS(me.role)||me.uid===c.uid)?`<button class="sm" data-dc="${c.id}">حذف</button>`:''}</div>`).join('')}
-  <div class="box"><button class="b g" data-v="home">رجوع</button></div>`;
+const md=await getDoc(doc(db,'manga',cur));if(!md.exists())return '<div class="box">المانجا غير موجودة</div>';const m=md.data();
+const none={docs:[]};
+const cs=(await getDocs(query(col('chapters'),where('mangaId','==',cur))).catch(()=>none)).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.num-b.num);
+const cm=(await getDocs(query(col('comments'),where('mangaId','==',cur))).catch(()=>none)).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>tm(b.time)-tm(a.time));
+const rs=(await getDocs(query(col('ratings'),where('mid','==',cur))).catch(()=>none)).docs.map(d=>d.data());
+const vs=(await getDocs(query(col('votes'),where('mid','==',cur))).catch(()=>none)).docs.map(d=>d.data());
+const vt={};vs.forEach(x=>{const o=vt[x.cid]||(vt[x.cid]={up:0,dn:0,my:0});x.v===1?o.up++:o.dn++;if(me&&x.uid===me.uid)o.my=x.v});
+const isF=me?(await getDoc(doc(db,'favs',me.uid+'_'+cur))).exists():false;
+const avg=rs.length?(rs.reduce((a,r)=>a+r.v,0)/rs.length).toFixed(1):'—',mine=me&&rs.find(r=>r.uid===me.uid);
+const top=cm.filter(c=>!c.parent),kids=p=>cm.filter(c=>c.parent===p).sort((a,b)=>tm(a.time)-tm(b.time));
+return `<h2>${esc(m.title)}</h2><div class="box"><div class="cap">${esc(m.genre)}</div><div class="star">★ ${avg} / 10 <span class="cap">(${rs.length} تقييم)</span></div><div>${esc(m.desc)}</div>
+${me?`<button class="b ${isF?'g':''}" data-fav="${cur}">${isF?'🔖 في مكتبتي (إزالة)':'🔖 أضف لمكتبتي'}</button>`:''}
+<div class="cap">${me?(mine?'تقييمك: '+mine.v+' — يمكنك تغييره':'قيّم العمل:'):'سجّل الدخول لتقييم العمل'}</div>${me?`<div class="rt">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-rt="${n}" class="${mine&&mine.v===n?'on':''}">${n}</button>`).join('')}</div>`:''}
+${me&&isS(me.role)?`<button class="sm" data-dm="${cur}">حذف المانجا</button>`:''}</div>
+<h2>الفصول</h2>${cs.length?cs.map(c=>`<div class="row"><div>الفصل ${esc(c.num)} ${c.ai?'<span class="pt">AI</span>':''}</div><button class="sm" data-ch="${c.id}">${me?'قراءة':'سجّل للقراءة'}</button></div>`).join(''):'<div class="box">لا توجد فصول بعد.</div>'}
+<h2>التعليقات</h2>${me&&!muted()?`<div class="box">${rep?`<div class="cap">رد على ${esc(rep.name)} <button class="sm" id="rpx">إلغاء</button></div>`:''}<textarea id="ct" rows="2" maxlength="300" placeholder="اكتب تعليقك (حتى 300 حرف)، ويمكنك منشن شخص بـ @يوزر"></textarea>
+${STK.length?`<div class="chips2">${STK.map(s=>`<img class="sk ${ast===s.d?'on':''}" data-sp="${s.id}" src="${img(s.d)}" alt="">`).join('')}</div>`:'<div class="cap">أضف ملصقات من حسابي ثم ملصقاتي</div>'}
+<button class="b" id="pc">نشر</button></div>`:'<div class="box">سجّل الدخول للتعليق.</div>'}
+${top.map(c=>cmHtml(c,vt,false)+kids(c.id).map(k=>cmHtml(k,vt,true)).join('')).join('')}
+<div class="box"><button class="b g" data-v="home">رجوع</button></div>`;
 }
 async function readUI(){
-  if(!me)return '<div class="box">سجّل الدخول للقراءة.</div><div class="box"><button class="b" id="tl">تسجيل الدخول</button></div>';
-  const c=await getDoc(doc(db,'chapters',curCh));if(!c.exists())return '<div class="box">الفصل غير موجود</div>';const d=c.data();
-  return `<h2>الفصل ${esc(d.num)}</h2><div class="rd" style="padding:0 16px">${d.pages.map(p=>url(p)?`<img loading="lazy" src="${url(p)}" alt="">`:'').join('')}</div><div class="box"><button class="b g" data-m="${d.mangaId}">رجوع للمانجا</button></div>`;
+if(!me)return '<div class="box">سجّل الدخول للقراءة.</div><div class="box"><button class="b" id="tl">تسجيل الدخول</button></div>';
+const c=await getDoc(doc(db,'chapters',curCh));if(!c.exists())return '<div class="box">الفصل غير موجود</div>';const d=c.data(),rw=Math.min(150,Math.max(30,+ls('rw')||100));
+return `<h2>الفصل ${esc(d.num)}</h2><div class="box"><div class="cap">عرض الصفحات: <b id="rwv">${rw}%</b></div><input type="range" id="rw" min="30" max="150" value="${rw}"></div>
+<div style="overflow-x:auto;padding:0 16px"><div class="rd" id="rdv" style="width:${rw}%;margin:0 auto">${d.pages.map(p=>url(p)?`<img loading="lazy" src="${url(p)}" alt="">`:'').join('')}</div></div><div class="box"><button class="b g" data-m="${d.mangaId}">رجوع للمانجا</button></div>`;
 }
 async function addUI(){
-  const ms=(await getDocs(col('manga'))).docs.map(d=>({id:d.id,...d.data()}));
-  return `<h2>إضافة مانجا</h2><div class="box"><input id="mt" placeholder="الاسم"><input id="mg" placeholder="التصنيف (مثال: أكشن)"><input id="mc" placeholder="رابط صورة الغلاف (https://...)"><textarea id="md" rows="3" placeholder="الوصف"></textarea><div class="err" id="er"></div><button class="b" id="am">إضافة المانجا</button></div>
-  <h2>إضافة فصل</h2><div class="box"><select id="cs">${ms.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select><input id="cn" type="number" placeholder="رقم الفصل"><textarea id="cp" rows="5" placeholder="روابط صور الصفحات، رابط في كل سطر (https://...)"></textarea><div class="err" id="er2"></div><button class="b" id="ac">إضافة الفصل</button></div>`;
+const ms=await mgs();
+return `<h2>إضافة مانجا</h2><div class="box"><input id="mt" placeholder="الاسم"><input id="mg" placeholder="التصنيف (مثال: أكشن، خيال)"><input id="mc" placeholder="رابط صورة الغلاف (https://...)"><textarea id="md" rows="3" placeholder="الوصف"></textarea><div class="err" id="er"></div><button class="b" id="am">إضافة المانجا</button></div>
+<h2>إضافة فصل</h2><div class="box"><select id="cs">${ms.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join('')}</select><input id="cn" type="number" placeholder="رقم الفصل"><textarea id="cp" rows="5" placeholder="روابط صور الصفحات، رابط في كل سطر (https://...)"></textarea><div class="err" id="er2"></div><button class="b" id="ac">إضافة الفصل</button></div>`;
 }
 async function modUI(){
-  const us=(await getDocs(col('users'))).docs.map(d=>({uid:d.id,...d.data()}));
-  const lgs=isS(me.role)?(await getDocs(col('logs'))).docs.map(d=>d.data()).sort((a,b)=>tm(b.time)-tm(a.time)).slice(0,20):[];
-  return `<h2>لوحة الإدارة</h2>${us.filter(u=>u.uid!==me.uid&&u.role!=='owner').map(u=>`<div class="row"><div><b>${esc(u.name)}</b> ${bd(u.role)}<div class="cap">${u.username?'@'+esc(u.username):''} ${u.banned?'محظور':''} ${u.timeoutUntil>Date.now()?'تايم أوت':''}</div></div><button class="sm" data-to="${u.uid}">تايم أوت ساعة</button><button class="sm" data-ban="${u.uid}" data-b="${u.banned?'':'1'}">${u.banned?'فك الباند':'باند'}</button></div>`).join('')||'<div class="box">لا يوجد مستخدمون آخرون.</div>'}
-  ${isS(me.role)?`<h2>السجل (اللوق)</h2>${lgs.map(l=>`<div class="cm"><b>${esc(l.by)}</b>: ${esc(l.action)} ${esc(l.target)}<div class="cap">${when(l.time)}</div></div>`).join('')||'<div class="box">لا يوجد سجل بعد.</div>'}`:''}`;
+const us=(await getDocs(col('users'))).docs.map(d=>({uid:d.id,...d.data()}));
+const lgs=isS(me.role)?(await getDocs(col('logs'))).docs.map(d=>d.data()).sort((a,b)=>tm(b.time)-tm(a.time)).slice(0,20):[];
+const rps=isS(me.role)?(await getDocs(col('reports'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>tm(b.time)-tm(a.time)).slice(0,30):[];
+return `<h2>لوحة الإدارة</h2>${us.filter(u=>u.uid!==me.uid&&u.role!=='owner').map(u=>`<div class="row"><div><b>${esc(u.name)}</b> ${bd(u.role)}<div class="cap">${u.username?'@'+esc(u.username):''} ${u.banned?'محظور':''} ${u.timeoutUntil>Date.now()?'تايم أوت':''}</div></div><button class="sm" data-to="${u.uid}">تايم أوت ساعة</button><button class="sm" data-ban="${u.uid}" data-b="${u.banned?'':'1'}">${u.banned?'فك الباند':'باند'}</button></div>`).join('')||'<div class="box">لا يوجد مستخدمون آخرون.</div>'}
+${isS(me.role)?`<h2>البلاغات</h2>${rps.map(r=>`<div class="cm"><b>${esc(r.name)}</b>: ${esc(r.text)||'ملصق'}<div class="cap">${when(r.time)}</div><div class="acts"><button class="vb" data-rdel="${r.id}|${r.cid}">حذف التعليق</button><button class="vb" data-rx="${r.id}">تجاهل</button></div></div>`).join('')||'<div class="box">لا توجد بلاغات.</div>'}
+<h2>السجل (اللوق)</h2>${lgs.map(l=>`<div class="cm"><b>${esc(l.by)}</b>: ${esc(l.action)} ${esc(l.target)}<div class="cap">${when(l.time)}</div></div>`).join('')||'<div class="box">لا يوجد سجل بعد.</div>'}`:''}`;
 }
 async function chatUI(){
-  const ms=(await getDocs(col('chat'))).docs.map(d=>d.data()).sort((a,b)=>tm(a.time)-tm(b.time)).slice(-50);
-  return `<h2>شات الإدارة</h2>${ms.map(m=>`<div class="cm"><b>${esc(m.name)}</b> ${bd(m.role)}<p>${rich(m.text)}</p></div>`).join('')}<div class="box"><textarea id="xt" rows="2" placeholder="رسالة للإدارة"></textarea><button class="b" id="sm">إرسال</button><button class="b g" data-v="chat">تحديث</button></div>`;
+const ms=(await getDocs(col('chat'))).docs.map(d=>d.data()).sort((a,b)=>tm(a.time)-tm(b.time)).slice(-50);
+return `<h2>شات الإدارة</h2>${ms.map(m=>`<div class="cm"><b>${esc(m.name)}</b> ${bd(m.role)}<p>${rich(m.text)}</p></div>`).join('')}<div class="box"><textarea id="xt" rows="2" placeholder="رسالة للإدارة"></textarea><button class="b" id="sm">إرسال</button><button class="b g" data-v="chat">تحديث</button></div>`;
 }
-function av(u,s,x=''){
-  const f=C[u.frame];
-  const em=f?(f.emojis||'').split(',').filter(Boolean).slice(0,3).map((e,i)=>`<i class="em em${i}">${esc(e)}</i>`).join(''):'';
-  return `<div class="av ${x} ${f?'fr a-'+an(f.anim)+(f.shape==='hex'?' sh-hex':''):''}" style="${f?`--c1:${cc(f.c1)};--c2:${cc(f.c2)};`:''}${s?`width:${s}px;height:${s}px`:''}">${img(u.avatar)?`<img src="${img(u.avatar)}" alt="">`:'<span>👤</span>'}${em}</div>`;
+function av(u,s,x='',dot=false){
+const f=C[u.frame];
+const em=f?(f.emojis||'').split(',').filter(Boolean).slice(0,3).map((e,i)=>`<i class="em em${i}">${esc(e)}</i>`).join(''):'';
+return `<div class="av ${x} ${f?'fr a-'+an(f.anim)+(f.shape==='hex'?' sh-hex':''):''}" style="${f?`--c1:${cc(f.c1)};--c2:${cc(f.c2)};`:''}${s?`width:${s}px;height:${s}px`:''}">${img(u.avatar)?`<img src="${img(u.avatar)}" alt="">`:'<span>👤</span>'}${em}${dot?`<i class="dot" style="background:${stCol(u)}"></i>`:''}</div>`;
 }
 function head(u){
-  const e=C[u.effect],j=u.created?.toDate?u.created.toDate().toLocaleDateString('ar'):'',gold=planOn(u,'gold');
-  return `<div class="pcard"><div class="pbn ${e?'ef ef-'+et(e.etype):''}" style="${e?`--c1:${cc(e.c1)};--c2:${cc(e.c2)}`:''}">${img(u.banner)?`<img src="${img(u.banner)}" alt="">`:''}</div>${av(u,96,'pav')}
-  <div class="pn"><b${gold?' style="color:#facc15;text-shadow:0 0 12px #facc1599"':''}>${esc(u.name)}</b></div><div>${bd(u.role)} ${(u.badges||[]).map(rkb).join(' ')} ${u.donated>0?tier(u.donated):''}</div>
-  <div class="un">${u.username?'@'+esc(u.username):'بدون يوزر'}</div>
-  <div class="chips"><span class="pt">🪙 ${fmt(u.points||0)}</span>${j?`<span class="pt" style="background:#ffffff14;color:var(--mut)">📅 عضو منذ ${j}</span>`:''}${planOn(u,'noads')?'<span class="pt" style="background:#4ade8026;color:#4ade80">بدون إعلانات</span>':''}${u.trCount?`<span class="pt" style="background:#60a5fa26;color:#60a5fa">📖 ترجم ${u.trCount} فصل</span>`:''}${u.edCount?`<span class="pt" style="background:#fb923c26;color:#fb923c">✏️ حرر ${u.edCount} فصل</span>`:''}</div>
-  ${u.bio?`<div class="bio">${esc(u.bio)}</div>`:''}</div>`;
+const e=C[u.effect],j=u.created?.toDate?u.created.toDate().toLocaleDateString('ar'):'',gold=planOn(u,'gold'),l=u.lvl||1;
+return `<div class="pcard"><div class="pbn ${e?'ef ef-'+et(e.etype):''}" style="${e?`--c1:${cc(e.c1)};--c2:${cc(e.c2)}`:''}">${img(u.banner)?`<img src="${img(u.banner)}" alt="">`:''}</div>${av(u,96,'pav',true)}
+<div class="pn"><b${gold?' style="color:#facc15;text-shadow:0 0 12px #facc1599"':''}>${esc(u.name)}</b></div><div>${bd(u.role)} ${(u.badges||[]).map(rkb).join(' ')} ${u.donated>0?tier(u.donated):''}</div>
+<div class="un">${u.username?'@'+esc(u.username):'بدون يوزر'} · المستوى ${l} · رتبة ${rankOf(l)}</div>
+<div class="chips"><span class="pt">🪙 ${fmt(u.points||0)}</span>${j?`<span class="pt g2" style="color:var(--mut)">📅 عضو منذ ${j}</span>`:''}${planOn(u,'noads')?'<span class="pill">بلا إعلانات</span>':''}${u.trCount?`<span class="pt" style="background:#60a5fa26;color:#60a5fa">📖 ترجم ${u.trCount} فصل</span>`:''}${u.edCount?`<span class="pt" style="background:#fb923c26;color:#fb923c">✏️ حرر ${u.edCount} فصل</span>`:''}</div>
+${u.bio?`<div class="bio">${esc(u.bio)}</div>`:''}</div>`;
 }
+const PT=[['info','👤','المعلومات'],['edit','✏️','تعديل'],['lib','🔖','المكتبة'],['rate','⭐','التقييمات'],['appear','🎨','المظهر'],['buy','🎁','مشترياتي'],['stk','😀','ملصقاتي'],['sec','🛡️','الأمان']];
 async function profileUI(){
-  const f=await fcount(me.uid);
-  return `${head(me)}${fchips(f)}<h2>تعديل الحساب</h2><div class="box">
-  <button class="b g" id="pa">📷 تغيير الصورة</button><button class="b g" id="pb">🖼️ تغيير البانر</button>
-  <input id="nn" maxlength="30" placeholder="الاسم المعروض" value="${esc(me.name)}">
-  <input id="nu" dir="ltr" placeholder="@username" autocapitalize="none" value="${esc(me.username||'')}">
-  <textarea id="bi" rows="3" maxlength="200" placeholder="نبذة شخصية">${esc(me.bio||'')}</textarea>
-  <input id="ua" dir="ltr" placeholder="أو رابط صورة (https://...)" value="${url(me.avatar)?esc(me.avatar):''}">
-  <input id="ub" dir="ltr" placeholder="أو رابط بانر، يدعم GIF المتحرك (https://...)" value="${url(me.banner)?esc(me.banner):''}">
-  <div class="err" id="er"></div><button class="b" id="sn">حفظ</button>
-  <div>لون التطبيق</div><div class="sw">${AC.map(c=>`<i data-c="${c}" style="background:${c}" class="${ls('ac')===c?'on':''}"></i>`).join('')}</div>
-  <div class="cap">${esc(me.email)}</div></div>`;
+const f=await fcount(me.uid);let body='';
+if(ptab==='info'){
+const xp=LV?LV.xp:0,l=myLvl(),nx=Math.pow(l,2)*20,pr=Math.min(100,Math.round((xp-Math.pow(l-1,2)*20)/(nx-Math.pow(l-1,2)*20)*100));
+body=`<div class="box"><b>المستوى ${l} · رتبة ${rankOf(l)}</b><div class="bar"><i style="width:${pr||0}%"></i></div><div class="cap">${xp} XP (قراءة فصل = 10، تعليق أو دخول = 5)</div>
+<button class="b g" data-v="tasks">🎯 المهام</button><button class="b g" data-v="notifs">🔔 الإشعارات</button></div>`;
+}else if(ptab==='edit'){
+body=`<div class="box">
+<button class="b g" id="pa">📷 تغيير الصورة</button><button class="b g" id="pb">🖼️ تغيير البانر</button>
+<input id="nn" maxlength="30" placeholder="الاسم المعروض" value="${esc(me.name)}">
+<input id="nu" dir="ltr" placeholder="@username" autocapitalize="none" value="${esc(me.username||'')}">
+<textarea id="bi" rows="3" maxlength="200" placeholder="نبذة شخصية">${esc(me.bio||'')}</textarea>
+<input id="ua" dir="ltr" placeholder="أو رابط صورة (https://...)" value="${url(me.avatar)?esc(me.avatar):''}">
+<input id="ub" dir="ltr" placeholder="أو رابط بانر، يدعم GIF المتحرك (https://...)" value="${url(me.banner)?esc(me.banner):''}">
+<div class="cap">حالة الاتصال</div><div class="tabs">${[['on','🟢 متصل'],['dnd','🔴 عدم الإزعاج'],['off','⚪ مخفي']].map(([k,v])=>`<button data-sts="${k}" class="${(me.status||'on')===k?'on':''}">${v}</button>`).join('')}</div>
+<div class="err" id="er"></div><button class="b" id="sn">حفظ</button><div class="cap">${esc(me.email)}</div></div>`;
+}else if(ptab==='lib'){
+const fv=(await getDocs(query(col('favs'),where('uid','==',me.uid)))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>tm(b.time)-tm(a.time));
+const rd=(await getDocs(query(col('reads'),where('uid','==',me.uid)))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.d-a.d).slice(0,20);
+const mm=Object.fromEntries((await mgs()).map(m=>[m.id,m.title]));
+const chs=await Promise.all(rd.map(r=>getDoc(doc(db,'chapters',r.cid)).then(s=>s.exists()?{id:s.id,...s.data()}:null)));
+body=`<h2>المفضلة</h2>${fv.map(x=>`<div class="row"><div data-m="${x.mid}" style="cursor:pointer"><b>${esc(x.title)}</b></div><button class="sm" data-fav="${x.mid}">إزالة</button></div>`).join('')||'<div class="box">لا توجد مانجا في مكتبتك.</div>'}
+<h2>سجل القراءة</h2>${rd.map((r,i)=>chs[i]?`<div class="row"><div data-m="${chs[i].mangaId}" style="cursor:pointer"><b>${esc(mm[chs[i].mangaId]||'مانجا')}</b> · الفصل ${esc(chs[i].num)}<div class="cap">${new Date(r.d*DAY).toLocaleDateString('ar')}</div></div><button class="sm" data-hd="${r.id}">حذف</button></div>`:'').join('')||'<div class="box">لا يوجد سجل.</div>'}`;
+}else if(ptab==='rate'){
+const rt=(await getDocs(query(col('ratings'),where('uid','==',me.uid)))).docs.map(d=>d.data());
+const mm=Object.fromEntries((await mgs()).map(m=>[m.id,m.title]));
+body=`<h2>تقييماتي (${rt.length})</h2>${rt.map(r=>`<div class="row"><div data-m="${r.mid}" style="cursor:pointer"><b>${esc(mm[r.mid]||'مانجا')}</b></div><span class="star">★ ${r.v}/10</span></div>`).join('')||'<div class="box">لم تقيّم أي عمل بعد.</div>'}`;
+}else if(ptab==='appear'){
+const o=(me.owned||[]).map(id=>C[id]).filter(Boolean);
+body=`<div class="box"><b>معاينة مباشرة</b></div>${head(me)}
+<div class="box"><b>لون التطبيق</b><div class="sw">${AC.map(c=>`<i data-c="${c}" style="background:${c}" class="${ls('ac')===c?'on':''}"></i>`).join('')}</div><input type="color" id="cc" value="${ls('ac')||'#8b5cf6'}"><button class="b g" id="ccs">تطبيق اللون المخصص</button></div>
+<div class="box"><input id="as" placeholder="🔍 ابحث بالاسم في مقتنياتك"></div>
+${o.length?o.map(i=>`<div class="row ai" data-name="${esc(i.name)}"><div><b>${esc(i.name)}</b><div class="cap">${i.type==='frame'?'إطار':i.type==='effect'?'بانر':i.type==='board'?'لوحة تعليق':'باقة'}</div></div><button class="sm" data-pv="${i.id}">معاينة</button>${i.type==='plan'?'':`<button class="sm" data-eq="${i.id}">${[me.frame,me.effect,me.board].includes(i.id)?'إلغاء':'تفعيل'}</button>`}</div>`).join(''):'<div class="box">لا تملك عناصر بعد. افتح المتجر 🛒</div>'}`;
+}else if(ptab==='buy'){
+const o=(me.owned||[]).map(id=>C[id]).filter(Boolean),pl=Object.entries(me.plans||{}).filter(([k,v])=>v>Date.now());
+body=`<h2>مشترياتي</h2>${pl.map(([k,v])=>`<div class="row"><div><b>${esc(C[k]?.name||k)}</b><div class="cap">حتى ${new Date(v).toLocaleDateString('ar')}</div></div><span class="pill">فعّالة</span></div>`).join('')}${o.map(i=>`<div class="row"><div><b>${esc(i.name)}</b></div><span class="pt">🪙 ${fmt(i.price)}</span></div>`).join('')||(pl.length?'':'<div class="box">لا توجد مشتريات.</div>')}`;
+}else if(ptab==='stk'){
+body=`<div class="box"><b>ملصقاتي (${STK.length}/24)</b><div class="cap">ارفع صورة بخلفية شفافة (PNG). ارفع فقط ما تملك حقوقه.</div><button class="b" id="pst">➕ رفع ملصق</button>
+<div class="chips2">${STK.map(s=>`<div style="text-align:center"><img class="sk" src="${img(s.d)}" alt=""><br><button class="sm" data-ds="${s.id}">حذف</button></div>`).join('')}</div></div>`;
+}else if(ptab==='sec'){
+body=`<div class="box"><b>الأمان</b><div class="cap">لتغيير كلمة المرور نرسل رابطاً إلى بريدك ${esc(me.email)}</div><button class="b" id="pwr">إرسال رابط تغيير كلمة المرور</button><div id="pws" class="ok"></div><button class="b g" data-v="p:privacy">سياسة الخصوصية</button></div>`;
+}
+return `${head(me)}${fchips(f)}<div class="pgrid" style="margin-top:12px">${PT.map(([k,i,t])=>`<button data-pt="${k}" class="${ptab===k?'on':''}"><span>${i}</span>${t}</button>`).join('')}</div>${body}`;
 }
 async function userUI(){
-  const s=await getDoc(doc(db,'users',curU));if(!s.exists())return '<div class="box">المستخدم غير موجود</div>';
-  const f=await fcount(curU),isF=me&&f.fr.some(d=>d.data().from===me.uid);
-  return `${head(s.data())}${fchips(f)}${me&&me.uid!==curU?`<div class="box"><button class="b ${isF?'g':''}" data-fw="${curU}">${isF?'إلغاء المتابعة':'متابعة'}</button></div>`:''}<div class="box"><button class="b g" data-v="home">رجوع</button></div>`;
+const s=await getDoc(doc(db,'users',curU));if(!s.exists())return '<div class="box">المستخدم غير موجود</div>';
+const f=await fcount(curU),isF=me&&f.fr.some(d=>d.data().from===me.uid);
+return `${head(s.data())}${fchips(f)}${me&&me.uid!==curU?`<div class="box"><button class="b ${isF?'g':''}" data-fw="${curU}">${isF?'إلغاء المتابعة':'متابعة'}</button></div>`:''}<div class="box"><button class="b g" data-v="home">رجوع</button></div>`;
 }
 function aiUI(){
-  return `<h2>المساعد الذكي</h2>${url(CF.aiUrl)?'':'<div class="box">لم يُربط المساعد بعد. بعد إعداد السيرفر ضع رابطه في لوحة المالك.</div>'}
-  ${ai.map(m=>`<div class="cm"><b>${m.r==='u'?'أنت':'المساعد'}</b><p>${esc(m.t)}</p></div>`).join('')}
-  <div class="box"><textarea id="at2" rows="3" placeholder="اسأل المساعد"></textarea><button class="b" id="sa">إرسال</button></div>`;
+return `<h2>المساعد الذكي</h2>${url(CF.aiUrl)?'':'<div class="box">لم يُربط المساعد بعد. بعد إعداد السيرفر ضع رابطه في لوحة المالك.</div>'}
+${ai.map(m=>`<div class="cm"><b>${m.r==='u'?'أنت':'المساعد'}</b><p>${esc(m.t)}</p></div>`).join('')}
+<div class="box"><textarea id="at2" rows="3" placeholder="اسأل المساعد"></textarea><button class="b" id="sa">إرسال</button></div>`;
 }
 async function ownerUI(){
-  const us=(await getDocs(col('users'))).docs.map(d=>({uid:d.id,...d.data()})),rl=Object.values(RK),er=RK[erk],k0=Object.keys(PG)[0];
-  return `<h2>لوحة المالك</h2><div class="box"><b>${us.length}</b> مستخدم مسجل (رقم حقيقي)</div>
-  <div class="box"><b>الموقع</b><input id="kf" dir="ltr" placeholder="رابط Ko-fi (https://ko-fi.com/...)" value="${esc(CF.kofi||'')}"><input id="ai" dir="ltr" placeholder="رابط المساعد الذكي (بعد إعداد السيرفر)" value="${esc(CF.aiUrl||'')}"><button class="b g" id="sk">حفظ</button></div>
-  <div class="box"><b>بيانات التواصل</b><input id="ce" dir="ltr" placeholder="بريد التواصل وبلاغات DMCA" value="${esc(CF.contact||'')}"><input id="cd" dir="ltr" placeholder="رابط ديسكورد (https://discord.gg/...)" value="${esc(CF.discord||'')}"><button class="b g" id="sct">حفظ</button></div>
-  <div class="box"><b>نصوص الصفحات الرسمية</b><select id="pk">${Object.entries(PG).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select><textarea id="pt" rows="9">${esc(pageText(k0))}</textarea><button class="b g" id="spg">حفظ النص</button><button class="b g" id="rpg">إرجاع الافتراضي</button></div>
-  <div class="box"><b>إضافة إنجاز لقسم الفخر</b><input id="ht" placeholder="عنوان الإنجاز"><textarea id="hx" rows="3" placeholder="التفاصيل"></textarea><button class="b" id="sh">نشر (يصل إشعار للجميع)</button></div>
-  <div class="box"><b>المتجر والمهام</b><button class="b g" id="sd">إضافة وتحديث المتجر (47 إطار و10 تأثيرات و3 باقات)</button><button class="b g" id="sm2">إضافة المهام الافتراضية</button></div>
-  <div class="box"><b>خلفية الموقع</b><select id="bs"><option value="all">لكل الناس</option><option value="me">لي فقط</option></select><button class="b g" id="pg">اختيار صورة الخلفية</button><button class="b g" id="rg">إزالة الخلفية</button></div>
-  <div class="box"><b>الأيقونات</b><select id="ik">${Object.entries(IC).map(([k,v])=>`<option value="${k}">${v[1]}</option>`).join('')}</select><input id="ie" placeholder="إيموجي بدل الأيقونة"><button class="b g" id="pi">أو ارفع صورة أيقونة</button><div id="ist" class="cap"></div><button class="b" id="si">حفظ الأيقونة</button><button class="b g" id="ri">إرجاع الافتراضي</button></div>
-  <div class="box"><b>${er?'تعديل رتبة':'إنشاء رتبة'}</b><input id="rn" placeholder="اسم الرتبة" value="${esc(er?.name||'')}"><input id="rc" type="color" value="${cc(er?.color||'#f97316')}"><input id="re" placeholder="إيموجي الأيقونة" value="${img(er?.icon)?'':esc(er?.icon||'')}"><button class="b g" id="pr">أو ارفع صورة أيقونة</button><div id="rst" class="cap">${rkImg?'تم رفع الصورة ✓':''}</div><button class="b" id="sr">${er?'حفظ التعديل':'إنشاء الرتبة'}</button>${er?'<button class="b g" id="cr2">إلغاء</button>':''}</div>
-  ${rl.map(r=>`<div class="row"><div>${rkb(r.id)}</div><button class="sm" data-er="${r.id}">تعديل</button><button class="sm" data-xr="${r.id}">حذف</button></div>`).join('')}
-  <div class="box"><b>منح نقاط</b><select id="gu">${us.map(u=>`<option value="${u.uid}">${esc(u.name)} ${u.username?'@'+esc(u.username):''}</option>`).join('')}</select><input id="gp" type="number" placeholder="النقاط (سالب للخصم)"><label><input type="checkbox" id="gd" style="width:auto"> دعم مدفوع (يظهر في الداعمين)</label><button class="b" id="gg">تنفيذ</button></div>
-  <h2>المستخدمون</h2>${us.map(u=>`<div class="box" style="margin:0 16px 10px"><div><span class="nm" data-uid="${u.uid}">${esc(u.name)}</span> <span class="un">${u.username?'@'+esc(u.username):''}</span> · 🪙 ${fmt(u.points||0)}</div><div class="cap">${esc(u.email)}</div>
-  <select data-u="${u.uid}" ${u.uid===me.uid?'disabled':''}>${ORDER.map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${R[r]}</option>`).join('')}</select>
-  <div class="cap">الرتب:</div><div class="chips2">${rl.map(r=>`<button class="chip ${(u.badges||[]).includes(r.id)?'on':''}" data-bg="${u.uid}|${r.id}">${ico(r.icon)} ${esc(r.name)}</button>`).join('')||'<span class="cap">أنشئ رتباً أولاً</span>'}</div>
-  <div class="cap">الصلاحيات:</div><div class="chips2">${Object.entries(PERMS).map(([k,v])=>`<button class="chip ${(u.perms||[]).includes(k)?'on':''}" data-pm="${u.uid}|${k}">${v}</button>`).join('')}</div></div>`).join('')}`;
+const us=(await getDocs(col('users'))).docs.map(d=>({uid:d.id,...d.data()})),rl=Object.values(RK),er=RK[erk],k0=Object.keys(PG)[0];
+return `<h2>لوحة المالك</h2><div class="box"><b>${us.length}</b> مستخدم مسجل (رقم حقيقي)</div>
+<div class="box"><b>الموقع</b><input id="kf" dir="ltr" placeholder="رابط Ko-fi (https://ko-fi.com/...)" value="${esc(CF.kofi||'')}"><input id="ai" dir="ltr" placeholder="رابط المساعد الذكي (بعد إعداد السيرفر)" value="${esc(CF.aiUrl||'')}"><button class="b g" id="sk">حفظ</button></div>
+<div class="box"><b>بيانات التواصل</b><input id="ce" dir="ltr" placeholder="بريد التواصل وبلاغات DMCA" value="${esc(CF.contact||'')}"><input id="cd" dir="ltr" placeholder="رابط ديسكورد (https://discord.gg/...)" value="${esc(CF.discord||'')}"><button class="b g" id="sct">حفظ</button></div>
+<div class="box"><b>نصوص الصفحات الرسمية</b><select id="pk">${Object.entries(PG).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select><textarea id="pt" rows="9">${esc(pageText(k0))}</textarea><button class="b g" id="spg">حفظ النص</button><button class="b g" id="rpg">إرجاع الافتراضي</button></div>
+<div class="box"><b>إضافة إنجاز لقسم الفخر</b><input id="ht" placeholder="عنوان الإنجاز"><textarea id="hx" rows="3" placeholder="التفاصيل"></textarea><button class="b" id="sh">نشر (يصل إشعار للجميع)</button></div>
+<div class="box"><b>المتجر والمهام</b><button class="b g" id="sd">إضافة وتحديث المتجر (47 إطار و10 بانرات و10 لوحات و3 باقات)</button><button class="b g" id="sm2">إضافة المهام الافتراضية</button></div>
+<div class="box"><b>خلفية الموقع</b><select id="bs"><option value="all">لكل الناس</option><option value="me">لي فقط</option></select><button class="b g" id="pg">اختيار صورة الخلفية</button><button class="b g" id="rg">إزالة الخلفية</button></div>
+<div class="box"><b>الأيقونات</b><select id="ik">${Object.entries(IC).map(([k,v])=>`<option value="${k}">${v[1]}</option>`).join('')}</select><input id="ie" placeholder="إيموجي بدل الأيقونة"><button class="b g" id="pi">أو ارفع صورة أيقونة</button><div id="ist" class="cap"></div><button class="b" id="si">حفظ الأيقونة</button><button class="b g" id="ri">إرجاع الافتراضي</button></div>
+<div class="box"><b>${er?'تعديل رتبة':'إنشاء رتبة'}</b><input id="rn" placeholder="اسم الرتبة" value="${esc(er?.name||'')}"><input id="rc" type="color" value="${cc(er?.color||'#f97316')}"><input id="re" placeholder="إيموجي الأيقونة" value="${img(er?.icon)?'':esc(er?.icon||'')}"><button class="b g" id="pr">أو ارفع صورة أيقونة</button><div id="rst" class="cap">${rkImg?'تم رفع الصورة ✓':''}</div><button class="b" id="sr">${er?'حفظ التعديل':'إنشاء الرتبة'}</button>${er?'<button class="b g" id="cr2">إلغاء</button>':''}</div>
+${rl.map(r=>`<div class="row"><div>${rkb(r.id)}</div><button class="sm" data-er="${r.id}">تعديل</button><button class="sm" data-xr="${r.id}">حذف</button></div>`).join('')}
+<div class="box"><b>منح نقاط</b><select id="gu">${us.map(u=>`<option value="${u.uid}">${esc(u.name)} ${u.username?'@'+esc(u.username):''}</option>`).join('')}</select><input id="gp" type="number" placeholder="النقاط (سالب للخصم)"><label><input type="checkbox" id="gd" style="width:auto"> دعم مدفوع (يظهر في الداعمين)</label><button class="b" id="gg">تنفيذ</button></div>
+<h2>المستخدمون</h2>${us.map(u=>`<div class="box" style="margin:0 16px 10px"><div><span class="nm" data-uid="${u.uid}">${esc(u.name)}</span> <span class="un">${u.username?'@'+esc(u.username):''}</span> · 🪙 ${fmt(u.points||0)}</div><div class="cap">${esc(u.email)}</div>
+<select data-u="${u.uid}" ${u.uid===me.uid?'disabled':''}>${ORDER.map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${R[r]}</option>`).join('')}</select>
+<div class="cap">الرتب:</div><div class="chips2">${rl.map(r=>`<button class="chip ${(u.badges||[]).includes(r.id)?'on':''}" data-bg="${u.uid}|${r.id}">${ico(r.icon)} ${esc(r.name)}</button>`).join('')||'<span class="cap">أنشئ رتباً أولاً</span>'}</div>
+<div class="cap">الصلاحيات:</div><div class="chips2">${Object.entries(PERMS).map(([k,v])=>`<button class="chip ${(u.perms||[]).includes(k)?'on':''}" data-pm="${u.uid}|${k}">${v}</button>`).join('')}</div></div>`).join('')}`;
 }
 async function render(){
-  try{await load()}catch(e){C=C||{};RK=RK||{};CF=CF||{}}
-  navUI();bg();let o='';
-  try{
-    if(!me&&!guest)o=authUI();
-    else if(me?.banned)o='<div class="box err">حسابك محظور.</div><div class="box"><button class="b g" id="lo">تسجيل الخروج</button></div>';
-    else if(view.startsWith('p:'))o=pageUI(view.slice(2));
-    else if(view==='store')o=storeUI();
-    else if(view==='hall')o=await hallUI();
-    else if(view==='notifs'&&me)o=await notifUI();
-    else if(view==='tasks'&&me)o=await tasksUI();
-    else if(view==='trans'&&canPub())o=await transUI();
-    else if(view==='task'&&canPub())o=await taskUI();
-    else if(view==='support')o=await supportUI();
-    else if(view==='ann'&&me)o=await annUI();
-    else if(view==='profile'&&me)o=await profileUI();
-    else if(view==='u')o=await userUI();
-    else if(view==='owner'&&me?.role==='owner')o=await ownerUI();
-    else if(view==='ai'&&me?.role==='owner')o=aiUI();
-    else if(view==='add'&&canPub())o=await addUI();
-    else if(view==='mod'&&canMod())o=await modUI();
-    else if(view==='chat'&&canChat())o=await chatUI();
-    else if(view==='m')o=await mangaUI();
-    else if(view==='read')o=await readUI();
-    else o=await homeUI();
-  }catch(e){o='<div class="box err">'+esc(errTxt(e))+'</div>'}
-  const ck=ls('ck')?'':'<div class="ck" id="ckb"><span>نستخدم التخزين المحلي لحفظ إعداداتك وتقدمك. باستمرارك فأنت توافق على سياسة الخصوصية.</span><button class="b" id="ckok" style="width:auto;padding:8px 16px">موافق</button></div>';
-  $('#app').innerHTML=o+FOOT()+ck;
+try{await load()}catch(e){C=C||{};RK=RK||{};CF=CF||{}}
+navUI();bg();let o='';
+try{
+if(!me&&!guest)o=authUI();
+else if(me?.banned)o='<div class="box err">حسابك محظور.</div><div class="box"><button class="b g" id="lo">تسجيل الخروج</button></div>';
+else if(view.startsWith('p:'))o=pageUI(view.slice(2));
+else if(view==='store')o=storeUI();
+else if(view==='hall')o=await hallUI();
+else if(view==='notifs'&&me)o=await notifUI();
+else if(view==='tasks'&&me)o=await tasksUI();
+else if(view==='trans'&&canPub())o=await transUI();
+else if(view==='task'&&canPub())o=await taskUI();
+else if(view==='support')o=await supportUI();
+else if(view==='ann'&&me)o=await annUI();
+else if(view==='profile'&&me)o=await profileUI();
+else if(view==='u')o=await userUI();
+else if(view==='owner'&&me?.role==='owner')o=await ownerUI();
+else if(view==='ai'&&me?.role==='owner')o=aiUI();
+else if(view==='add'&&canPub())o=await addUI();
+else if(view==='mod'&&canMod())o=await modUI();
+else if(view==='chat'&&canChat())o=await chatUI();
+else if(view==='m')o=await mangaUI();
+else if(view==='read')o=await readUI();
+else o=await homeUI();
+}catch(e){o='<div class="box err">'+esc(errTxt(e))+'</div>'}
+const ck=ls('ck')?'':'<div class="ck" id="ckb"><span>نستخدم التخزين المحلي لحفظ إعداداتك وتقدمك. باستمرارك فأنت توافق على سياسة الخصوصية.</span><button class="b" id="ckok" style="width:auto;padding:8px 16px">موافق</button></div>';
+$('#app').innerHTML=o+FOOT()+ck;
+if(wnI<0&&!ls('wn1')&&me)wnI=0;
+$('#mdl').innerHTML=(wnI>=0&&me)?wnUI():(pv&&C[pv]&&me)?pvUI():'';
 }
 const go=v=>{view=v;closeDr();render();scrollTo(0,0)};
 const needLogin=()=>{guest=false;tab='login';closeDr();render()};
 const toggle=async(uid,f,v)=>{const d=await getDoc(doc(db,'users',uid));let a=d.data()[f]||[];a=a.includes(v)?a.filter(i=>i!==v):[...a,v];await updateDoc(doc(db,'users',uid),{[f]:a});lg('تغيير '+(f==='perms'?'صلاحيات':'رتب'),uid+' '+v)};
 async function claim(raw){
-  const u=uname(raw);
-  if(u.length<3)throw {message:'اليوزر 3 أحرف على الأقل (إنجليزي وأرقام و _)'};
-  if(u===me.username)return u;
-  const d=await getDoc(doc(db,'usernames',u));
-  if(d.exists()&&d.data().uid!==me.uid)throw {message:'هذا اليوزر مأخوذ، جرّب غيره'};
-  if(!d.exists())await setDoc(doc(db,'usernames',u),{uid:me.uid});
-  if(me.username&&me.username!==u)await deleteDoc(doc(db,'usernames',me.username)).catch(()=>{});
-  return u;
+const u=uname(raw);
+if(u.length<3)throw {message:'اليوزر 3 أحرف على الأقل (إنجليزي وأرقام و _)'};
+if(u===me.username)return u;
+const d=await getDoc(doc(db,'usernames',u));
+if(d.exists()&&d.data().uid!==me.uid)throw {message:'هذا اليوزر مأخوذ، جرّب غيره'};
+if(!d.exists())await setDoc(doc(db,'usernames',u),{uid:me.uid});
+if(me.username&&me.username!==u)await deleteDoc(doc(db,'usernames',me.username)).catch(()=>{});
+return u;
 }
 document.addEventListener('click',async e=>{
-  const t=e.target,g=s=>t.closest(s);let x;
-  try{
-    if(g('#mb'))return openDr();
-    if(g('#cx')||t.id==='ov')return closeDr();
-    if(g('#bell'))return go('notifs');
-    if(g('#ckok')){ls('ck','1');const b=$('#ckb');if(b)b.remove();return}
-    if(x=g('[data-t]')){tab=x.dataset.t;msg='';return render()}
-    if(x=g('[data-v]'))return go(x.dataset.v);
-    if(x=g('[data-st]')){stab=x.dataset.st;return render()}
-    if(x=g('[data-tk]')){tkind=x.dataset.tk;return render()}
-    if(x=g('[data-tf]')){tf=x.dataset.tf;return render()}
-    if(x=g('[data-tk2]')){tk=x.dataset.tk2;return go('task')}
-    if(x=g('[data-dtk]')){if(confirm('حذف الفصل من مسار الترجمة؟')){await deleteDoc(doc(db,'tasks',x.dataset.dtk));lg('حذف مهمة ترجمة',x.dataset.dtk);return go('trans')}return}
-    if(x=g('[data-c]')){setAc(x.dataset.c);return render()}
-    if(x=g('[data-m]')){cur=x.dataset.m;return go('m')}
-    if(x=g('[data-uid]')){if(!me)return needLogin();curU=x.dataset.uid;return go('u')}
-    if(x=g('[data-un]')){if(!me)return needLogin();const d=await getDoc(doc(db,'usernames',x.dataset.un));if(d.exists()){curU=d.data().uid;return go('u')}return alert('لا يوجد مستخدم بهذا اليوزر')}
-    if(x=g('[data-fw]')){
-      if(!me)return needLogin();
-      const to=x.dataset.fw,ref=doc(db,'follows',me.uid+'_'+to),ex=await getDoc(ref);
-      if(ex.exists())await deleteDoc(ref);
-      else{await setDoc(ref,{from:me.uid,to});setDoc(doc(db,'notifs','f_'+me.uid+'_'+to),{to,from:me.uid,fromName:me.name,type:'follow',time:Date.now()}).catch(()=>{})}
-      return render();
-    }
-    if(x=g('[data-rt]')){
-      if(!me)return needLogin();
-      await setDoc(doc(db,'ratings',me.uid+'_'+cur),{uid:me.uid,mid:cur,v:+x.dataset.rt});return render();
-    }
-    if(x=g('[data-ch]')){
-      if(!me)return needLogin();
-      curCh=x.dataset.ch;
-      setDoc(doc(db,'reads',me.uid+'_'+curCh+'_'+today()),{uid:me.uid,cid:curCh,d:today()}).catch(()=>{});
-      return go('read');
-    }
-    if(x=g('[data-buy]')){
-      if(!me)return needLogin();
-      const it=C[x.dataset.buy];await refreshMe();
-      if((me.points||0)<it.price)return alert('نقاطك لا تكفي');
-      await updateDoc(doc(db,'users',me.uid),{points:increment(-it.price),owned:arrayUnion(it.id)});
-      await refreshMe();return render();
-    }
-    if(x=g('[data-bp]')){
-      if(!me)return needLogin();
-      const it=C[x.dataset.bp];await refreshMe();
-      if((me.points||0)<it.price)return alert('نقاطك لا تكفي');
-      await updateDoc(doc(db,'users',me.uid),{points:increment(-it.price),['plans.'+it.id]:Date.now()+it.days*DAY,lastBuy:it.id});
-      await refreshMe();return render();
-    }
-    if(x=g('[data-eq]')){
-      const it=C[x.dataset.eq],k=it.type==='frame'?'frame':'effect',v=me[k]===it.id?'':it.id;
-      await updateDoc(doc(db,'users',me.uid),{[k]:v});me[k]=v;return render();
-    }
-    if(x=g('[data-cl]')){
-      await refreshMe();
-      const m=MD[x.dataset.cl],p=Math.floor(Date.now()/m.ms),key=m.id+'_'+p,mult=planOn(me,'x2')?2:1;
-      const b=writeBatch(db);
-      b.set(doc(db,'claims',me.uid+'_'+key),{uid:me.uid,mid:m.id,idx:p});
-      b.update(doc(db,'users',me.uid),{points:increment(m.reward*mult),lastClaim:key});
-      await b.commit();await refreshMe();return render();
-    }
-    if(x=g('[data-bg]')){const [u,r]=x.dataset.bg.split('|');await toggle(u,'badges',r);return render()}
-    if(x=g('[data-pm]')){const [u,p]=x.dataset.pm.split('|');await toggle(u,'perms',p);return render()}
-    if(x=g('[data-er]')){erk=x.dataset.er;rkImg=img(RK[erk].icon)?RK[erk].icon:'';return render()}
-    if(x=g('[data-xr]')){if(confirm('حذف الرتبة؟')){await deleteDoc(doc(db,'ranks',x.dataset.xr));RK=null;return render()}return}
-    if(x=g('[data-da]')){await deleteDoc(doc(db,'announce',x.dataset.da));return render()}
-    if(x=g('[data-dh]')){if(confirm('حذف الإنجاز؟')){await deleteDoc(doc(db,'hall',x.dataset.dh));return render()}return}
-    if(x=g('[data-dm]')){if(confirm('حذف المانجا؟')){await deleteDoc(doc(db,'manga',x.dataset.dm));lg('حذف مانجا',x.dataset.dm);return go('home')}return}
-    if(x=g('[data-dc]')){await deleteDoc(doc(db,'comments',x.dataset.dc));return render()}
-    if(x=g('[data-to]')){await updateDoc(doc(db,'users',x.dataset.to),{timeoutUntil:Date.now()+36e5});lg('تايم أوت ساعة',x.dataset.to);return render()}
-    if(x=g('[data-ban]')){const b=!!x.dataset.b;await updateDoc(doc(db,'users',x.dataset.ban),{banned:b});lg(b?'باند':'فك باند',x.dataset.ban);return render()}
-    const id=g('button')?.id||t.id;
-    if(id==='gs'){guest=true;view='home';return render()}
-    if(id==='tl')return needLogin();
-    if(id==='lo'){closeDr();await signOut(auth);view='home';return}
-    if(id==='pa')return $('#fa').click();
-    if(id==='pb')return $('#fb').click();
-    if(id==='pg')return $('#fg').click();
-    if(id==='pi')return $('#fi').click();
-    if(id==='pr')return $('#fr').click();
-    if(id==='mk'){
-      const m=MGL[+$('#tm').value],n=+$('#tn').value,raw=lines($('#tr').value);
-      if(!m||!n||!raw.length){$('#er').textContent='اختر المانجا واكتب رقم الفصل وروابط الصفحات';return}
-      await addDoc(col('tasks'),{mangaId:m.id,title:m.title,num:n,rawPages:raw,notes:$('#tnote').value.trim().slice(0,500),stage:'translate',ai:false,by:me.name,byUid:me.uid,created:serverTimestamp(),log:[{s:'إنشاء',by:me.name,t:Date.now()}]});
-      lg('فصل خام جديد',m.title+' / '+n);return render();
-    }
-    if(id==='tsave'||id==='tgo'){
-      const s=await getDoc(doc(db,'tasks',tk)),t=s.data(),pages=lines($('#tp').value);
-      const ch={tPages:pages};
-      if(t.stage==='translate')ch.tNotes=$('#tx').value.trim().slice(0,3000);
-      if(t.stage==='edit')ch.eNotes=$('#ex').value.trim().slice(0,3000);
-      if(id==='tgo'){
-        if(!pages.length){$('#er').textContent='ضع روابط الصفحات أولاً';return}
-        if(t.stage==='translate'){ch.stage='edit';ch.tBy=me.uid;ch.tByName=me.name}
-        else{ch.stage='review';ch.eBy=me.uid;ch.eByName=me.name}
-        ch.log=arrayUnion({s:STG[t.stage]+' ← '+STG[ch.stage],by:me.name,t:Date.now()});
-      }
-      await updateDoc(doc(db,'tasks',tk),ch);
-      lg(id==='tgo'?'تمرير فصل':'حفظ فصل',t.title+' / '+t.num);
-      return id==='tgo'?go('trans'):render();
-    }
-    if(id==='trej'){
-      await updateDoc(doc(db,'tasks',tk),{stage:'translate',rej:$('#rn').value.trim().slice(0,300),log:arrayUnion({s:'إرجاع للترجمة',by:me.name,t:Date.now()})});
-      lg('إرجاع فصل',tk);return go('trans');
-    }
-    if(id==='tpub'){
-      const s=await getDoc(doc(db,'tasks',tk)),t=s.data(),pages=(t.tPages||[]).filter(u=>url(u));
-      if(!pages.length)return alert('لا توجد صفحات نهائية');
-      const b=writeBatch(db),cref=doc(col('chapters'));
-      b.set(cref,{mangaId:t.mangaId,num:+t.num,pages,by:t.tByName||t.by,ai:!!t.ai,created:serverTimestamp()});
-      b.update(doc(db,'tasks',tk),{stage:'done',chapterId:cref.id,log:arrayUnion({s:'نشر',by:me.name,t:Date.now()})});
-      if(t.tBy&&t.tBy===t.eBy)b.update(doc(db,'users',t.tBy),{trCount:increment(1),edCount:increment(1)});
-      else{if(t.tBy)b.update(doc(db,'users',t.tBy),{trCount:increment(1)});if(t.eBy)b.update(doc(db,'users',t.eBy),{edCount:increment(1)})}
-      await b.commit();lg('نشر فصل من المسار',t.title+' / '+t.num);alert('تم النشر');return go('trans');
-    }
-    if(id==='aid'){
-      const v=$('#src').value.trim();if(!v)return alert('الصق النص الأصلي أولاً');
-      if(!url(CF.aiUrl))return alert('المساعد غير مفعّل بعد');
-      const o=$('#aio');o.textContent='جارٍ إعداد المسودة...';
-      try{
-        const r=await fetch(url(CF.aiUrl),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:'ترجم النص التالي إلى العربية بأسلوب مانجا طبيعي وواضح، وأعد الترجمة فقط بدون شرح:\n\n'+v.slice(0,2500)}]})});
-        const j=await r.json();o.textContent=j.reply||'لا يوجد رد';
-        await updateDoc(doc(db,'tasks',tk),{ai:true});
-      }catch(er){o.textContent='تعذر الاتصال بالمساعد'}
-      return;
-    }
-    if(id==='sk'){await setDoc(doc(db,'config','site'),{kofi:$('#kf').value.trim(),aiUrl:$('#ai').value.trim()},{merge:true});CF=null;alert('تم الحفظ');return render()}
-    if(id==='sct'){await setDoc(doc(db,'config','site'),{contact:$('#ce').value.trim(),discord:$('#cd').value.trim()},{merge:true});CF=null;alert('تم الحفظ');return render()}
-    if(id==='spg'){const k=$('#pk').value;await setDoc(doc(db,'config','site'),{pages:{[k]:$('#pt').value}},{merge:true});CF=null;lg('تعديل صفحة',k);alert('تم الحفظ');return render()}
-    if(id==='rpg'){const k=$('#pk').value;await setDoc(doc(db,'config','site'),{pages:{[k]:''}},{merge:true});CF=null;alert('تم الإرجاع');return render()}
-    if(id==='sh'){const ti=$('#ht').value.trim();if(!ti)return alert('اكتب عنوان الإنجاز');await addDoc(col('hall'),{title:ti.slice(0,80),text:$('#hx').value.trim().slice(0,600),time:serverTimestamp(),by:me.name});lg('إضافة إنجاز',ti);alert('تم النشر');return go('hall')}
-    if(id==='sd'){
-      const L=seedList(),ids=new Set(L.map(a=>a[0])),b=writeBatch(db);
-      L.forEach(([k,v])=>b.set(doc(db,'store',k),v));
-      Object.keys(C).forEach(k=>{if(!ids.has(k))b.delete(doc(db,'store',k))});
-      await b.commit();C=null;lg('تحديث المتجر');alert('تم');return render();
-    }
-    if(id==='sm2'){
-      const b=writeBatch(db);
-      MS_SEED.forEach(a=>b.set(doc(db,'missions',a[0]),{kind:a[1],ms:PMS[a[1]],type:a[2],target:a[3],reward:a[4],title:a[5],desc:a[6]}));
-      await b.commit();MD=null;lg('إضافة المهام');alert('تم');return render();
-    }
-    if(id==='rg'){await setDoc(doc(db,'config','site'),{bg:''},{merge:true});await updateDoc(doc(db,'users',me.uid),{bg:''});me.bg='';CF=null;return render()}
-    if(id==='si'){const k=$('#ik').value,v=icImg||$('#ie').value.trim();if(!v)return alert('اكتب إيموجي أو ارفع صورة');await setDoc(doc(db,'config','site'),{icons:{[k]:v}},{merge:true});icImg='';CF=null;lg('تغيير أيقونة',k);return render()}
-    if(id==='ri'){await setDoc(doc(db,'config','site'),{icons:{[$('#ik').value]:''}},{merge:true});CF=null;return render()}
-    if(id==='sr'){
-      const n=$('#rn').value.trim();if(!n)return alert('اكتب اسم الرتبة');
-      const d={name:n.slice(0,24),color:$('#rc').value,icon:rkImg||$('#re').value.trim()||'⭐'};
-      if(erk)await setDoc(doc(db,'ranks',erk),d);else await addDoc(col('ranks'),d);
-      lg(erk?'تعديل رتبة':'إنشاء رتبة',n);erk='';rkImg='';RK=null;return render();
-    }
-    if(id==='cr2'){erk='';rkImg='';return render()}
-    if(id==='pann'){const v=$('#at').value.trim();if(!v)return;await addDoc(col('announce'),{uid:me.uid,name:me.name,text:v.slice(0,1000),time:serverTimestamp()});lg('نشر إعلان');return render()}
-    if(id==='sa'){
-      const v=$('#at2').value.trim();if(!v)return;ai.push({r:'u',t:v});render();
-      try{
-        const r=await fetch(url(CF.aiUrl),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:ai.map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}))})});
-        const j=await r.json();ai.push({r:'a',t:j.reply||'لا يوجد رد'});
-      }catch(er){ai.push({r:'a',t:'تعذر الاتصال بالمساعد. تأكد من الرابط في لوحة المالك.'})}
-      return render();
-    }
-    if(id==='gg'){
-      const n=parseInt($('#gp').value,10),u=$('#gu').value;if(!n||!u)return alert('اكتب عدد النقاط');
-      const ch={points:increment(n)};if($('#gd').checked&&n>0)ch.donated=increment(n);
-      await updateDoc(doc(db,'users',u),ch);lg('منح نقاط',u+' ('+n+')');alert('تم');return go('owner');
-    }
-    if(id==='sn'){
-      const n=$('#nn').value.trim().slice(0,30);if(!n)throw {message:'اكتب الاسم'};
-      const un=await claim($('#nu').value);
-      const ch={name:n,username:un,bio:$('#bi').value.trim().slice(0,200)},ua=$('#ua').value.trim(),ub=$('#ub').value.trim();
-      if(ua&&url(ua))ch.avatar=ua;if(ub&&url(ub))ch.banner=ub;
-      await updateDoc(doc(db,'users',me.uid),ch);Object.assign(me,ch);return render();
-    }
-    if(id==='pc'){const v=$('#ct').value.trim();if(!v)return;await addDoc(col('comments'),{mangaId:cur,uid:me.uid,name:me.name,username:me.username||'',role:me.role,badges:me.badges||[],text:v.slice(0,500),time:serverTimestamp()});return render()}
-    if(id==='sm'){const v=$('#xt').value.trim();if(!v)return;await addDoc(col('chat'),{uid:me.uid,name:me.name,role:me.role,text:v.slice(0,500),time:serverTimestamp()});return render()}
-    if(id==='am'){const ti=$('#mt').value.trim();if(!ti){$('#er').textContent='اكتب الاسم';return}await addDoc(col('manga'),{title:ti,genre:$('#mg').value.trim(),cover:$('#mc').value.trim(),desc:$('#md').value.trim(),by:me.name,created:serverTimestamp()});lg('إضافة مانجا',ti);view='home';return render()}
-    if(id==='ac'){const n=+$('#cn').value,p=$('#cp').value.split('\n').map(s=>s.trim()).filter(Boolean),m=$('#cs').value;if(!m||!n||!p.length){$('#er2').textContent='اختر المانجا واكتب الرقم والروابط';return}await addDoc(col('chapters'),{mangaId:m,num:n,pages:p,by:me.name,created:serverTimestamp()});lg('إضافة فصل',m+' / '+n);cur=m;return go('m')}
-    if(id==='go'){
-      const em=$('#em').value.trim(),pw=$('#pw')?.value||'';$('#er').textContent='';
-      if(tab==='login')await signInWithEmailAndPassword(auth,em,pw);
-      else if(tab==='signup'){
-        const n=$('#un').value.trim().slice(0,30),u=uname($('#us').value);
-        if(!n)throw {message:'اكتب الاسم المعروض'};
-        if(u.length<3)throw {message:'اليوزر 3 أحرف على الأقل (إنجليزي وأرقام و _)'};
-        if((await getDoc(doc(db,'usernames',u))).exists())throw {message:'هذا اليوزر مأخوذ، جرّب غيره'};
-        pending=u;const cr=await createUserWithEmailAndPassword(auth,em,pw);
-        await setDoc(doc(db,'usernames',u),{uid:cr.user.uid}).catch(()=>{});
-        await updateProfile(cr.user,{displayName:n});
-      }
-      else{await sendPasswordResetEmail(auth,em);msg='أرسلنا رابط الاستعادة لإيميلك';render()}
-    }
-  }catch(er){const el=$('#er');if(el)el.textContent=errTxt(er);else alert(errTxt(er))}
+const t=e.target,g=s=>t.closest(s);let x;
+try{
+if(g('#mb'))return openDr();
+if(g('#cx')||t.id==='ov')return closeDr();
+if(g('#bell'))return go('notifs');
+if(g('#ckok')){ls('ck','1');const b=$('#ckb');if(b)b.remove();return}
+if(g('#wnn')){wnI++;return render()}
+if(g('#wnp')){wnI--;return render()}
+if(g('#wnx')){ls('wn1','1');wnI=-1;return render()}
+if(g('#pvx')){pv=null;return render()}
+if(x=g('[data-pv]')){if(!me)return needLogin();pv=x.dataset.pv;return render()}
+if(x=g('[data-t]')){tab=x.dataset.t;msg='';return render()}
+if(x=g('[data-v]')){if(x.dataset.v==='notifs')ntab='all';return go(x.dataset.v)}
+if(x=g('[data-st]')){stab=x.dataset.st;return render()}
+if(x=g('[data-tk]')){tkind=x.dataset.tk;return render()}
+if(x=g('[data-tf]')){tf=x.dataset.tf;return render()}
+if(x=g('[data-nt]')){ntab=x.dataset.nt;return render()}
+if(x=g('[data-pt]')){ptab=x.dataset.pt;if(ptab==='stk')await loadStk();return render()}
+if(x=g('[data-gen]')){gen=x.dataset.gen;return render()}
+if(x=g('[data-tk2]')){tk=x.dataset.tk2;return go('task')}
+if(x=g('[data-dtk]')){if(confirm('حذف الفصل من مسار الترجمة؟')){await deleteDoc(doc(db,'tasks',x.dataset.dtk));lg('حذف مهمة ترجمة',x.dataset.dtk);return go('trans')}return}
+if(x=g('[data-c]')){setAc(x.dataset.c);return render()}
+if(x=g('[data-m]')){cur=x.dataset.m;rep=null;ast='';return go('m')}
+if(x=g('[data-uid]')){if(!me)return needLogin();curU=x.dataset.uid;return go('u')}
+if(x=g('[data-un]')){if(!me)return needLogin();const d=await getDoc(doc(db,'usernames',x.dataset.un));if(d.exists()){curU=d.data().uid;return go('u')}return alert('لا يوجد مستخدم بهذا اليوزر')}
+if(x=g('[data-sts]')){const s=x.dataset.sts;await updateDoc(doc(db,'users',me.uid),{status:s,seen:Date.now()});me.status=s;me.seen=Date.now();return render()}
+if(x=g('[data-fw]')){
+if(!me)return needLogin();
+const to=x.dataset.fw,ref=doc(db,'follows',me.uid+'_'+to),ex=await getDoc(ref);
+if(ex.exists())await deleteDoc(ref);
+else{await setDoc(ref,{from:me.uid,to});setDoc(doc(db,'notifs','f_'+me.uid+'_'+to),{to,from:me.uid,fromName:me.name,type:'follow',time:Date.now()}).catch(()=>{})}
+return render();
+}
+if(x=g('[data-fav]')){
+if(!me)return needLogin();
+const mid=x.dataset.fav,ref=doc(db,'favs',me.uid+'_'+mid),ex=await getDoc(ref);
+if(ex.exists())await deleteDoc(ref);
+else{const m=(await getDoc(doc(db,'manga',mid))).data();await setDoc(ref,{uid:me.uid,mid,title:String(m.title).slice(0,80),time:Date.now()})}
+return render();
+}
+if(x=g('[data-hd]')){await deleteDoc(doc(db,'reads',x.dataset.hd));return render()}
+if(x=g('[data-rt]')){
+if(!me)return needLogin();
+await setDoc(doc(db,'ratings',me.uid+'_'+cur),{uid:me.uid,mid:cur,v:+x.dataset.rt});return render();
+}
+if(x=g('[data-vt]')){
+if(!me)return needLogin();
+const [cid,v]=x.dataset.vt.split('|'),ref=doc(db,'votes',me.uid+'_'+cid),ex=await getDoc(ref);
+if(ex.exists()&&ex.data().v===+v)await deleteDoc(ref);else await setDoc(ref,{uid:me.uid,cid,mid:cur,v:+v});
+return render();
+}
+if(x=g('[data-rpl]')){const c=CMS[x.dataset.rpl];rep={id:c.parent||c.id,uid:c.uid,name:c.name};return render()}
+if(g('#rpx')){rep=null;return render()}
+if(x=g('[data-sp]')){const s=STK.find(k=>k.id===x.dataset.sp);ast=ast===s.d?'':s.d;const tt=$('#ct')?.value;await render();if($('#ct')&&tt)$('#ct').value=tt;return}
+if(x=g('[data-sv]')){
+const c=CMS[x.dataset.sv];if(!c||!img(c.st))return;
+if(STK.length>=24)return alert('وصلت للحد الأقصى (24 ملصقاً)');
+if(STK.some(k=>k.d===c.st))return alert('الملصق محفوظ عندك');
+await addDoc(col('stickers'),{uid:me.uid,d:c.st,time:Date.now()});await loadStk();return alert('تم حفظ الملصق');
+}
+if(x=g('[data-ds]')){await deleteDoc(doc(db,'stickers',x.dataset.ds));await loadStk();return render()}
+if(x=g('[data-rp]')){
+const c=CMS[x.dataset.rp];if(!c||!confirm('الإبلاغ عن هذا التعليق؟'))return;
+await addDoc(col('reports'),{uid:me.uid,cid:c.id,mid:cur,text:String(c.text||'').slice(0,150),name:c.name,time:Date.now()});return alert('تم إرسال البلاغ للمشرفين');
+}
+if(x=g('[data-rdel]')){const [rid,cid]=x.dataset.rdel.split('|');await deleteDoc(doc(db,'comments',cid)).catch(()=>{});await deleteDoc(doc(db,'reports',rid));lg('حذف تعليق مبلّغ عنه',cid);return render()}
+if(x=g('[data-rx]')){await deleteDoc(doc(db,'reports',x.dataset.rx));return render()}
+if(x=g('[data-ch]')){
+if(!me)return needLogin();
+curCh=x.dataset.ch;
+setDoc(doc(db,'reads',me.uid+'_'+curCh+'_'+today()),{uid:me.uid,cid:curCh,d:today()}).catch(()=>{});
+return go('read');
+}
+if(x=g('[data-buy]')){
+if(!me)return needLogin();
+const it=C[x.dataset.buy];await refreshMe();
+if((it.lvl||0)>myLvl())return alert('مستواك لا يكفي');
+if((me.points||0)<it.price)return alert('نقاطك لا تكفي');
+await updateDoc(doc(db,'users',me.uid),{points:increment(-it.price),owned:arrayUnion(it.id)});
+await refreshMe();return render();
+}
+if(x=g('[data-bp]')){
+if(!me)return needLogin();
+const it=C[x.dataset.bp];await refreshMe();
+if((me.points||0)<it.price)return alert('نقاطك لا تكفي');
+await updateDoc(doc(db,'users',me.uid),{points:increment(-it.price),['plans.'+it.id]:Date.now()+it.days*DAY,lastBuy:it.id});
+await refreshMe();return render();
+}
+if(x=g('[data-eq]')){
+const it=C[x.dataset.eq],k=it.type==='frame'?'frame':it.type==='board'?'board':'effect',v=me[k]===it.id?'':it.id;
+await updateDoc(doc(db,'users',me.uid),{[k]:v});me[k]=v;return render();
+}
+if(x=g('[data-cl]')){
+await refreshMe();
+const m=MD[x.dataset.cl],p=Math.floor(Date.now()/m.ms),key=m.id+'_'+p,mult=planOn(me,'x2')?2:1;
+const b=writeBatch(db);
+b.set(doc(db,'claims',me.uid+'_'+key),{uid:me.uid,mid:m.id,idx:p});
+b.update(doc(db,'users',me.uid),{points:increment(m.reward*mult),lastClaim:key});
+await b.commit();await refreshMe();return render();
+}
+if(x=g('[data-bg]')){const [u,r]=x.dataset.bg.split('|');await toggle(u,'badges',r);return render()}
+if(x=g('[data-pm]')){const [u,p]=x.dataset.pm.split('|');await toggle(u,'perms',p);return render()}
+if(x=g('[data-er]')){erk=x.dataset.er;rkImg=img(RK[erk].icon)?RK[erk].icon:'';return render()}
+if(x=g('[data-xr]')){if(confirm('حذف الرتبة؟')){await deleteDoc(doc(db,'ranks',x.dataset.xr));RK=null;return render()}return}
+if(x=g('[data-da]')){await deleteDoc(doc(db,'announce',x.dataset.da));return render()}
+if(x=g('[data-dh]')){if(confirm('حذف الإنجاز؟')){await deleteDoc(doc(db,'hall',x.dataset.dh));return render()}return}
+if(x=g('[data-dm]')){if(confirm('حذف المانجا؟')){await deleteDoc(doc(db,'manga',x.dataset.dm));MGL=[];lg('حذف مانجا',x.dataset.dm);return go('home')}return}
+if(x=g('[data-dc]')){await deleteDoc(doc(db,'comments',x.dataset.dc));return render()}
+if(x=g('[data-to]')){await updateDoc(doc(db,'users',x.dataset.to),{timeoutUntil:Date.now()+36e5});lg('تايم أوت ساعة',x.dataset.to);return render()}
+if(x=g('[data-ban]')){const b=!!x.dataset.b;await updateDoc(doc(db,'users',x.dataset.ban),{banned:b});lg(b?'باند':'فك باند',x.dataset.ban);return render()}
+const id=g('button')?.id||t.id;
+if(id==='gs'){guest=true;view='home';return render()}
+if(id==='tl')return needLogin();
+if(id==='lo'){closeDr();await signOut(auth);view='home';return}
+if(id==='pa')return $('#fa').click();
+if(id==='pb')return $('#fb').click();
+if(id==='pg')return $('#fg').click();
+if(id==='pi')return $('#fi').click();
+if(id==='pr')return $('#fr').click();
+if(id==='pst'){if(STK.length>=24)return alert('وصلت للحد الأقصى (24 ملصقاً)');return $('#fs').click()}
+if(id==='nread'){await updateDoc(doc(db,'users',me.uid),{seenAt:Date.now()});me.seenAt=Date.now();UN=0;return render()}
+if(id==='ccs'){setAc($('#cc').value);return render()}
+if(id==='pwr'){await sendPasswordResetEmail(auth,me.email);$('#pws').textContent='أرسلنا الرابط لبريدك';return}
+if(id==='mk'){
+const ms=await mgs(),m=ms[+$('#tm').value],n=+$('#tn').value,raw=lines($('#tr').value);
+if(!m||!n||!raw.length){$('#er').textContent='اختر المانجا واكتب رقم الفصل وروابط الصفحات';return}
+await addDoc(col('tasks'),{mangaId:m.id,title:m.title,num:n,rawPages:raw,notes:$('#tnote').value.trim().slice(0,500),stage:'translate',ai:false,by:me.name,byUid:me.uid,created:serverTimestamp(),log:[{s:'إنشاء',by:me.name,t:Date.now()}]});
+lg('فصل خام جديد',m.title+' / '+n);return render();
+}
+if(id==='tsave'||id==='tgo'){
+const s=await getDoc(doc(db,'tasks',tk)),t=s.data(),pages=lines($('#tp').value);
+const ch={tPages:pages};
+if(t.stage==='translate')ch.tNotes=$('#tx').value.trim().slice(0,3000);
+if(t.stage==='edit')ch.eNotes=$('#ex').value.trim().slice(0,3000);
+if(id==='tgo'){
+if(!pages.length){$('#er').textContent='ضع روابط الصفحات أولاً';return}
+if(t.stage==='translate'){ch.stage='edit';ch.tBy=me.uid;ch.tByName=me.name}
+else{ch.stage='review';ch.eBy=me.uid;ch.eByName=me.name}
+ch.log=arrayUnion({s:STG[t.stage]+' ← '+STG[ch.stage],by:me.name,t:Date.now()});
+}
+await updateDoc(doc(db,'tasks',tk),ch);
+lg(id==='tgo'?'تمرير فصل':'حفظ فصل',t.title+' / '+t.num);
+return id==='tgo'?go('trans'):render();
+}
+if(id==='trej'){
+await updateDoc(doc(db,'tasks',tk),{stage:'translate',rej:$('#rn').value.trim().slice(0,300),log:arrayUnion({s:'إرجاع للترجمة',by:me.name,t:Date.now()})});
+lg('إرجاع فصل',tk);return go('trans');
+}
+if(id==='tpub'){
+const s=await getDoc(doc(db,'tasks',tk)),t=s.data(),pages=(t.tPages||[]).filter(u=>url(u));
+if(!pages.length)return alert('لا توجد صفحات نهائية');
+const b=writeBatch(db),cref=doc(col('chapters'));
+b.set(cref,{mangaId:t.mangaId,num:+t.num,pages,by:t.tByName||t.by,ai:!!t.ai,created:serverTimestamp()});
+b.update(doc(db,'tasks',tk),{stage:'done',chapterId:cref.id,log:arrayUnion({s:'نشر',by:me.name,t:Date.now()})});
+if(t.tBy&&t.tBy===t.eBy)b.update(doc(db,'users',t.tBy),{trCount:increment(1),edCount:increment(1)});
+else{if(t.tBy)b.update(doc(db,'users',t.tBy),{trCount:increment(1)});if(t.eBy)b.update(doc(db,'users',t.eBy),{edCount:increment(1)})}
+await b.commit();lg('نشر فصل من المسار',t.title+' / '+t.num);alert('تم النشر');return go('trans');
+}
+if(id==='aid'){
+const v=$('#src').value.trim();if(!v)return alert('الصق النص الأصلي أولاً');
+if(!url(CF.aiUrl))return alert('المساعد غير مفعّل بعد');
+const o=$('#aio');o.textContent='جارٍ إعداد المسودة...';
+try{
+const r=await fetch(url(CF.aiUrl),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:'ترجم النص التالي إلى العربية بأسلوب مانجا طبيعي وواضح، وأعد الترجمة فقط بدون شرح:\n\n'+v.slice(0,2500)}]})});
+const j=await r.json();o.textContent=j.reply||'لا يوجد رد';
+await updateDoc(doc(db,'tasks',tk),{ai:true});
+}catch(er){o.textContent='تعذر الاتصال بالمساعد'}
+return;
+}
+if(id==='sk'){await setDoc(doc(db,'config','site'),{kofi:$('#kf').value.trim(),aiUrl:$('#ai').value.trim()},{merge:true});CF=null;alert('تم الحفظ');return render()}
+if(id==='sct'){await setDoc(doc(db,'config','site'),{contact:$('#ce').value.trim(),discord:$('#cd').value.trim()},{merge:true});CF=null;alert('تم الحفظ');return render()}
+if(id==='spg'){const k=$('#pk').value;await setDoc(doc(db,'config','site'),{pages:{[k]:$('#pt').value}},{merge:true});CF=null;lg('تعديل صفحة',k);alert('تم الحفظ');return render()}
+if(id==='rpg'){const k=$('#pk').value;await setDoc(doc(db,'config','site'),{pages:{[k]:''}},{merge:true});CF=null;alert('تم الإرجاع');return render()}
+if(id==='sh'){const ti=$('#ht').value.trim();if(!ti)return alert('اكتب عنوان الإنجاز');await addDoc(col('hall'),{title:ti.slice(0,80),text:$('#hx').value.trim().slice(0,600),time:serverTimestamp(),by:me.name});lg('إضافة إنجاز',ti);alert('تم النشر');return go('hall')}
+if(id==='sd'){
+const L=seedList(),ids=new Set(L.map(a=>a[0])),b=writeBatch(db);
+L.forEach(([k,v])=>b.set(doc(db,'store',k),v));
+Object.keys(C).forEach(k=>{if(!ids.has(k))b.delete(doc(db,'store',k))});
+await b.commit();C=null;lg('تحديث المتجر');alert('تم');return render();
+}
+if(id==='sm2'){
+const b=writeBatch(db);
+MS_SEED.forEach(a=>b.set(doc(db,'missions',a[0]),{kind:a[1],ms:PMS[a[1]],type:a[2],target:a[3],reward:a[4],title:a[5],desc:a[6]}));
+await b.commit();MD=null;lg('إضافة المهام');alert('تم');return render();
+}
+if(id==='rg'){await setDoc(doc(db,'config','site'),{bg:''},{merge:true});await updateDoc(doc(db,'users',me.uid),{bg:''});me.bg='';CF=null;return render()}
+if(id==='si'){const k=$('#ik').value,v=icImg||$('#ie').value.trim();if(!v)return alert('اكتب إيموجي أو ارفع صورة');await setDoc(doc(db,'config','site'),{icons:{[k]:v}},{merge:true});icImg='';CF=null;lg('تغيير أيقونة',k);return render()}
+if(id==='ri'){await setDoc(doc(db,'config','site'),{icons:{[$('#ik').value]:''}},{merge:true});CF=null;return render()}
+if(id==='sr'){
+const n=$('#rn').value.trim();if(!n)return alert('اكتب اسم الرتبة');
+const d={name:n.slice(0,24),color:$('#rc').value,icon:rkImg||$('#re').value.trim()||'⭐'};
+if(erk)await setDoc(doc(db,'ranks',erk),d);else await addDoc(col('ranks'),d);
+lg(erk?'تعديل رتبة':'إنشاء رتبة',n);erk='';rkImg='';RK=null;return render();
+}
+if(id==='cr2'){erk='';rkImg='';return render()}
+if(id==='pann'){const v=$('#at').value.trim();if(!v)return;await addDoc(col('announce'),{uid:me.uid,name:me.name,text:v.slice(0,1000),time:serverTimestamp()});lg('نشر إعلان');return render()}
+if(id==='sa'){
+const v=$('#at2').value.trim();if(!v)return;ai.push({r:'u',t:v});render();
+try{
+const r=await fetch(url(CF.aiUrl),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:ai.map(m=>({role:m.r==='u'?'user':'assistant',content:m.t}))})});
+const j=await r.json();ai.push({r:'a',t:j.reply||'لا يوجد رد'});
+}catch(er){ai.push({r:'a',t:'تعذر الاتصال بالمساعد. تأكد من الرابط في لوحة المالك.'})}
+return render();
+}
+if(id==='gg'){
+const n=parseInt($('#gp').value,10),u=$('#gu').value;if(!n||!u)return alert('اكتب عدد النقاط');
+const ch={points:increment(n)};if($('#gd').checked&&n>0)ch.donated=increment(n);
+await updateDoc(doc(db,'users',u),ch);lg('منح نقاط',u+' ('+n+')');alert('تم');return go('owner');
+}
+if(id==='sn'){
+const n=$('#nn').value.trim().slice(0,30);if(!n)throw {message:'اكتب الاسم'};
+const un=await claim($('#nu').value);
+const ch={name:n,username:un,bio:$('#bi').value.trim().slice(0,200)},ua=$('#ua').value.trim(),ub=$('#ub').value.trim();
+if(ua&&url(ua))ch.avatar=ua;if(ub&&url(ub))ch.banner=ub;
+await updateDoc(doc(db,'users',me.uid),ch);Object.assign(me,ch);return render();
+}
+if(id==='pc'){
+const v=$('#ct').value.trim();if(!v&&!ast)return;
+await addDoc(col('comments'),{mangaId:cur,uid:me.uid,name:me.name,username:me.username||'',role:me.role,badges:me.badges||[],board:me.board||'',parent:rep?rep.id:'',parentUid:rep?rep.uid:'',text:v.slice(0,300),st:ast,time:serverTimestamp()});
+rep=null;ast='';return render();
+}
+if(id==='sm'){const v=$('#xt').value.trim();if(!v)return;await addDoc(col('chat'),{uid:me.uid,name:me.name,role:me.role,text:v.slice(0,500),time:serverTimestamp()});return render()}
+if(id==='am'){const ti=$('#mt').value.trim();if(!ti){$('#er').textContent='اكتب الاسم';return}await addDoc(col('manga'),{title:ti,genre:$('#mg').value.trim(),cover:$('#mc').value.trim(),desc:$('#md').value.trim(),by:me.name,created:serverTimestamp()});MGL=[];lg('إضافة مانجا',ti);view='home';return render()}
+if(id==='ac'){const n=+$('#cn').value,p=$('#cp').value.split('\n').map(s=>s.trim()).filter(Boolean),m=$('#cs').value;if(!m||!n||!p.length){$('#er2').textContent='اختر المانجا واكتب الرقم والروابط';return}await addDoc(col('chapters'),{mangaId:m,num:n,pages:p,by:me.name,created:serverTimestamp()});lg('إضافة فصل',m+' / '+n);cur=m;return go('m')}
+if(id==='go'){
+const em=$('#em').value.trim(),pw=$('#pw')?.value||'';$('#er').textContent='';
+if(tab==='login')await signInWithEmailAndPassword(auth,em,pw);
+else if(tab==='signup'){
+const n=$('#un').value.trim().slice(0,30),u=uname($('#us').value);
+if(!n)throw {message:'اكتب الاسم المعروض'};
+if(u.length<3)throw {message:'اليوزر 3 أحرف على الأقل (إنجليزي وأرقام و _)'};
+if((await getDoc(doc(db,'usernames',u))).exists())throw {message:'هذا اليوزر مأخوذ، جرّب غيره'};
+pending=u;const cr=await createUserWithEmailAndPassword(auth,em,pw);
+await setDoc(doc(db,'usernames',u),{uid:cr.user.uid}).catch(()=>{});
+await updateProfile(cr.user,{displayName:n});
+}
+else{await sendPasswordResetEmail(auth,em);msg='أرسلنا رابط الاستعادة لإيميلك';render()}
+}
+}catch(er){const el=$('#er');if(el)el.textContent=errTxt(er);else alert(errTxt(er))}
 });
 document.addEventListener('input',e=>{
-  if(e.target.id==='ca'){const v=Math.max(0,parseFloat(e.target.value)||0);$('#cr').textContent='ستحصل على '+Math.floor(v*1000).toLocaleString('en')+' نقطة'}
+const t=e.target;
+if(t.id==='ca'){const v=Math.max(0,parseFloat(t.value)||0);$('#cr').textContent='ستحصل على '+Math.floor(v*1000).toLocaleString('en')+' نقطة'}
+if(t.id==='rw'){const v=Math.min(150,Math.max(30,+t.value||100));ls('rw',String(v));$('#rwv').textContent=v+'%';$('#rdv').style.width=v+'%'}
+if(t.id==='as'){const k=t.value.trim().toLowerCase();document.querySelectorAll('.ai').forEach(r=>{r.style.display=!k||r.dataset.name.toLowerCase().includes(k)?'':'none'})}
+if(t.id==='hs'){q=t.value;const mm=MGL.slice().sort((a,b)=>tm(b.created)-tm(a.created)).filter(m=>(!gen||String(m.genre||'').includes(gen))&&(!q||String(m.title).toLowerCase().includes(q.toLowerCase())));$('#hg').innerHTML=hgrid(mm)}
 });
 document.addEventListener('change',async e=>{
-  const t=e.target;
-  try{
-    if(t.id==='pk'){$('#pt').value=pageText(t.value);return}
-    const s=t.closest('[data-u]');
-    if(s){await updateDoc(doc(db,'users',s.dataset.u),{role:s.value});lg('تغيير رتبة',s.dataset.u+' → '+s.value);return}
-    const f=t.files&&t.files[0];if(!f)return;
-    if(t.id==='fa'||t.id==='fb'){
-      const a=t.id==='fa',d=await shrink(f,a?256:900,a?256:300,a?.8:.75);
-      const ch=a?{avatar:d}:{banner:d};await updateDoc(doc(db,'users',me.uid),ch);Object.assign(me,ch);t.value='';render();
-    }else if(t.id==='fg'){
-      const d=await shrink(f,720,1280,.6);
-      if($('#bs').value==='all'){await setDoc(doc(db,'config','site'),{bg:d},{merge:true});CF=null}
-      else{await updateDoc(doc(db,'users',me.uid),{bg:d});me.bg=d}
-      lg('تغيير الخلفية');t.value='';render();
-    }else if(t.id==='fi'){icImg=await shrinkP(f,96);$('#ist').textContent='تم رفع الصورة ✓';t.value=''}
-    else if(t.id==='fr'){rkImg=await shrinkP(f,96);$('#rst').textContent='تم رفع الصورة ✓';t.value=''}
-  }catch(er){alert(errTxt(er));render()}
+const t=e.target;
+try{
+if(t.id==='pk'){$('#pt').value=pageText(t.value);return}
+const s=t.closest('[data-u]');
+if(s){await updateDoc(doc(db,'users',s.dataset.u),{role:s.value});lg('تغيير رتبة',s.dataset.u+' → '+s.value);return}
+const f=t.files&&t.files[0];if(!f)return;
+if(t.id==='fa'||t.id==='fb'){
+const a=t.id==='fa',d=await shrink(f,a?256:900,a?256:300,a?.8:.75);
+const ch=a?{avatar:d}:{banner:d};await updateDoc(doc(db,'users',me.uid),ch);Object.assign(me,ch);t.value='';render();
+}else if(t.id==='fg'){
+const d=await shrink(f,720,1280,.6);
+if($('#bs').value==='all'){await setDoc(doc(db,'config','site'),{bg:d},{merge:true});CF=null}
+else{await updateDoc(doc(db,'users',me.uid),{bg:d});me.bg=d}
+lg('تغيير الخلفية');t.value='';render();
+}else if(t.id==='fi'){icImg=await shrinkP(f,96);$('#ist').textContent='تم رفع الصورة ✓';t.value=''}
+else if(t.id==='fr'){rkImg=await shrinkP(f,96);$('#rst').textContent='تم رفع الصورة ✓';t.value=''}
+else if(t.id==='fs'){
+const d=await shrinkP(f,128);
+if(d.length>38000){t.value='';return alert('الصورة معقدة وحجمها كبير، جرّب صورة أبسط')}
+await addDoc(col('stickers'),{uid:me.uid,d,time:Date.now()});t.value='';await loadStk();render();
+}
+}catch(er){alert(errTxt(er));render()}
 });
 </script>
 </body>

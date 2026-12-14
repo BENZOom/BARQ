@@ -157,6 +157,10 @@ html.nt{--bg:#1e1f22;--card:#2b2d31;--line:#3f4147}
 .medal{font-size:28px;float:inline-start;margin-inline-start:6px}
 .spw{color:#ef4444;cursor:pointer}
 .rules{background:#0b2a33;border-radius:12px;padding:12px;margin:0 16px 10px;font-size:14px}.rules a{color:#38bdf8;margin-inline-start:8px}
+.nrow{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.7}.nrow .th{width:52px;height:70px;border-radius:8px;flex:none}.nrow .ud{width:10px;height:10px;border-radius:50%;background:#7c8cb0;flex:none}
+.ngrp{margin:0 16px 14px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}.ngrp .nrow:last-child{border-bottom:0}
+.nh{margin:16px 20px 8px;color:var(--mut);font-size:17px}
+.ntabs{display:flex;gap:10px;margin:0 16px 14px;overflow-x:auto}.ntabs button{padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:16px;white-space:nowrap}.ntabs .on{background:color-mix(in srgb,var(--ac) 65%,#7c8cb0);color:#fff;border-color:transparent}.ntabs i{font-style:normal;background:#ffffff22;border-radius:8px;padding:0 8px;margin-inline-start:6px;font-size:13px}
 </style>
 </head>
 <body>
@@ -327,7 +331,7 @@ for(let i=0;i<120;i++){const f=FONTS[i%100][0],p=PAL[(i*5+3)%24],pr=r(700+(i%12)
 PLANS.forEach(a=>o.push([a[0],{name:a[1],type:'plan',price:a[2],days:a[3],desc:a[4],lvl:0}]));
 return o;
 }
-const WN=[['📖','واجهة مانجا جديدة','صفحة العمل صارت بتبويبين (التفاصيل والفصول) مع إحصائيات حقيقية، وأفضل التعليقات بميداليات، وصفحة تعليقات مستقلة بفرز وخيار «حرق»، وبحث متقدم بالتصنيفات والنوع والحالة وعدد الفصول.'],['🛍️','متجر جديد كلياً','أكثر من 100 عنصر في كل قسم، وتقدر تبلّغ عن أي فصل أو عمل أو تعليق.']];
+const WN=[['🔔','إشعارات بتصميم جديد','الإشعارات صارت بتبويبات (الكل، الردود، التحديثات) وتقسيم «هذا الأسبوع» و«أقدم» مع غلاف العمل ونقطة للجديد، وزر مسح الكل.'],['📖','واجهة مانجا جديدة','صفحة العمل بتبويبين (التفاصيل والفصول) مع إحصائيات وأفضل التعليقات، وصفحة تعليقات مستقلة، وبحث متقدم.']];
 let me=null,tab='login',view='home',guest=false,msg='',cur=null,curCh=null,curU=null,pending='',C=null,RK=null,CF=null,MD=null,ai=[],rkImg='',icImg='',erk='',stab='frames',tkind='d',UN=0,tk=null,tf='all',MGL=[],LV=null,STK=[],rep=null,ast='',ptab='info',ntab='all',q='',gen='',pv=null,wnI=-1,rpm=null,CMS={},ff='all',fpage=0,fsel=null,spg=0,upImg='',nwImg='',mtab='det',mexp=false,rtop=false,csort='new',chsort='desc',cmenu=false,RV={},sq='',sf={g:[],t:'',s:'',n:0,lib:false},sfo=false,SRC={},SFV=[];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -401,7 +405,7 @@ return {it,seen};
 }
 async function calcUnread(){
 if(!me){UN=0;return}
-try{const {it,seen}=await getNotifs();UN=it.filter(x=>x.t>seen).length;navUI()}catch(e){}
+try{const {it,seen}=await getNotifs();UN=it.filter(x=>x.t>seen&&x.t>(+ls('nclr')||0)).length;navUI()}catch(e){}
 }
 async function loadStk(){
 if(!me){STK=[];return}
@@ -474,12 +478,19 @@ const L=(await getDocs(col('hall'))).docs.map(d=>({id:d.id,...d.data()})).sort((
 return `<h2>قسم الفخر</h2>${L.map(h=>`<div class="cm hl"><b>🏆 ${esc(h.title)}</b> <span class="un">${when(h.time)}</span><p>${esc(h.text)}</p>${me?.role==='owner'?`<button class="sm" data-dh="${h.id}">حذف</button>`:''}</div>`).join('')||'<div class="box">سنضيف هنا إنجازاتنا مع الأيام.</div>'}`;
 }
 async function notifUI(){
-const {it,seen}=await getNotifs();
-const F=it.filter(x=>ntab==='all'||x.c===ntab).slice(0,50);
-const out=`<h2>الإشعارات</h2><div class="tabs" style="margin:0 16px 12px">${[['all','الكل'],['chap','فصول'],['reply','ردود'],['gen','عام']].map(([k,v])=>`<button data-nt="${k}" class="${ntab===k?'on':''}">${v}</button>`).join('')}</div>
-<div style="margin:0 16px 10px"><button class="b g" id="nread">تحديد الكل كمقروء</button></div>
-${F.map(x=>`<div class="cm ${x.t>seen?'un2':''}" ${x.u?`data-uid="${x.u}"`:x.m?`data-m="${x.m}"`:`data-v="${x.v}"`} style="cursor:pointer">${x.i} ${x.tx}<div class="cap">${wms(x.t)}</div></div>`).join('')||'<div class="box">لا توجد إشعارات.</div>'}`;
-return out;
+const ms=await mgs(),mp=Object.fromEntries(ms.map(m=>[m.id,m]));
+const {it:all,seen}=await getNotifs();
+const clr=+ls('nclr')||0,it=all.filter(x=>x.t>clr);
+const fl=(x,k)=>k==='all'||(k==='reply'?x.c==='reply':x.c!=='reply');
+const F=it.filter(x=>fl(x,ntab)).slice(0,60);
+const wk=Date.now()-6048e5,A=F.filter(x=>x.t>=wk),B=F.filter(x=>x.t<wk);
+const row=x=>{const m=mp[x.m];return `<div class="nrow" ${x.u?`data-uid="${x.u}"`:x.m?`data-m="${x.m}"`:`data-v="${x.v}"`}>${x.t>seen?'<i class="ud"></i>':'<i style="width:10px;flex:none"></i>'}<div style="flex:1">${m?`<b>${esc(m.title)}</b><br>`:''}<span>${x.i} ${x.tx}</span><div class="cap">${ago(x.t)}</div></div>${m?`<div class="th" style="${cvs(m,0)}"></div>`:''}</div>`};
+return `<div class="mhd"><button data-v="home">→</button><b>الإشعارات</b><button id="nclr" aria-label="مسح الكل">🗑</button></div>
+<div style="margin:0 16px 10px"><button class="link" id="nread">تعليم الكل كمقروء</button></div>
+<div class="ntabs">${[['all','الكل'],['reply','الردود'],['upd','التحديثات']].map(([k,v])=>`<button data-nt="${k}" class="${ntab===k?'on':''}">${v}<i>${it.filter(x=>fl(x,k)).length}</i></button>`).join('')}</div>
+${A.length?`<div class="nh">هذا الأسبوع</div><div class="ngrp">${A.map(row).join('')}</div>`:''}
+${B.length?`<div class="nh">أقدم</div><div class="ngrp">${B.map(row).join('')}</div>`:''}
+${F.length?'':'<div class="box">لا توجد إشعارات.</div>'}`;
 }
 function pageUI(k){
 if(!PG[k])return '<div class="box">الصفحة غير موجودة</div>';
@@ -828,7 +839,7 @@ else o=await homeUI();
 }catch(e){o='<div class="box err">'+esc(errTxt(e))+'</div>'}
 const ck=ls('ck')?'':'<div class="ck" id="ckb"><span>نستخدم التخزين المحلي لحفظ إعداداتك وتقدمك. باستمرارك فأنت توافق على سياسة الخصوصية.</span><button class="b" id="ckok" style="width:auto;padding:8px 16px">موافق</button></div>';
 $('#app').innerHTML=o+FOOT()+ck;
-if(wnI<0&&!ls('wn4')&&me&&!(CF.news&&CF.news.id))wnI=0;
+if(wnI<0&&!ls('wn5')&&me&&!(CF.news&&CF.news.id))wnI=0;
 $('#mdl').innerHTML=(wnI>=0&&me)?wnUI():rpm?rpUI():(CF.news&&CF.news.id&&me&&ls('nw')!==CF.news.id)?`<div class="mdl"><div><b>🔴 ${esc(CF.news.title)}</b>${img(CF.news.img)?`<img src="${img(CF.news.img)}" style="width:100%;border-radius:12px" alt="">`:''}<div style="line-height:1.9;white-space:pre-wrap">${esc(CF.news.text)}</div><button class="b" id="nwo">حسناً</button></div></div>`:(pv&&C[pv]&&me)?pvUI():'';
 }
 const go=v=>{view=v;closeDr();render();scrollTo(0,0)};
@@ -853,8 +864,9 @@ if(g('#bell'))return go('notifs');
 if(g('#ckok')){ls('ck','1');const b=$('#ckb');if(b)b.remove();return}
 if(g('#wnn')){wnI++;return render()}
 if(g('#wnp')){wnI--;return render()}
-if(g('#wnx')){ls('wn4','1');wnI=-1;return render()}
+if(g('#wnx')){ls('wn5','1');wnI=-1;return render()}
 if(g('#pvx')){pv=null;return render()}
+if(g('#nclr')){ls('nclr',String(Date.now()));UN=0;return render()}
 if(x=g('[data-mt]')){mtab=x.dataset.mt;return render()}
 if(g('[data-mx]')){mexp=!mexp;return render()}
 if(g('[data-cmv]')){cmenu=false;return go('cm')}
@@ -1180,4 +1192,4 @@ await addDoc(col('stickers'),{uid:me.uid,d,time:Date.now()});t.value='';await lo
 });
 </script>
 </body>
-  </html>٩
+</html>

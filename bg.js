@@ -19,7 +19,7 @@ const kf=document.getElementById('kf');
 if(!kf||document.getElementById('bgctl'))return;
 const anchor=kf.closest('.box');if(!anchor)return;
 const d=document.createElement('div');d.className='box';d.id='bgctl';
-d.innerHTML='<b>🎨 الخلفيات الجاهزة (حسب اللون)</b><div class="cap">البرتقالي والأحمر والأخضر والأزرق والوردي لكل لون خلفية وبنر. أي لون ثاني تكون الخلفية سوداء.</div><button class="b g" id="bgme"></button><button class="b g" id="bgall"></button>';
+d.innerHTML='<b>🎨 الخلفيات الجاهزة (حسب اللون)</b><div class="cap">البرتقالي والأحمر والأخضر والأزرق والوردي لكل لون خلفية وبنر وصورة تطبيق. أي لون ثاني تكون الخلفية سوداء.</div><button class="b g" id="bgme"></button><button class="b g" id="bgall"></button>';
 anchor.parentNode.insertBefore(d,anchor);
 lab();
 d.querySelector('#bgme').onclick=()=>{try{localStorage.setItem('nobg',local()?'0':'1')}catch(e){}apply();lab()};
@@ -41,6 +41,17 @@ if(!h.dataset.o)h.dataset.o=h.getAttribute('src');
 const want=(!off()&&k)?`bn-${k}.jpg${V}`:h.dataset.o;
 if(h.getAttribute('src')!==want)h.setAttribute('src',want);
 }
+const lg=document.querySelector('header .logo img');
+if(lg){
+if(!lg.dataset.o)lg.dataset.o=lg.getAttribute('src');
+const w=(!off()&&k)?`ic-${k}.png${V}`:lg.dataset.o;
+if(lg.getAttribute('src')!==w)lg.setAttribute('src',w);
+}
+document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(l=>{
+if(!l.dataset.o)l.dataset.o=l.getAttribute('href');
+const w=(!off()&&k)?`ic-${k}.png${V}`:l.dataset.o;
+if(l.getAttribute('href')!==w)l.setAttribute('href',w);
+});
 inject();
 }
 let raf=0;

@@ -19,7 +19,7 @@ const kf=document.getElementById('kf');
 if(!kf||document.getElementById('bgctl'))return;
 const anchor=kf.closest('.box');if(!anchor)return;
 const d=document.createElement('div');d.className='box';d.id='bgctl';
-d.innerHTML='<b>🎨 الخلفيات الجاهزة (حسب اللون)</b><div class="cap">البرتقالي والأحمر والأخضر والأزرق والوردي لكل لون خلفية وبنر وصورة تطبيق. أي لون ثاني تكون الخلفية سوداء.</div><button class="b g" id="bgme"></button><button class="b g" id="bgall"></button>';
+d.innerHTML='<b>🎨 الخلفيات الجاهزة (حسب اللون)</b><div class="cap">البرتقالي والأحمر والأخضر والأزرق والوردي لكل لون خلفية وبنر وصورة تطبيق. البنفسجي يبقى بشكله الأصلي، وأي لون ثاني تكون الخلفية سوداء.</div><button class="b g" id="bgme"></button><button class="b g" id="bgall"></button>';
 anchor.parentNode.insertBefore(d,anchor);
 lab();
 d.querySelector('#bgme').onclick=()=>{try{localStorage.setItem('nobg',local()?'0':'1')}catch(e){}apply();lab()};
@@ -33,7 +33,7 @@ const el=document.getElementById('bgl'),k=PRE[accent()]||'';
 if(el){
 el.classList.remove('bg-black',...KS.map(v=>'bg-'+v));
 const custom=/url\(/.test(el.getAttribute('style')||'');
-if(!off()&&!custom&&!document.getElementById('rdv'))el.classList.add(k?'bg-'+k:'bg-black');
+if(!off()&&!custom&&!document.getElementById('rdv')&&accent()!=='#8b5cf6')el.classList.add(k?'bg-'+k:'bg-black');
 }
 const h=document.querySelector('img.hero');
 if(h){

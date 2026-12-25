@@ -5,7 +5,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const B=window.BARQ={F:[],cfg:{},me:null,db:null,au:null,L:[],
 register(f){if(!this.F.find(x=>x.id===f.id))this.F.push(f)},
 get(id,k){const f=this.F.find(x=>x.id===id),d=f?(f.fields||[]).find(y=>y.k===k):null,v=(this.cfg[id]||{})[k];return v!==undefined?v:(d?d.def:undefined)},
-on(id){const v=(this.cfg[id]||{}).on;return v===undefined?true:!!v},
+on(id){const v=(this.cfg[id]||{}).on;if(v!==undefined)return !!v;const f=this.F.find(x=>x.id===id);return !(f&&f.defOn===false)},
 onChange(fn){this.L.push(fn)},
 notify(){this.L.forEach(f=>{try{f()}catch(e){}});legacy()},
 ready(){return new Promise(r=>{const t=setInterval(()=>{if(this.db){clearInterval(t);r(this)}},100)})}
@@ -26,10 +26,11 @@ function draw(){
 if(!ov)return;
 let h='<div class="lbh"><button id="cfx" aria-label="إغلاق">✕</button><b>⚙️ التحكم بالإضافات</b><span style="width:44px"></span></div><div class="box"><div class="cap">كل إضافة (قديمة أو جديدة) تظهر هنا. فعّلها أو أوقفها وعدّل إعداداتها، والتغيير يوصل الجميع خلال دقيقة.</div></div>';
 h+=B.F.map(f=>{
-const c=B.cfg[f.id]||{},on=c.on===undefined?true:!!c.on;
+const c=B.cfg[f.id]||{},on=c.on===undefined?B.on(f.id):!!c.on;
 return `<div class="box"><b>${esc(f.name)}</b>${f.desc?`<div class="cap">${esc(f.desc)}</div>`:''}<label><input type="checkbox" style="width:auto" id="fx_${f.id}_on" ${on?'checked':''}> مفعّلة</label>${(f.fields||[]).map(x=>{const v=c[x.k]!==undefined?c[x.k]:x.def,id=`fx_${f.id}_${x.k}`;
 if(x.type==='bool')return `<label><input type="checkbox" style="width:auto" id="${id}" ${v?'checked':''}> ${esc(x.label)}</label>`;
 if(x.type==='area')return `<div class="fl"><label>${esc(x.label)}</label><textarea id="${id}" rows="4">${esc(v)}</textarea></div>`;
+if(x.type==='color')return `<div class="fl"><label>${esc(x.label)}</label><input id="${id}" type="color" value="${/^#[0-9a-f]{6}$/i.test(v)?v:'#8b5cf6'}"></div>`;
 return `<div class="fl"><label>${esc(x.label)}</label><input id="${id}" ${x.type==='num'?'type="number"':''} value="${esc(v)}"></div>`}).join('')}<button class="b" data-fs="${f.id}">حفظ</button></div>`}).join('');
 ov.innerHTML=h;
 }

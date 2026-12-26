@@ -1,8 +1,11 @@
 import {collection,getDocs,getDoc,doc,setDoc,addDoc,updateDoc,deleteDoc,getCountFromServer,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const B=window.BARQ;
-if(!B||!B.studio)throw new Error('core.js و studio.js لازم يكونون قبل agents.js');
+if(!B)throw new Error('core.js غير موجود');
 await B.ready();
+for(let i=0;i<100&&!B.studio;i++)await new Promise(r=>setTimeout(r,100));
+if(!B.studio)throw new Error('studio.js غير موجود');
 const db=B.db,au=B.au,S=B.studio;
+const db=B.db,au=B.a
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 B.register({id:'agents',name:'🤖 فريق الوكلاء',desc:'فريق وكلاء ينفذ أوامرك داخل الموقع (محتوى، اقتصاد، إشراف، إعدادات، ترجمة، تحرير)',fields:[{k:'auto',label:'تنفيذ الأوامر العادية تلقائياً بدون سؤال',type:'bool',def:true},{k:'autoRisky',label:'تنفيذ حتى الأوامر الحساسة (نقاط، رتب، باند، حذف، صيانة، CSS) بدون سؤال',type:'bool',def:false},{k:'steps',label:'أقصى عدد جولات للوكيل في الطلب الواحد',type:'num',def:6}]});
 const san=c=>String(c||'').replace(/@import[^;]*;?/gi,'').replace(/<\/?style[^>]*>/gi,'').replace(/expression\s*\(/gi,'').replace(/javascript:/gi,'').replace(/url\(\s*(['"]?)(?!https:\/\/|data:image\/)[^)]*\)/gi,'none').slice(0,8000);

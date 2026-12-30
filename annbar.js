@@ -10,6 +10,8 @@ const hx=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'';
 B.register({id:'annbar',name:'📣 الإعلانات كرسائل علوية',desc:'كل إعلان تنشره يظهر أعلى الموقع كرسالة مستديرة تختفي لما يضغط المستخدم ✕',fields:[{k:'hours',label:'مدة ظهور الإعلان (ساعة)',type:'num',def:72},{k:'max',label:'أقصى عدد رسائل معروضة',type:'num',def:3},{k:'bg',label:'لون الخلفية الافتراضي',type:'color',def:'#8b5cf6'},{k:'tc',label:'لون النص الافتراضي',type:'color',def:'#ffffff'},{k:'auto',label:'اختفاء تلقائي بعد (ثانية، 0 = لا يختفي حتى يضغط ✕)',type:'num',def:0}]});
 B.register({id:'round',name:'⭕ أطراف مستديرة لكل شيء',desc:'يدوّر أطراف الرسائل والبطاقات والأزرار والحقول',fields:[{k:'r',label:'قيمة الاستدارة (بكسل)',type:'num',def:16}]});
 B.register({id:'alerts',name:'💬 رسائل التنبيه المستديرة',desc:'يستبدل نافذة التنبيه المربعة الخاصة بالمتصفح برسالة مستديرة من تصميم الموقع',fields:[]});
+const lum=c=>{const n=parseInt(c.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255,f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+const readable=(bg,tc)=>{const L1=lum(bg),L2=lum(tc),hi=Math.max(L1,L2),lo=Math.min(L1,L2);return (hi+.05)/(lo+.05)>=3?tc:(L1>.45?'#111111':'#ffffff')};
 const st=document.createElement('style');
 st.textContent=`#annwrap{position:sticky;top:0;z-index:48;display:grid;gap:8px;padding:8px 10px;pointer-events:none}
 .annb{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;font-size:15px;line-height:1.8;box-shadow:0 6px 20px #0008;animation:annin .35s ease}

@@ -41,7 +41,7 @@ let w=document.getElementById('annwrap');
 if(!L.length){if(w)w.remove();return}
 if(!w){w=document.createElement('div');w.id='annwrap';document.body.insertBefore(w,document.body.firstChild)}
 const dbg=hx(B.get('annbar','bg'))||'#8b5cf6',dtc=hx(B.get('annbar','tc'))||'#ffffff',r=+B.get('round','r')||16,sec=+B.get('annbar','auto')||0;
-w.innerHTML=L.map(a=>`<div class="annb" data-id="${a.id}" style="background:${hx(a.bgc)||dbg};color:${hx(a.tc)||dtc};border-radius:${r}px"><div class="t">📢 ${esc(a.text)}</div><button aria-label="إغلاق">✕</button></div>`).join('');
+w.innerHTML=L.map(a=>{const bgc=hx(a.bgc)||dbg,tcc=readable(bgc,hx(a.tc)||dtc);return `<div class="annb" data-id="${a.id}" style="background:${bgc};color:${tcc};border-radius:${r}px"><div class="t">📢 ${esc(a.text)}</div><button aria-label="إغلاق">✕</button></div>`}).join('');
 w.querySelectorAll('.annb').forEach(e=>{
 const id=e.dataset.id,close=()=>{ls('ad_'+id,'1');e.remove();if(!w.children.length)w.remove()};
 e.querySelector('button').onclick=close;

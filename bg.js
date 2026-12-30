@@ -1,11 +1,21 @@
 import {getApp,getApps} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const PRE={'#f97316':'orange','#ec4899':'pink','#10b981':'green','#0ea5e9':'blue','#e50914':'red'};
-const KS=Object.values(PRE),V='?v=1';
+const KS=Object.values(PRE),V='?v=2';
 let db=null,all=false;
+const BQ=()=>window.BARQ;
+const g=(k,d)=>{try{const b=BQ();const v=b&&b.get?b.get('bgstyle',k):undefined;return v===undefined?d:v}catch(e){return d}};
+if(BQ()&&BQ().register)BQ().register({id:'bgstyle',name:'🖼️ شكل الخلفية الجاهزة',desc:'تحكم بقوة التعتيم وموضع الصورة حتى تكون الخلفية جميلة وما تغطي على النصوص',fields:[{k:'dim',label:'قوة التعتيم % (من 0 إلى 95)',type:'num',def:72},{k:'fade',label:'تدرج: الصورة أوضح فوق وأغمق تحت',type:'bool',def:true},{k:'pos',label:'موضع الصورة (top أو center أو bottom)',type:'text',def:'top'}]});
 const st=document.createElement('style');
-st.textContent=KS.map(k=>`#bgl.bg-${k}{background:linear-gradient(#0005,#000b),url(bg-${k}.jpg${V}) center/cover no-repeat!important}`).join('')+'@media(min-aspect-ratio:1/1){'+KS.map(k=>`#bgl.bg-${k}{background:linear-gradient(#0005,#000b),url(bn-${k}.jpg${V}) center/cover no-repeat!important}`).join('')+'}#bgl.bg-black{background:#000!important}';
 document.head.appendChild(st);
+function buildCss(){
+const dim=Math.min(95,Math.max(0,+g('dim',72)))/100,fade=g('fade',true)!==false,pos=['top','center','bottom'].includes(String(g('pos','top')))?String(g('pos','top')):'top';
+const a1=fade?Math.max(0,dim-.3):dim,a3=fade?Math.min(.97,dim+.2):dim;
+const ov=`linear-gradient(rgba(0,0,0,${a1.toFixed(2)}),rgba(0,0,0,${dim.toFixed(2)}) 45%,rgba(0,0,0,${a3.toFixed(2)}))`;
+st.textContent=KS.map(k=>`#bgl.bg-${k}{background:${ov},url(bg-${k}.jpg${V}) center ${pos}/cover no-repeat #0b0b0b!important}`).join('')+'@media(min-aspect-ratio:1/1){'+KS.map(k=>`#bgl.bg-${k}{background:${ov},url(bg-${k}.jpg${V}) center ${pos}/auto 100% no-repeat #000!important}`).join('')+'}#bgl.bg-black{background:#000!important}';
+}
+buildCss();
+if(BQ()&&BQ().onChange)BQ().onChange(buildCss);
 const local=()=>{try{return localStorage.getItem('nobg')==='1'}catch(e){return false}};
 const off=()=>all||local();
 const accent=()=>getComputedStyle(document.documentElement).getPropertyValue('--ac').trim().toLowerCase();
@@ -19,7 +29,7 @@ const kf=document.getElementById('kf');
 if(!kf||document.getElementById('bgctl'))return;
 const anchor=kf.closest('.box');if(!anchor)return;
 const d=document.createElement('div');d.className='box';d.id='bgctl';
-d.innerHTML='<b>🎨 الخلفيات الجاهزة (حسب اللون)</b><div class="cap">البرتقالي والأحمر والأخضر والأزرق والوردي لكل لون خلفية وبنر وصورة تطبيق. البنفسجي يبقى بشكله الأصلي، وأي لون ثاني تكون الخلفية سوداء.</div><button class="b g" id="bgme"></button><button class="b g" id="bgall"></button>';
+d.innerHTML='<b>🎨 الخلفيات الجاهزة (حسب اللون)</b><div class="cap">البرتقالي والأحمر والأخضر والأزرق والوردي لكل لون خلفية وبنر وصورة تطبيق. البنفسجي يبقى بشكله الأصلي، وأي لون ثاني تكون الخلفية سوداء. قوة التعتيم تضبطها من ⚙️ التحكم بالإضافات ثم شكل الخلفية.</div><button class="b g" id="bgme"></button><button class="b g" id="bgall"></button>';
 anchor.parentNode.insertBefore(d,anchor);
 lab();
 d.querySelector('#bgme').onclick=()=>{try{localStorage.setItem('nobg',local()?'0':'1')}catch(e){}apply();lab()};

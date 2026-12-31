@@ -61,9 +61,7 @@ async function newChs(){
 const f=await getDocs(query(collection(db,'favs'),where('uid','==',uid())));
 const F={};f.docs.forEach(d=>{const x=d.data();F[x.mid]=x.title});
 if(!Object.keys(F).length)return [];
-const c=await getDocs(collection(db,'chapters'));
-return c.docs.map(d=>({id:d.id,...d.data()})).filter(x=>F[x.mangaId]).map(x=>({cid:x.id,mid:x.mangaId,num:x.num,t:x.created&&x.created.seconds?x.created.seconds*1000:0,title:F[x.mangaId]})).sort((a,b)=>b.t-a.t);
-}
+const c=await B.chIndex();return Object.entries(c).filter(([id,x])=>F[x.mid]).map(([id,x])=>({cid:id,mid:x.mid,num:x.num,t:x.t,title:F[x.mid]})).sort((a,b)=>b.t-a.t);
 async function counts(){
 const u=uid(),c=(col,f)=>getCountFromServer(query(collection(db,col),where(f,'==',u))).then(r=>r.data().count).catch(()=>0);
 const [reads,comments,logins,ratings,follows]=await Promise.all([c('reads','uid'),c('comments','uid'),c('logins','uid'),c('ratings','uid'),c('follows','from')]);

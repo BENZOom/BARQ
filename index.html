@@ -4,24 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MANGA BARQ</title>
-<script type="module" src="core.js?v=3"></script>
-<script type="module" src="core.js?v=3"></script>
+<script type="module" src="core.js?v=4"></script>
+<script type="module" src="perf.js?v=1"></script>
+<script type="module" src="layout.js?v=1"></script>
 <script type="module" src="bg.js?v=4"></script>
 <script type="module" src="cats.js?v=1"></script>
-<script type="module" src="bg.js?v=3"></script>
 <script type="module" src="lb.js?v=2"></script>
 <script type="module" src="perm.js?v=2"></script>
 <script type="module" src="week.js?v=1"></script>
 <script type="module" src="extras.js?v=1"></script>
-<script type="module" src="more.js?v=1"></script>
+<script type="module" src="more.js?v=2"></script>
 <script type="module" src="studio.js?v=2"></script>
-<script type="module" src="agents.js?v=5"></script>
-<script type="module" src="annbar.js?v=4"></script>
+<script type="module" src="agents.js?v=4"></script>
+<script type="module" src="annbar.js?v=3"></script>
 <script type="module" src="pack.js?v=1"></script>
-<script type="module" src="wow.js?v=1"></script>
-<script type="module" src="rare1.js?v=1"></script>
+<script type="module" src="wow.js?v=2"></script>
+<script type="module" src="rare1.js?v=2"></script>
 <script type="module" src="rare2.js?v=1"></script>
 <script type="module" src="pro.js?v=1"></script>
+<script type="module" src="voice2.js?v=1"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -491,7 +492,7 @@ if(HST&&Date.now()-HT<12e4)return HST;
 const cnt={},rs={},lt={};
 try{(await getDocs(col('mv'))).docs.forEach(d=>{const k=d.data().mid;cnt[k]=(cnt[k]||0)+1})}catch(e){}
 try{(await getDocs(col('ratings'))).docs.forEach(d=>{const x=d.data();(rs[x.mid]=rs[x.mid]||[]).push(x.v)})}catch(e){}
-try{(await getDocs(col('chapters'))).docs.forEach(d=>{const x=d.data(),t=tm(x.created);if(!lt[x.mangaId]||t>lt[x.mangaId].t)lt[x.mangaId]={t,n:x.num}})}catch(e){}
+try{const ci=window.BARQ&&window.BARQ.chIndex?await window.BARQ.chIndex():null;if(ci){Object.values(ci).forEach(x=>{if(!lt[x.mid]||x.t>lt[x.mid].t)lt[x.mid]={t:x.t,n:x.num}})}else{(await getDocs(col('chapters'))).docs.forEach(d=>{const x=d.data(),t=tm(x.created);if(!lt[x.mangaId]||t>lt[x.mangaId].t)lt[x.mangaId]={t,n:x.num}})}}catch(e){}
 HST={cnt,rs,lt};HT=Date.now();return HST;
 }
 async function homeUI(){

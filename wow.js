@@ -40,7 +40,7 @@ document.head.appendChild(st);
 const fake=a=>{const e=document.createElement('span');Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));e.style.display='none';document.body.appendChild(e);e.click();e.remove()};
 const wait=(f,ms=4000)=>new Promise(r=>{const t0=Date.now(),i=setInterval(()=>{const x=f();if(x||Date.now()-t0>ms){clearInterval(i);r(x)}},100)});
 let RC=null,RT=0;
-async function ownReads(){if(RC&&Date.now()-RT<6e4)return RC;RC=(await getDocs(query(collection(db,'reads'),where('uid','==',uid())))).docs.map(d=>d.data());RT=Date.now();return RC}
+async function chMap(){if(!CH)CH=await B.chIndex();return CH}
 async function loginDays(){return new Set((await getDocs(query(collection(db,'logins'),where('uid','==',uid())))).docs.map(d=>d.data().d))}
 let CH=null,MGM=null;
 async function chMap(){if(!CH){CH={};(await getDocs(collection(db,'chapters'))).docs.forEach(d=>{const x=d.data();CH[d.id]={mid:x.mangaId,num:x.num}})}return CH}

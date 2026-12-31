@@ -40,7 +40,7 @@ const ch=await wait(()=>document.querySelector('[data-ch="'+cid+'"]'));if(ch)ch.
 let RC=null,RT=0;
 async function ownReads(){if(RC&&Date.now()-RT<6e4)return RC;RC=(await getDocs(query(collection(db,'reads'),where('uid','==',uid())))).docs.map(d=>d.data());RT=Date.now();return RC}
 let CH=null,MG=null;
-async function chMap(){if(!CH){CH={};(await getDocs(collection(db,'chapters'))).docs.forEach(d=>{const x=d.data();CH[d.id]={mid:x.mangaId,num:x.num,pages:(x.pages||[]).length}})}return CH}
+async function chMap(){if(!CH)CH=await B.chIndex();return CH}
 async function mgMap(){if(!MG){MG={};(await getDocs(collection(db,'manga'))).docs.forEach(d=>{MG[d.id]={id:d.id,...d.data()}})}return MG}
 const gsplit=m=>String(m.genre||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);
 async function genStats(){

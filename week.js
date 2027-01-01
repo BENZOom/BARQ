@@ -1,112 +1,113 @@
-const enc=new TextEncoder();
-const INF=['mangabarq@gmail.com','6969wiwaia@gmail.com'];
-const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const b64us=s=>b64u(enc.encode(s));
-let TOK={t:0,v:''};
-async function token(env){
-if(Date.now()<TOK.t)return TOK.v;
-const sa=JSON.parse(env.FIREBASE_SA),now=Math.floor(Date.now()/1000);
-const h=b64us(JSON.stringify({alg:'RS256',typ:'JWT'})),c=b64us(JSON.stringify({iss:sa.client_email,scope:'https://www.googleapis.com/auth/datastore',aud:'https://oauth2.googleapis.com/token',iat:now,exp:now+3600}));
-const pem=sa.private_key.replace(/-----[^-]+-----/g,'').replace(/\s+/g,'');
-const der=Uint8Array.from(atob(pem),ch=>ch.charCodeAt(0));
-const key=await crypto.subtle.importKey('pkcs8',der,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign']);
-const sig=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key,enc.encode(h+'.'+c));
-const r=await fetch('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer&assertion='+h+'.'+c+'.'+b64u(sig)});
-const j=await r.json();if(!j.access_token)throw new Error('Firebase auth failed: '+JSON.stringify(j).slice(0,200));
-TOK={v:j.access_token,t:Date.now()+3300e3};return j.access_token;
-}
-const toV=v=>v===null?{nullValue:null}:typeof v==='boolean'?{booleanValue:v}:typeof v==='number'?(Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v}):typeof v==='string'?{stringValue:v}:Array.isArray(v)?{arrayValue:{values:v.map(toV)}}:v instanceof Date?{timestampValue:v.toISOString()}:{mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,toV(x)]))}};
-const fromV=v=>'stringValue' in v?v.stringValue:'integerValue' in v?+v.integerValue:'doubleValue' in v?v.doubleValue:'booleanValue' in v?v.booleanValue:'timestampValue' in v?v.timestampValue:'nullValue' in v?null:'arrayValue' in v?(v.arrayValue.values||[]).map(fromV):'mapValue' in v?fromF(v.mapValue.fields||{}):null;
-const fromF=f=>Object.fromEntries(Object.entries(f).map(([k,v])=>[k,fromV(v)]));
-const docObj=d=>({id:d.name.split('/').pop(),...fromF(d.fields||{})});
-const root=env=>'projects/'+(env.PROJECT_ID||'manga-barq')+'/databases/(default)/documents';
-const api=env=>'https://firestore.googleapis.com/v1/'+root(env);
-async function fs(env,method,url,body){
-const r=await fetch(url,{method,headers:{Authorization:'Bearer '+await token(env),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
-if(r.status===404)return null;
-const j=await r.json();if(!r.ok)throw new Error('Firestore '+r.status+': '+JSON.stringify(j).slice(0,300));return j;
-}
-const getDoc=async(env,path)=>{const d=await fs(env,'GET',api(env)+'/'+path);return d&&d.name?docObj(d):null};
-async function listAll(env,col){
-let out=[],tk='';
-for(let i=0;i<20;i++){const j=await fs(env,'GET',api(env)+'/'+col+'?pageSize=300'+(tk?'&pageToken='+tk:''));if(!j)break;(j.documents||[]).forEach(d=>out.push(docObj(d)));if(!j.nextPageToken)break;tk=j.nextPageToken}
-return out;
-}
-async function queryD(env,col,lo,hi){
-const f=(op,v)=>({fieldFilter:{field:{fieldPath:'d'},op,value:{integerValue:String(v)}}});
-const j=await fs(env,'POST',api(env)+':runQuery',{structuredQuery:{from:[{collectionId:col}],where:{compositeFilter:{op:'AND',filters:[f('GREATER_THAN_OR_EQUAL',lo),f('LESS_THAN_OR_EQUAL',hi)]}}}});
-return (j||[]).filter(x=>x.document).map(x=>docObj(x.document));
-}
-const full=(env,path)=>root(env)+'/'+path;
-const commit=(env,writes)=>fs(env,'POST',api(env)+':commit',{writes});
-const inc=(env,path,field,n)=>({transform:{document:full(env,path),fieldTransforms:[{fieldPath:field,increment:{integerValue:String(n)}}]}});
-const setF=(env,path,fields,mask,create)=>({update:{name:full(env,path),fields:Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,toV(v)]))},updateMask:mask?{fieldPaths:mask}:undefined,currentDocument:create?{exists:false}:undefined});
-const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(15)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
+import {getApp,getApps} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,getDocs,doc,getDoc,setDoc,query,where,increment,serverTimestamp,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const DAY=864e5,PR=[500,300,150],INF=['mangabarq@gmail.com','6969wiwaia@gmail.com'];
+const dayNow=()=>Math.floor(Date.now()/DAY),wkOf=d=>Math.floor((d-2)/7),wkStart=w=>w*7+2;
 const isInf=u=>u.infinite===true||(u.role==='owner'&&INF.includes(String(u.email||'').toLowerCase()));
-async function weekly(env){
-const day=Math.floor(Date.now()/864e5),wk=Math.floor((day-2)/7)-1,start=wk*7+2;
-const c=(await getDoc(env,'config/site'))||{};
-if(c.weekly&&c.weekly.wk===wk)return {skipped:true,wk};
-const rows=await queryD(env,'reads',start,start+6),cnt={};
-rows.forEach(r=>cnt[r.uid]=(cnt[r.uid]||0)+1);
-const P=c.wprize||[500,300,150],top=[];
-for(const [uid,n] of Object.entries(cnt).sort((a,b)=>b[1]-a[1])){
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st=document.createElement('style');
+st.textContent=`.wko{position:fixed;inset:0;z-index:92;background:#0b0b0bf7;overflow:auto;max-width:640px;margin:auto;padding-bottom:60px}
+.wko .lbh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-size:20px;position:sticky;top:0;background:#0b0b0bf7;z-index:2}
+.wko .lbh button{font-size:24px;padding:4px 10px;color:inherit;background:none;border:0}
+.wko h2{font-size:18px;margin:18px 16px 8px}
+.wko .wr{display:flex;align-items:center;gap:12px;margin:0 16px 8px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.wko .wr .rk{font-size:26px;width:40px;text-align:center}.wko .wr .nm{flex:1}.wko .wr .vl{font-weight:800;color:#facc15}
+.wko .rw{display:flex;gap:6px}`;
+document.head.appendChild(st);
+let db=null,au=null,me=null,CF={},ov=null;
+const getCfg=async()=>{CF=(await getDoc(doc(db,'config','site'))).data()||{};return CF};
+async function counts(w){
+const s=await getDocs(query(collection(db,'reads'),where('d','>=',wkStart(w)),where('d','<=',wkStart(w)+6)));
+const c={};s.docs.forEach(d=>{const u=d.data().uid;c[u]=(c[u]||0)+1});
+return Object.entries(c).map(([uid,n])=>({uid,n})).sort((a,b)=>b.n-a.n);
+}
+async function nameOf(uid){const s=await getDoc(doc(db,'users',uid));return s.exists()?s.data():null}
+async function pay(w){
+const cfg=await getCfg(),P=cfg.wprize||PR,all=await counts(w),top=[];
+for(const x of all){
 if(top.length>=3)break;
-const u=await getDoc(env,'users/'+uid);
+const u=await nameOf(x.uid);
 if(!u||isInf(u)||u.banned)continue;
-top.push({uid,name:u.name||'مستخدم',n,prize:+P[top.length]||0});
+top.push({uid:x.uid,name:u.name||'مستخدم',n:x.n,prize:+P[top.length]||0});
 }
-const w=[];
-top.forEach(t=>{if(t.prize)w.push(inc(env,'users/'+t.uid,'points',t.prize))});
-w.push(setF(env,'config/site',{weekly:{wk,winners:top,time:Date.now()}},['weekly']));
-if(top.length)w.push(setF(env,'hall/'+rid(),{title:'🌟 نجوم الأسبوع',text:top.map((t,i)=>(i+1)+') '+t.name+' — '+t.n+' فصل (+'+t.prize+' نقطة)').join('\n'),time:new Date(),by:'النظام'},null,true));
-await commit(env,w);
-return {paid:top.length,wk};
+const b=writeBatch(db);
+top.forEach(t=>{if(t.prize)b.update(doc(db,'users',t.uid),{points:increment(t.prize)})});
+b.set(doc(db,'config','site'),{weekly:{wk:w,winners:top,time:Date.now()}},{merge:true});
+if(top.length)b.set(doc(collection(db,'hall')),{title:'🌟 نجوم الأسبوع',text:top.map((t,i)=>(i+1)+') '+t.name+' — '+t.n+' فصل (+'+t.prize+' نقطة)').join('\n'),time:serverTimestamp(),by:'النظام'});
+await b.commit();
+CF.weekly={wk:w,winners:top,time:Date.now()};
+return top;
 }
-async function kofi(req,env){
-const form=await req.formData(),d=JSON.parse(form.get('data')||'{}');
-if(!env.KOFI_TOKEN||d.verification_token!==env.KOFI_TOKEN)return new Response('forbidden',{status:403});
-const id=String(d.kofi_transaction_id||'').replace(/[^a-zA-Z0-9-]/g,'');
-if(!id)return new Response('ok');
-if(await getDoc(env,'payments/'+id))return new Response('ok');
-const m=String(d.message||'').match(/user:\s*@?([a-z0-9_]{3,20})/i),amt=parseFloat(d.amount)||0,pts=Math.round(amt*1000);
-let uid='';
-if(m){const un=await getDoc(env,'usernames/'+m[1].toLowerCase());uid=un&&un.uid||''}
-const w=[setF(env,'payments/'+id,{uid,amount:amt,pts,from:String(d.from_name||'').slice(0,40),type:String(d.type||''),status:uid?'credited':'nouser',time:new Date()},null,true)];
-if(uid&&pts>0){w.push(inc(env,'users/'+uid,'points',pts));w.push(inc(env,'users/'+uid,'donated',pts))}
-await commit(env,w);
-return new Response('ok');
-}
-async function backup(env){
-const cols=['manga','missions','ranks','hall','config','announce'];
-if(env.BACKUP_CHAPTERS==='1')cols.push('chapters');
-const out={t:new Date().toISOString(),data:{}};
-for(const c of cols)out.data[c]=await listAll(env,c);
-const key='bk:'+new Date().toISOString().slice(0,10);
-await env.BK.put(key,JSON.stringify(out),{expirationTtl:864e3});
-return key;
-}
-const J=(o,s,cors)=>new Response(JSON.stringify(o),{status:s||200,headers:{'Content-Type':'application/json',...(cors?{'Access-Control-Allow-Origin':'*'}:{})}});
-const last=async(env,k,v)=>{try{await env.BK.put('last:'+k,JSON.stringify({t:Date.now(),v}))}catch(e){}};
-export default {
-async fetch(req,env){
-const u=new URL(req.url),p=u.pathname;
+async function draw(){
+if(!ov)return;
+const cfg=await getCfg(),W=cfg.weekly,owner=me&&me.role==='owner',P=cfg.wprize||PR,last=wkOf(dayNow())-1;
+const M=['🥇','🥈','🥉'];
+let h='<div class="lbh"><button id="wkx" aria-label="إغلاق">✕</button><b>🌟 نجوم الأسبوع</b><span style="width:44px"></span></div>';
+h+=W&&W.winners&&W.winners.length?`<h2>آخر نجوم الأسبوع</h2>${W.winners.map((t,i)=>`<div class="wr"><div class="rk">${M[i]}</div><div class="nm"><b>${esc(t.name)}</b><div class="cap">${t.n} فصل مقروء</div></div><div class="vl">+${t.prize} 🪙</div></div>`).join('')}<div class="cap" style="margin:0 16px">${W.time?new Date(W.time).toLocaleDateString('ar'):''}</div>`:'<div class="box">لم تُصرف مكافآت الأسبوع بعد. اقرأ فصولاً كثيرة هذا الأسبوع وكن من الثلاثة الأوائل!</div>';
+h+=`<div class="box"><b>الجوائز</b><div class="cap">أول 3 قرّاء في الأسبوع (حسب عدد الفصول المقروءة) يأخذون: 🥇 ${P[0]} 🥈 ${P[1]} 🥉 ${P[2]} نقطة. تُصرف في بداية كل أسبوع (السبت).</div></div>`;
+if(owner){
+let live='';
 try{
-if(p==='/health'){
-let w=null,b=null;try{w=JSON.parse(await env.BK.get('last:weekly'));b=JSON.parse(await env.BK.get('last:backup'))}catch(e){}
-return J({ok:true,time:Date.now(),weekly:w,backup:b},200,true);
+const c=(await counts(wkOf(dayNow()))).slice(0,10);
+const us=await Promise.all(c.map(x=>nameOf(x.uid)));
+live=c.map((x,i)=>`<div class="wr"><div class="rk">${i+1}</div><div class="nm"><b>${esc((us[i]||{}).name||'مستخدم')}</b></div><div class="vl">${x.n} فصل</div></div>`).join('')||'<div class="box">لا قراءات هذا الأسبوع بعد.</div>';
+}catch(e){live='<div class="box">تعذر قراءة الترتيب: '+esc(e.code||e.message)+'</div>'}
+h+=`<h2>👑 للمالك: الترتيب الحالي (هذا الأسبوع)</h2>${live}<div class="box"><b>قيمة الجوائز</b><div class="rw"><input id="wk_a" type="number" value="${+P[0]||0}"><input id="wk_b" type="number" value="${+P[1]||0}"><input id="wk_c" type="number" value="${+P[2]||0}"></div><button class="b g" id="wk_sv">حفظ الجوائز</button><button class="b" id="wk_pay" ${W&&W.wk===last?'disabled':''}>${W&&W.wk===last?'✓ صُرفت مكافآت الأسبوع الماضي':'صرف مكافآت الأسبوع الماضي الآن'}</button></div>`;
 }
-if(p==='/kofi'&&req.method==='POST')return await kofi(req,env);
-const adm=u.searchParams.get('key')===env.ADMIN_KEY&&env.ADMIN_KEY;
-if(p==='/weekly/run'&&adm){const r=await weekly(env);await last(env,'weekly',r);return J(r)}
-if(p==='/backup/run'&&adm){const k=await backup(env);await last(env,'backup',k);return J({key:k})}
-if(p==='/backup/list'&&adm){const l=await env.BK.list({prefix:'bk:'});return J(l.keys.map(k=>k.name))}
-if(p==='/backup/get'&&adm){const v=await env.BK.get('bk:'+u.searchParams.get('date'));return v?new Response(v,{headers:{'Content-Type':'application/json','Content-Disposition':'attachment; filename=barq-backup.json'}}):J({error:'غير موجود'},404)}
-return J({name:'barq-server',routes:['/health','/kofi','/weekly/run','/backup/run','/backup/list','/backup/get']});
-}catch(e){return J({error:String(e.message||e)},500)}
-},
-async scheduled(ev,env,ctx){
-if(ev.cron==='0 5 * * 6')ctx.waitUntil(weekly(env).then(r=>last(env,'weekly',r)).catch(e=>last(env,'weekly','ERR '+e.message)));
-else ctx.waitUntil(backup(env).then(k=>last(env,'backup',k)).catch(e=>last(env,'backup','ERR '+e.message)));
+ov.innerHTML=h;
 }
-};
+async function open(){
+document.body.classList.remove('dopen');
+if(!ov){
+ov=document.createElement('div');ov.className='wko';
+ov.addEventListener('click',async e=>{
+const t=e.target;
+if(t.closest('#wkx')){ov.remove();ov=null;return}
+try{
+if(t.closest('#wk_sv')){
+const v=['wk_a','wk_b','wk_c'].map(i=>Math.max(0,+ov.querySelector('#'+i).value||0));
+await setDoc(doc(db,'config','site'),{wprize:v},{merge:true});alert('تم حفظ الجوائز');draw();return;
+}
+if(t.closest('#wk_pay')){
+if(!confirm('صرف مكافآت الأسبوع الماضي الآن؟'))return;
+const top=await pay(wkOf(dayNow())-1);
+alert(top.length?'تم الصرف لـ '+top.length+' قرّاء':'ما كان في قرّاء الأسبوع الماضي');draw();
+}
+}catch(er){alert('تعذر التنفيذ: '+(er.code||er.message))}
+});
+}
+document.body.appendChild(ov);
+ov.innerHTML='<div class="box">جارٍ التحميل…</div>';
+draw();
+}
+function addBtn(){
+const dr=document.getElementById('dr');
+if(!dr||document.getElementById('wkbtn'))return;
+const b=document.createElement('button');b.className='di';b.id='wkbtn';
+b.innerHTML='<span>🌟</span>نجوم الأسبوع';
+const cap=dr.querySelector('.cap');
+if(cap)dr.insertBefore(b,cap);else dr.appendChild(b);
+}
+document.addEventListener('click',e=>{if(e.target.closest('#wkbtn')){if(!db)return alert('انتظر لحظة وأعد المحاولة');open()}});
+async function auto(){
+if(!me||me.role!=='owner'||sessionStorage.getItem('wkAuto'))return;
+sessionStorage.setItem('wkAuto','1');
+const cfg=await getCfg(),w=wkOf(dayNow())-1;
+if(cfg.weekly&&cfg.weekly.wk===w)return;
+if(!confirm('حان موعد مكافآت نجوم الأسبوع. تبي أصرفها الحين؟'))return;
+const top=await pay(w);
+alert(top.length?'تم صرف المكافآت لـ '+top.length+' قرّاء 🌟':'ما كان في قرّاء الأسبوع الماضي');
+}
+const t0=setInterval(()=>{
+if(!getApps().length)return;
+clearInterval(t0);
+const app=getApp();db=getFirestore(app);au=getAuth(app);
+const dr=document.getElementById('dr');
+if(dr)new MutationObserver(addBtn).observe(dr,{childList:true});
+addBtn();
+onAuthStateChanged(au,async u=>{
+me=null;
+if(u){try{me=(await getDoc(doc(db,'users',u.uid))).data()||null}catch(e){}}
+try{await auto()}catch(e){}
+});
+},150);
